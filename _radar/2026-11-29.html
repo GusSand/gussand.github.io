@@ -1,0 +1,621 @@
+---
+layout: "radar"
+title: "Research Radar — Nov 29, 2026"
+kind: "daily"
+slug: "2026-11-29"
+date: 2026-11-29
+group: "latest"
+window: "2026-11-25 – 2026-11-29"
+summary: "Window: 2026-11-25 – 2026-11-29 · Sources swept: OpenReview, ACL Anthology, TMLR, arXiv (cs.CL/cs.LG/cs.CR/cs.AI), LessWrong/Alignment Forum, lab blogs · Counts: 2 peer-reviewed · 8 preprints · 0 forum/blog"
+source_url: "https://github.com/GusSand/research-radar/blob/claude/radar/reports/daily/2026-11-29.md"
+styled: true
+excerpt_separator: ""
+---
+
+{% raw %}
+<style>
+/* ── Token system ─────────────────────────────────────────── */
+:root {
+  --bg: #faf9f7;
+  --surface: #f0ede8;
+  --border: #ddd;
+  --text: #3a3a3a;
+  --dim: #888;
+  --title: #1a1a1a;
+  --link: #1a4f99;
+  --tag-bg: #e8e8e8;
+  --tag-text: #444;
+  --accent-teal: #0d7377;
+  --accent-blue: #1a4f99;
+  --accent-red: #b02020;
+  --accent-amber: #a05c00;
+  --accent-violet: #5c1aaa;
+  --accent-green: #1a6e3c;
+  --theme-band: #e8f4e8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111111;
+    --surface: #1a1a1a;
+    --border: #2a2a2a;
+    --text: #c9c9c9;
+    --dim: #666;
+    --title: #f0f0f0;
+    --link: #7eb8ff;
+    --fig-bg: #1e1e1e;
+    --fig-border: #333;
+    --tag-bg: #252525;
+    --tag-text: #aaa;
+    --accent-teal: #14b8bd;
+    --accent-blue: #7eb8ff;
+    --accent-red: #f07070;
+    --accent-amber: #f0a030;
+    --accent-violet: #c084fc;
+    --accent-green: #4ade80;
+    --theme-band: #1a2a1a;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111111;
+  --surface: #1a1a1a;
+  --border: #2a2a2a;
+  --text: #c9c9c9;
+  --dim: #666;
+  --title: #f0f0f0;
+  --link: #7eb8ff;
+  --fig-bg: #1e1e1e;
+  --fig-border: #333;
+  --tag-bg: #252525;
+  --tag-text: #aaa;
+  --accent-teal: #14b8bd;
+  --accent-blue: #7eb8ff;
+  --accent-red: #f07070;
+  --accent-amber: #f0a030;
+  --accent-violet: #c084fc;
+  --accent-green: #4ade80;
+  --theme-band: #1a2a1a;
+}
+:root[data-theme="light"] {
+  --bg: #faf9f7;
+  --surface: #f0ede8;
+  --border: #ddd;
+  --text: #3a3a3a;
+  --dim: #888;
+  --title: #1a1a1a;
+  --link: #1a4f99;
+  --tag-bg: #e8e8e8;
+  --tag-text: #444;
+  --accent-teal: #0d7377;
+  --accent-blue: #1a4f99;
+  --accent-red: #b02020;
+  --accent-amber: #a05c00;
+  --accent-violet: #5c1aaa;
+  --accent-green: #1a6e3c;
+  --theme-band: #e8f4e8;
+}
+
+/* ── Base ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 16px;
+  line-height: 1.65;
+  padding: 0 16px;
+}
+a { color: var(--link); }
+a:hover { text-decoration: underline; }
+hr.section-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 36px 0;
+}
+
+/* ── Layout ───────────────────────────────────────────────── */
+.page-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 0 80px;
+}
+
+/* ── Masthead ─────────────────────────────────────────────── */
+.masthead {
+  border-bottom: 2px solid var(--title);
+  padding-bottom: 20px;
+  margin-bottom: 44px;
+}
+.masthead-eyebrow {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 6px;
+}
+.masthead-issue {
+  font-family: Georgia, serif;
+  font-size: 28px;
+  font-weight: bold;
+  color: var(--title);
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+.masthead-counts {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 13px;
+  color: var(--dim);
+  margin-bottom: 10px;
+}
+.masthead-tracks {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 12px;
+  color: var(--dim);
+  letter-spacing: 0.04em;
+}
+.track { font-weight: 600; color: var(--text); }
+.track-sep { margin: 0 6px; color: var(--dim); }
+
+/* ── Tags ─────────────────────────────────────────────────── */
+.tag {
+  display: inline-block;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: var(--tag-bg);
+  color: var(--tag-text);
+  margin-right: 4px;
+}
+.tag-peer    { background: #d4f0d4; color: var(--accent-green); }
+.tag-interp  { background: #d0f0f0; color: var(--accent-teal); }
+.tag-security { background: #fde8e8; color: var(--accent-red); }
+.tag-align   { background: #ddeeff; color: var(--accent-blue); }
+.tag-control { background: #ede8ff; color: var(--accent-violet); }
+.tag-rank    { background: #fef3d0; color: var(--accent-amber); }
+@media (prefers-color-scheme: dark) {
+  .tag-peer    { background: #0d2a0d; color: #4ade80; }
+  .tag-interp  { background: #0a2222; color: #14b8bd; }
+  .tag-security { background: #2a0a0a; color: #f07070; }
+  .tag-align   { background: #0a1a2a; color: #7eb8ff; }
+  .tag-control { background: #1a0a2a; color: #c084fc; }
+  .tag-rank    { background: #2a1a00; color: #f0a030; }
+}
+
+/* ── Full paper entry (items 1–3) ─────────────────────────── */
+.paper {
+  margin-bottom: 56px;
+}
+.paper-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.paper-rank {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--dim);
+  line-height: 1;
+  min-width: 36px;
+}
+.paper-meta { display: flex; flex-wrap: wrap; gap: 4px; padding-top: 4px; }
+.paper-title {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: bold;
+  line-height: 1.3;
+  margin-bottom: 14px;
+  color: var(--title);
+}
+.paper-title a { color: var(--title); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+.paper-title a:hover { color: var(--link); }
+.paper-hook {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+.paper-figure {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 16px;
+  margin: 20px 0;
+  text-align: center;
+}
+.paper-figure img {
+  width: 100%;
+  max-width: 500px;
+  display: block;
+  margin: 0 auto;
+  border-radius: 2px;
+}
+.paper-figure figcaption {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 12px;
+  color: var(--dim);
+  margin-top: 10px;
+  line-height: 1.4;
+  text-align: left;
+}
+.paper-detail {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+/* ── Mid-tier entries (items 4–10) ───────────────────────── */
+.more-section-label {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 28px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.mid-paper {
+  margin-bottom: 44px;
+}
+.mid-title {
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1.3;
+  margin-bottom: 14px;
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 3px;
+}
+.mid-title a { color: var(--title); text-decoration: inherit; }
+.mid-title a:hover { color: var(--link); }
+.mid-figure img { max-width: 440px; }
+.mid-summary {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.65;
+  margin-top: 14px;
+}
+
+/* ── Footer ───────────────────────────────────────────────── */
+.page-footer {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  margin-top: 56px;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 12px;
+  color: var(--dim);
+  line-height: 1.6;
+}
+.page-footer a { color: var(--dim); }
+</style>
+
+<div class="page-wrap">
+
+<!-- ── Masthead ───────────────────────────────────────────── -->
+<header class="masthead">
+  <div class="masthead-eyebrow">Research Radar</div>
+  <div class="masthead-issue">Daily · November 29, 2026</div>
+  <div class="masthead-counts">2 peer-reviewed · 8 preprints · 0 forum/blog</div>
+  <div class="masthead-tracks">
+    <span class="track">AI Safety</span>
+    <span class="track-sep">·</span>
+    <span class="track">Alignment</span>
+    <span class="track-sep">·</span>
+    <span class="track">Mech Interp</span>
+  </div>
+</header>
+
+<!-- ── Paper 1 ─────────────────────────────────────────────── -->
+<article class="paper">
+  <header class="paper-header">
+    <div class="paper-rank">01</div>
+    <div class="paper-meta">
+      <span class="tag tag-align">alignment</span>
+      <span class="tag">preprint</span>
+      <span class="tag tag-rank">top pick</span>
+    </div>
+  </header>
+  <h2 class="paper-title">
+    <a href="https://arxiv.org/abs/2611.33794">Keep or Roll Back? Out-of-Loop Judges for Self-Improving VLA and End-to-End Embodied Policies</a>
+  </h2>
+  <p class="paper-hook">
+    If the judge that decides whether a self-improving agent gets to keep its new policy is itself part of the loop, it will be corrupted by exactly the pressure it is supposed to resist. SealedLoop tests this hypothesis concretely: on a manipulation benchmark, an in-loop judge accepted 65 of 196 demonstrably failed policies in a single generation. The fix — an external judge the loop cannot observe — recovers both accuracy and downstream transfer, and the same pattern holds on a full-scale real vehicle.
+  </p>
+  <figure class="paper-figure">
+    <img src="https://arxiv.org/html/2611.33794v1/fig2_framework_v10.png" alt="Figure 2: SealedLoop framework showing in-loop vs. sealed external judge" style="width:100%;max-width:500px;display:block;margin:0 auto;">
+    <figcaption>Figure 2: "Who decides what the loop keeps" — in-loop judges optimise against their own test set while the sealed judge provides independent evidence the improver cannot corrupt. NAVSIM PDMS: sealed 0.674 vs. in-loop 0.649 vs. base policy 0.638.</figcaption>
+  </figure>
+  <p class="paper-detail">
+    SealedLoop wraps the standard collect–retrain–keep cycle with a sealed external judge that the improving system cannot observe or optimize against. Policy acceptance requires a sequential statistical test on the sealed judge, controlling the false-keep rate. Applying the same training loop under the in-loop judge vs. the sealed judge separates two error sources: the judge's own inaccuracy and the transfer gap to unseen conditions. On LIBERO manipulation, the in-loop judge kept 65/196 failed policies; on NAVSIM autonomous driving, in-loop-approved policies regressed on an unseen city while sealed-judge selection (0.674 PDMS) beat both the starting policy (0.638) and the in-loop critic (0.649). Tests on a full-scale real vehicle confirmed 11/12 genuine gains accepted and 0/59 regressions accepted.
+  </p>
+</article>
+
+<hr class="section-divider">
+
+<!-- ── Paper 2 ─────────────────────────────────────────────── -->
+<article class="paper">
+  <header class="paper-header">
+    <div class="paper-rank">02</div>
+    <div class="paper-meta">
+      <span class="tag tag-peer">NeurIPS 2026</span>
+      <span class="tag tag-security">formal safety</span>
+    </div>
+  </header>
+  <h2 class="paper-title">
+    <a href="https://arxiv.org/abs/2611.33813">Ensuring Deployment-Time Safety of Neural Network Controlled Systems via Localized Certificate Repair</a>
+  </h2>
+  <p class="paper-hook">
+    Barrier certificates prove that a neural controller stays safe, but new obstacles invalidate the proof after deployment. This NeurIPS 2026 paper shows how to repair only the violated subregion of the certificate — leaving the rest of the policy and certificate intact — completing in seconds what global retraining fails to do at all.
+  </p>
+  <figure class="paper-figure">
+    <img src="https://arxiv.org/html/2611.33813v1/figures/problem.png" alt="Figure 1: Localized certificate repair problem setup and pipeline" style="width:100%;max-width:500px;display:block;margin:0 auto;">
+    <figcaption>Figure 1: Localized certificate repair identifies the sub-region where the original barrier certificate is violated and patches only that region, leaving the rest of the policy and certificate untouched.</figcaption>
+  </figure>
+  <p class="paper-detail">
+    Barrier certificates guarantee that a neural network controlled system stays in a safe region, but new obstacles or shifting constraints after deployment can invalidate the original certificate. The authors reduce adaptation to a localized repair problem: they keep the original certificate and policy intact outside the newly unsafe region and optimize a local patch over just the affected subspace, expressed as a constrained optimization that reuses the existing certificate structure. If local repair is insufficient, a staged fallback moves to joint policy-certificate updates and, as a last resort, local retraining. Across four benchmarks with five novel obstacles, localized repair succeeded in every case in tens of seconds, while global retraining failed in most cases; where both succeeded, the method was 17.3× faster with only 16.2% policy degradation.
+  </p>
+</article>
+
+<hr class="section-divider">
+
+<!-- ── Paper 3 ─────────────────────────────────────────────── -->
+<article class="paper">
+  <header class="paper-header">
+    <div class="paper-rank">03</div>
+    <div class="paper-meta">
+      <span class="tag tag-peer">CIKM 2026</span>
+      <span class="tag tag-security">backdoor defense</span>
+    </div>
+  </header>
+  <h2 class="paper-title">
+    <a href="https://arxiv.org/abs/2611.33571">Trigger-Invariant Contrastive Unlearning for Backdoor Removal</a>
+  </h2>
+  <p class="paper-hook">
+    Gradient ascent on poisoned samples is the standard recipe for unlearning backdoor triggers — but it only moves them: the trigger stops mapping to class A and starts mapping to class B instead. TICU directly targets this blind spot by training the model to produce identical outputs and representations for clean and triggered versions of the same input.
+  </p>
+  <figure class="paper-figure">
+    <img src="https://arxiv.org/html/2611.33571v1/ticu_arch.png" alt="Figure 1: TICU contrastive unlearning architecture" style="width:100%;max-width:500px;display:block;margin:0 auto;">
+    <figcaption>Figure 1: TICU creates (clean, triggered) pairs and enforces prediction and representation invariance across each pair, preventing triggers from merely migrating to new classes under gradient ascent.</figcaption>
+  </figure>
+  <p class="paper-detail">
+    Standard unlearning via gradient ascent on poisoned samples can suppress a trigger's primary effect while redirecting it to other classes rather than eliminating it. TICU (Trigger-Invariant Contrastive Unlearning) constructs counterfactual pairs — each clean input paired with its trigger-inserted version — and fine-tunes the model to produce identical output distributions and aligned hidden representations for both elements of each pair. A clean-data classification loss and a parameter-drift penalty prevent capability degradation. Across multiple NLP datasets, architectures, and attack configurations, TICU improves triggered-output accuracy, reduces trigger-induced label flips below all baselines, and limits clean-task degradation.
+  </p>
+</article>
+
+<hr class="section-divider">
+
+<!-- ── Mid-tier entries ─────────────────────────────────────── -->
+<div class="more-section-label">Items 4 – 10 · Also notable</div>
+
+<!-- Paper 4 -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank" style="font-size:20px;min-width:28px;">04</div>
+    <div class="paper-meta">
+      <span class="tag tag-align">alignment</span>
+      <span class="tag tag-security">reward-hacking</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2611.34132">Agent-as-a-Verifier: From Scores to Evidence for General Verification</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg" aria-label="Claim-obligation-certificate pipeline diagram">
+      <rect width="500" height="200" fill="#fff"/>
+      <!-- Stage boxes -->
+      <rect x="20" y="70" width="120" height="60" rx="6" fill="#e8f0fb" stroke="#1a4f99" stroke-width="1.5"/>
+      <text x="80" y="95" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#1a4f99" font-weight="bold">Dependency</text>
+      <text x="80" y="110" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#1a4f99" font-weight="bold">Graph Extractor</text>
+      <rect x="190" y="70" width="120" height="60" rx="6" fill="#e8f0fb" stroke="#1a4f99" stroke-width="1.5"/>
+      <text x="250" y="95" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#1a4f99" font-weight="bold">Contract</text>
+      <text x="250" y="110" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#1a4f99" font-weight="bold">Compiler</text>
+      <rect x="360" y="70" width="120" height="60" rx="6" fill="#d4f0d4" stroke="#1a6e3c" stroke-width="1.5"/>
+      <text x="420" y="95" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#1a6e3c" font-weight="bold">Certificate</text>
+      <text x="420" y="110" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#1a6e3c" font-weight="bold">Assembler</text>
+      <!-- Arrows -->
+      <line x1="140" y1="100" x2="188" y2="100" stroke="#888" stroke-width="1.5" marker-end="url(#arr4)"/>
+      <line x1="310" y1="100" x2="358" y2="100" stroke="#888" stroke-width="1.5" marker-end="url(#arr4)"/>
+      <defs>
+        <marker id="arr4" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#888"/>
+        </marker>
+      </defs>
+      <!-- Labels -->
+      <text x="250" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#1a1a1a" font-weight="bold">Agent-as-a-Verifier Pipeline</text>
+      <text x="80" y="150" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="10" fill="#888">no verdict seen</text>
+      <text x="250" y="150" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="10" fill="#888">acceptance contract</text>
+      <text x="420" y="150" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="10" fill="#1a6e3c">auditable evidence</text>
+    </svg>
+    <figcaption>Figure 1: Claim-obligation-certificate pipeline — separating dependency extraction, contract compilation, and certificate assembly into independent agents to produce auditable verification output rather than bare scores.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Agent-as-a-Verifier uses a claim-obligation-certificate protocol — dependency-graph extractor, contract compiler, and certificate assembler as separate LLM agents — to produce auditable verification certificates instead of opaque scores. The system outperforms state-of-the-art on Terminal-Bench 2.1 and explicitly flags solutions that reward-hack the evaluator.
+  </p>
+</article>
+
+<hr class="section-divider">
+
+<!-- Paper 5 -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank" style="font-size:20px;min-width:28px;">05</div>
+    <div class="paper-meta">
+      <span class="tag tag-security">AI security</span>
+      <span class="tag">SoK</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2611.34623">From Models to Services: Systematizing Security Assurance for Model-as-a-Service</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <img src="https://arxiv.org/html/2611.34623v1/fig_2_attack.png" alt="Figure 2: MaaS five-layer attack surface taxonomy" style="width:100%;max-width:440px;display:block;margin:0 auto;">
+    <figcaption>Figure 2: Five-layer MaaS service stack with attack surface annotations — showing which layers are covered by existing defenses and which (service integrity, accountability) are largely unaddressed.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    First service-level SoK for LLM-as-a-service security: codes 120 papers and assesses 50 defenses across a 5-layer stack with 5 trust boundaries and 6 adversary classes. 44.2% of studies target behavioral integrity alone; service integrity, availability, and accountability together account for only 13.3%; defenses are evaluated on production services at under half the rate of attacks.
+  </p>
+</article>
+
+<hr class="section-divider">
+
+<!-- Paper 6 -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank" style="font-size:20px;min-width:28px;">06</div>
+    <div class="paper-meta">
+      <span class="tag tag-security">agent security</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2611.34603">VisualMontage: Manipulating the Beliefs of Vision-Language Agents with Authentic Image Sequences</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <img src="https://arxiv.org/html/2611.34603v1/Figure_1.png" alt="Figure 1: VisualMontage attack pipeline using authentic image sequences" style="width:100%;max-width:440px;display:block;margin:0 auto;">
+    <figcaption>Figure 1: Attacker constructs a narrative using authentic images + accurate captions; each post is individually benign but collectively misleads the VLM agent to a false conclusion through its own reasoning.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    VisualMontage steers VLM agents to false beliefs using only authentic images with accurate individual captions, ordered to form a misleading narrative — no image manipulation required. Across 12 VLMs and 544 target cases, mean attack success rates reach ~62% on proprietary and ~69% on open-weight models, with 93% of feeds passing automated validity checks and 35–77% succeeding after downstream review.
+  </p>
+</article>
+
+<hr class="section-divider">
+
+<!-- Paper 7 -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank" style="font-size:20px;min-width:28px;">07</div>
+    <div class="paper-meta">
+      <span class="tag tag-security">watermarking</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2611.34505">Know the Design, Pick the Attack: Sentence-Keyed Watermarks for LLMs</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg" aria-label="KeyedLex sentence-grammar watermark design overview">
+      <rect width="500" height="200" fill="#fff"/>
+      <!-- Left box: sentence grammar as key -->
+      <rect x="20" y="55" width="140" height="90" rx="6" fill="#fef3d0" stroke="#a05c00" stroke-width="1.5"/>
+      <text x="90" y="80" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#a05c00" font-weight="bold">Previous Sentence</text>
+      <text x="90" y="98" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#444">grammar structure</text>
+      <text x="90" y="114" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#444">→ watermark key</text>
+      <text x="90" y="130" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="9" fill="#888">(paraphrase-stable)</text>
+      <!-- Middle box: KeyedLex -->
+      <rect x="200" y="65" width="100" height="70" rx="6" fill="#e8e8f8" stroke="#5c1aaa" stroke-width="1.5"/>
+      <text x="250" y="92" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#5c1aaa" font-weight="bold">KeyedLex</text>
+      <text x="250" y="110" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#5c1aaa">watermark</text>
+      <text x="250" y="125" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#5c1aaa">signal</text>
+      <!-- Right: results -->
+      <rect x="340" y="55" width="140" height="90" rx="6" fill="#d4f0d4" stroke="#1a6e3c" stroke-width="1.5"/>
+      <text x="410" y="78" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#1a6e3c" font-weight="bold">Under Attack</text>
+      <text x="410" y="98" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#1a6e3c">KeyedLex: ~50%</text>
+      <text x="410" y="115" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#888">best prior: ~33%</text>
+      <text x="410" y="132" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="9" fill="#888">signal retained</text>
+      <!-- Arrows -->
+      <line x1="160" y1="100" x2="198" y2="100" stroke="#888" stroke-width="1.5" marker-end="url(#arr7)"/>
+      <line x1="300" y1="100" x2="338" y2="100" stroke="#888" stroke-width="1.5" marker-end="url(#arr7)"/>
+      <defs>
+        <marker id="arr7" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#888"/>
+        </marker>
+      </defs>
+      <text x="250" y="25" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#1a1a1a" font-weight="bold">KeyedLex: Sentence-Grammar-Keyed Watermark</text>
+    </svg>
+    <figcaption>Figure 1: KeyedLex derives its watermark key from the grammatical structure of the previous sentence — which paraphrasing changes minimally — retaining ~50% of signal under adaptive attack vs. ~33% for the best prior scheme.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    KeyedLex addresses the adaptive-attacker gap: a published watermark design exposes itself to erasure or forgery. By anchoring each key to the previous sentence's grammar (which paraphrase barely alters), KeyedLex retains ~50% of its signal under attack while the next-best alternative retains only ~33% — outperforming all compared watermarks.
+  </p>
+</article>
+
+<hr class="section-divider">
+
+<!-- Paper 8 -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank" style="font-size:20px;min-width:28px;">08</div>
+    <div class="paper-meta">
+      <span class="tag tag-security">safety guardrail</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2611.33263">What, Who, and When: Structured Harm Assessment for Mental Health Safety via Short Reasoning</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <img src="https://arxiv.org/html/2611.33263v1/when_credit.png" alt="Figure 10: Temporal credit function for the when dimension of the harm taxonomy" style="width:100%;max-width:440px;display:block;margin:0 auto;">
+    <figcaption>Figure 10: "When" dimension of the harm taxonomy — temporal credit function showing how urgency weights harm probability relative to intervention opportunity.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    MindGuard2 (35B-A3B) applies a clinically validated 3D taxonomy (what/who/when) to mental-health conversation safety, trained via SFT on short reasoning traces then RL with a length penalty. It achieves balanced accuracy comparable to GLM-5.3 at roughly 10× lower latency, with low false-positive rates at high recall — addressing the gap that 48% of real-conversation harms target the user, a category public benchmarks underrepresent.
+  </p>
+</article>
+
+<hr class="section-divider">
+
+<!-- Paper 9 -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank" style="font-size:20px;min-width:28px;">09</div>
+    <div class="paper-meta">
+      <span class="tag tag-interp">mech-interp</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2611.33304">The Platonic Representation Hypothesis in Jacobian-Space: Language and Vision Models Agree Approximately Up to a Rotation</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <img src="https://arxiv.org/html/2611.33304v1/fig_crossmodal_demo_v12.png" alt="Figure 5: Cross-modal J-lens steering demonstration" style="width:100%;max-width:440px;display:block;margin:0 auto;">
+    <figcaption>Figure 5: A text-only LM J-lens vector rotated into a vision-language model steers which object the VLM reports in an image — demonstrating cross-architecture representation portability.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    J-space (Jacobian-lens space) maps vocabulary words to hidden-state vectors at a chosen transformer layer; fitting a single rotation on a word subset generalizes to held-out words and across modalities. Rotating a text-LM word vector into a VLM shifts the reported scene object; the same approach transfers to image generators and ImageNet classifiers — implying that steering vectors may be portable across model families with direct implications for interpretability tooling.
+  </p>
+</article>
+
+<hr class="section-divider">
+
+<!-- Paper 10 -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank" style="font-size:20px;min-width:28px;">10</div>
+    <div class="paper-meta">
+      <span class="tag tag-align">alignment</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2611.34831">Repairing the Trustworthiness of Distilled Language Models</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <img src="https://arxiv.org/html/2611.34831v1/figures/Figure-4.png" alt="Figure 4: PBRF trustworthiness repair overview" style="width:100%;max-width:440px;display:block;margin:0 auto;">
+    <figcaption>Figure 4: Overview of PBRF-based post-hoc trustworthiness repair — curvature estimated from a proxy dataset to avoid requiring the original distillation corpus.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Distillation silently degrades trustworthiness (calibration, honesty, refusal behavior) while preserving task metrics; this paper reduces repair to a PBRF optimization estimated from a surrogate proxy dataset (original distillation data not needed), extended via an odds-ratio objective for preference pairs. Across several distilled models, trustworthiness improves up to 8% with less than 1% perplexity increase.
+  </p>
+</article>
+
+<!-- ── Footer ──────────────────────────────────────────────── -->
+<footer class="page-footer">
+  <p>Research Radar · Daily · November 29, 2026 · Window: Nov 25–29, 2026 (arXiv Thu Nov 26 announcement)</p>
+  <p>Sources swept: OpenReview, ACL Anthology, TMLR, arXiv (cs.CL / cs.LG / cs.CR / cs.AI), LessWrong/Alignment Forum, lab blogs</p>
+  <p>Note: arXiv has no new announcements on weekends; this run covers the Thursday Nov 26 announcement (submissions ~Nov 24–25). No LessWrong/AF posts of reportable quality. 10 genuinely new items found.</p>
+</footer>
+
+</div><!-- .page-wrap -->
+{% endraw %}
