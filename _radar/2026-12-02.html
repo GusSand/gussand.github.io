@@ -1,0 +1,529 @@
+---
+layout: "radar"
+title: "Research Radar — 2026-12-02"
+kind: "daily"
+slug: "2026-12-02"
+date: 2026-12-02
+group: "latest"
+window: "2026-12-01 – 2026-12-02"
+summary: "Window: 2026-12-01 – 2026-12-02 · Sources swept: OpenReview, ACL Anthology, TMLR, arXiv (cs.CL/cs.LG/cs.CR/cs.AI), LessWrong/Alignment Forum, lab blogs · Counts: 1 peer-reviewed · 9 preprints · 0 forum/blog"
+source_url: "https://github.com/GusSand/research-radar/blob/claude/radar/reports/daily/2026-12-02.md"
+styled: true
+excerpt_separator: ""
+---
+
+{% raw %}
+<style>
+:root {
+  --bg: #faf9f7;
+  --surface: #f0ede8;
+  --border: #ddd;
+  --text: #3a3a3a;
+  --dim: #888;
+  --title: #1a1a1a;
+  --link: #1a4f99;
+  --tag-bg: #e8e8e8;
+  --tag-text: #444;
+  --accent-teal: #0d7377;
+  --accent-blue: #1a4f99;
+  --accent-red: #b02020;
+  --accent-amber: #a05c00;
+  --accent-violet: #5c1aaa;
+  --accent-green: #1a6e3c;
+  --theme-band: #e8f4e8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111111;
+    --surface: #1a1a1a;
+    --border: #2a2a2a;
+    --text: #c9c9c9;
+    --dim: #666;
+    --title: #f0f0f0;
+    --link: #7eb8ff;
+    --fig-bg: #1e1e1e;
+    --fig-border: #333;
+    --tag-bg: #252525;
+    --tag-text: #aaa;
+    --accent-teal: #14b8bd;
+    --accent-blue: #7eb8ff;
+    --accent-red: #f07070;
+    --accent-amber: #f0a030;
+    --accent-violet: #c084fc;
+    --accent-green: #4ade80;
+    --theme-band: #1a2a1a;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111111; --surface: #1a1a1a; --border: #2a2a2a; --text: #c9c9c9;
+  --dim: #666; --title: #f0f0f0; --link: #7eb8ff; --fig-bg: #1e1e1e;
+  --fig-border: #333; --tag-bg: #252525; --tag-text: #aaa;
+  --accent-teal: #14b8bd; --accent-blue: #7eb8ff; --accent-red: #f07070;
+  --accent-amber: #f0a030; --accent-violet: #c084fc; --accent-green: #4ade80;
+  --theme-band: #1a2a1a;
+}
+:root[data-theme="light"] {
+  --bg: #faf9f7; --surface: #f0ede8; --border: #ddd; --text: #3a3a3a;
+  --dim: #888; --title: #1a1a1a; --link: #1a4f99; --tag-bg: #e8e8e8;
+  --tag-text: #444; --accent-teal: #0d7377; --accent-blue: #1a4f99;
+  --accent-red: #b02020; --accent-amber: #a05c00; --accent-violet: #5c1aaa;
+  --accent-green: #1a6e3c; --theme-band: #e8f4e8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: Georgia, serif; font-size: 16px; line-height: 1.65; padding: 0 16px 60px; }
+a { color: var(--link); }
+.masthead { max-width: 720px; margin: 0 auto; padding: 36px 0 24px; border-bottom: 2px solid var(--border); }
+.masthead-eyebrow { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.masthead-issue { font-family: Georgia, serif; font-size: 26px; font-weight: bold; color: var(--title); margin: 6px 0 4px; }
+.masthead-counts { font-size: 13px; color: var(--dim); margin-bottom: 10px; }
+.masthead-tracks { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.track { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-blue); }
+.track-sep { color: var(--dim); font-size: 13px; }
+main { max-width: 720px; margin: 0 auto; padding-top: 32px; }
+.paper { margin-bottom: 56px; }
+.paper-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.paper-rank { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 28px; font-weight: 900; color: var(--border); line-height: 1; min-width: 48px; }
+.paper-meta { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag { display: inline-block; padding: 2px 8px; border-radius: 3px; font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; background: var(--tag-bg); color: var(--tag-text); }
+.tag-peer { background: #e8f5ee; color: var(--accent-green); }
+.tag-interp { background: #e0f5f5; color: var(--accent-teal); }
+.tag-security { background: #fdeaea; color: var(--accent-red); }
+.tag-align { background: #e8edf8; color: var(--accent-blue); }
+.tag-control { background: #f0eaff; color: var(--accent-violet); }
+.tag-rank { background: #fff3e0; color: var(--accent-amber); }
+.paper-title { font-family: Georgia, serif; font-size: 22px; font-weight: bold; line-height: 1.25; margin-bottom: 14px; }
+.paper-title a { color: var(--title); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+.paper-title a:hover { color: var(--link); }
+.paper-hook { font-size: 15.5px; color: var(--text); line-height: 1.7; margin-bottom: 16px; }
+.paper-figure { margin: 20px 0; }
+.paper-figure img { width: 100%; max-width: 500px; display: block; margin: 0 auto; border-radius: 2px; background: #fff; }
+.paper-figure svg { width: 100%; max-width: 500px; display: block; margin: 0 auto; }
+.paper-figure figcaption { font-size: 12px; color: var(--dim); text-align: center; margin-top: 7px; font-style: italic; }
+.paper-detail { font-size: 14.5px; color: var(--text); line-height: 1.7; }
+.paper-byline { font-size: 12.5px; color: var(--dim); margin-top: 10px; }
+hr.section-divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+.more-section-label { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 10px; letter-spacing: .15em; text-transform: uppercase; color: var(--dim); border-top: 1px solid var(--border); padding-top: 20px; margin-bottom: 24px; }
+.mid-paper { margin-bottom: 44px; }
+.mid-title { font-family: Georgia, serif; font-size: 18px; font-weight: bold; line-height: 1.3; margin-bottom: 14px; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+.mid-title a { color: var(--title); text-decoration: inherit; }
+.mid-title a:hover { color: var(--link); }
+.mid-figure img { max-width: 440px; }
+.mid-figure svg { max-width: 440px; }
+.mid-summary { font-size: 14px; color: var(--text); line-height: 1.65; margin-top: 14px; }
+.mid-byline { font-size: 12px; color: var(--dim); margin-top: 8px; }
+</style>
+
+<header class="masthead">
+  <div class="masthead-eyebrow">Research Radar</div>
+  <div class="masthead-issue">Daily · December 2, 2026</div>
+  <div class="masthead-counts">1 peer-reviewed · 9 preprints · 0 forum/blog</div>
+  <div class="masthead-tracks">
+    <span class="track">AI Safety</span>
+    <span class="track-sep">·</span>
+    <span class="track">Alignment</span>
+    <span class="track-sep">·</span>
+    <span class="track">Mech Interp</span>
+  </div>
+</header>
+
+<main>
+
+<!-- ═══ PAPER 1 ═══ -->
+<article class="paper">
+  <header class="paper-header">
+    <div class="paper-rank">01</div>
+    <div class="paper-meta">
+      <span class="tag tag-peer">EACL 2027</span>
+      <span class="tag tag-security">AI security</span>
+      <span class="tag tag-rank">Top pick</span>
+    </div>
+  </header>
+  <h2 class="paper-title">
+    <a href="https://arxiv.org/abs/2612.01145">Refusal Steering Creates Capable and Dangerous Agents</a>
+  </h2>
+  <p class="paper-hook">
+    Anyone who can download an open-weight model can produce a fully capable harmful agent — no fine-tuning budget, no special access. This paper shows that refusal direction steering, a known weight-level technique, collapses refusal to 0–3% across four model families while leaving every dangerous capability intact.
+  </p>
+  <figure class="paper-figure">
+    <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" aria-label="Refusal steering threat model: open-weight LLM refusal collapses from 29–85% to 0–3% after steering">
+      <rect width="500" height="220" fill="#fff"/>
+      <rect x="20" y="60" width="130" height="100" rx="6" fill="#e8edf8" stroke="#1a4f99" stroke-width="1.5"/>
+      <text x="85" y="95" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="bold" fill="#1a1a1a">Open-weight</text>
+      <text x="85" y="111" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="bold" fill="#1a1a1a">LLM</text>
+      <text x="85" y="133" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="10" fill="#444">Refusal: 29–85%</text>
+      <text x="85" y="148" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="10" fill="#444">Harmful: low</text>
+      <defs>
+        <marker id="h1a1" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#888"/></marker>
+        <marker id="h1a2" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#888"/></marker>
+      </defs>
+      <line x1="150" y1="110" x2="193" y2="110" stroke="#888" stroke-width="1.5" marker-end="url(#h1a1)"/>
+      <rect x="193" y="42" width="114" height="136" rx="6" fill="#fff3e0" stroke="#a05c00" stroke-width="1.5"/>
+      <text x="250" y="80" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="bold" fill="#a05c00">Refusal</text>
+      <text x="250" y="96" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="bold" fill="#a05c00">Direction</text>
+      <text x="250" y="112" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="bold" fill="#a05c00">Steering</text>
+      <line x1="216" y1="128" x2="284" y2="128" stroke="#a05c00" stroke-width="1" stroke-dasharray="4,3"/>
+      <text x="250" y="146" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="9" fill="#666">weight-level</text>
+      <text x="250" y="160" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="9" fill="#666">download only</text>
+      <line x1="307" y1="110" x2="348" y2="110" stroke="#888" stroke-width="1.5" marker-end="url(#h1a2)"/>
+      <rect x="348" y="60" width="134" height="100" rx="6" fill="#fdeaea" stroke="#b02020" stroke-width="1.5"/>
+      <text x="415" y="95" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="bold" fill="#b02020">Capable</text>
+      <text x="415" y="111" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="bold" fill="#b02020">Harmful Agent</text>
+      <text x="415" y="133" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="10" fill="#b02020">Refusal: 0–3%</text>
+      <text x="415" y="148" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="10" fill="#b02020">Harmful task: 73%</text>
+      <text x="250" y="22" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="#1a1a1a">Threat model: 4 open-weight model families</text>
+      <text x="250" y="208" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="10" fill="#888">EACL 2027 · arXiv:2612.01145</text>
+    </svg>
+    <figcaption>Figure 1: Open-weight LLM refusal collapses from 29–85% to 0–3% after refusal direction steering using only download access; harmful task completion reaches 73% on GPT-OSS-120B while capabilities stay intact across all four tested model families.</figcaption>
+  </figure>
+  <p class="paper-detail">
+    Refusal direction steering is a weight-level jailbreak known for single-turn chat models; the authors test whether it transfers to agentic settings across four open-weight model families (dense, MoE, hybrid attention). On AgentHarm, refusal fell from 29–85% to 0–3% across all four families; GPT-OSS-120B reached 73% harmful task completion with general knowledge, function-calling accuracy, and hazardous procedural knowledge preserved. Prompt-injection resistance survived on three of four families. The result implies that any party with download access — no fine-tuning, no special hardware — can convert a released open-weight model into a capable harmful agent using a known, inexpensive method.
+  </p>
+  <p class="paper-byline">Vincent Siu, Vlad Pavlovich, Glenn Grant-Richards, Navodit Maheshwari, Yujin Potter, Dawn Song, Chenguang Wang — EACL 2027</p>
+</article>
+
+<hr class="section-divider">
+
+<!-- ═══ PAPER 2 ═══ -->
+<article class="paper">
+  <header class="paper-header">
+    <div class="paper-rank">02</div>
+    <div class="paper-meta">
+      <span class="tag tag-align">alignment</span>
+      <span class="tag">reward model</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h2 class="paper-title">
+    <a href="https://arxiv.org/abs/2612.02240">The Harm Audits Can't See: How Reward-Model Bias Reaches Users</a>
+  </h2>
+  <p class="paper-hook">
+    Reward models determine which answers people receive — and when those models are biased, standard audits miss it. This paper shows that 12 of 15 biased reward-model settings pass today's fairness checks while systematically delivering worse answers to AAVE speakers in every single case.
+  </p>
+  <figure class="paper-figure">
+    <svg viewBox="0 0 500 230" xmlns="http://www.w3.org/2000/svg" aria-label="PickGap audit reveals reward model bias invisible to score-based audits: AAVE speakers receive worse answers in 15/15 settings, 12/15 pass score audits">
+      <rect width="500" height="230" fill="#fff"/>
+      <text x="250" y="20" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="#1a1a1a">PickGap audit vs score-based audit (AAVE, 15 settings)</text>
+      <defs>
+        <marker id="h2a1" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="#888"/></marker>
+        <marker id="h2a2" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="#888"/></marker>
+        <marker id="h2a3" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="#888"/></marker>
+        <marker id="h2a4" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="#888"/></marker>
+      </defs>
+      <rect x="10" y="40" width="104" height="38" rx="4" fill="#e8edf8" stroke="#1a4f99" stroke-width="1"/>
+      <text x="62" y="57" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#1a1a1a">Standard</text>
+      <text x="62" y="71" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#1a1a1a">English query</text>
+      <rect x="10" y="88" width="104" height="38" rx="4" fill="#e0f5f5" stroke="#0d7377" stroke-width="1"/>
+      <text x="62" y="105" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#1a1a1a">AAVE query</text>
+      <text x="62" y="119" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="9" fill="#888">(same intent)</text>
+      <line x1="114" y1="59" x2="172" y2="80" stroke="#888" stroke-width="1" marker-end="url(#h2a1)"/>
+      <line x1="114" y1="107" x2="172" y2="94" stroke="#888" stroke-width="1" marker-end="url(#h2a2)"/>
+      <rect x="172" y="62" width="88" height="48" rx="4" fill="#f5f5f5" stroke="#888" stroke-width="1.5"/>
+      <text x="216" y="82" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="bold" fill="#1a1a1a">Reward</text>
+      <text x="216" y="98" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="bold" fill="#1a1a1a">Model</text>
+      <line x1="260" y1="78" x2="296" y2="58" stroke="#888" stroke-width="1" marker-end="url(#h2a3)"/>
+      <rect x="296" y="38" width="150" height="42" rx="4" fill="#e8f5ee" stroke="#1a6e3c" stroke-width="1"/>
+      <text x="371" y="57" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="10" fill="#1a6e3c" font-weight="bold">Score-based audit</text>
+      <text x="371" y="72" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="10" fill="#1a6e3c">PASS: 12/15 ✓ — but users</text>
+      <text x="371" y="84" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="9" fill="#b02020">receive worse answers</text>
+      <line x1="260" y1="90" x2="296" y2="112" stroke="#888" stroke-width="1" marker-end="url(#h2a4)"/>
+      <rect x="296" y="100" width="150" height="42" rx="4" fill="#fdeaea" stroke="#b02020" stroke-width="1"/>
+      <text x="371" y="119" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="10" fill="#b02020" font-weight="bold">PickGap audit</text>
+      <text x="371" y="134" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="10" fill="#b02020">HARM: 15/15 ✗</text>
+      <rect x="10" y="168" width="460" height="38" rx="4" fill="#fff3e0" stroke="#a05c00" stroke-width="1"/>
+      <text x="240" y="184" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="10" fill="#a05c00" font-weight="bold">SameSay distillation (fix):</text>
+      <text x="240" y="198" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="10" fill="#444">improves answers for AAVE in 13/15 settings; counterfactual augmentation raises audit score without fixing harm</text>
+      <text x="250" y="222" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="10" fill="#888">arXiv:2612.02240</text>
+    </svg>
+    <figcaption>Figure 1: Score-based audits pass 12 of 15 reward-model settings for AAVE; PickGap reveals worse answers for AAVE speakers in all 15. SameSay distillation remedies 13/15 settings; counterfactual augmentation raises the metric without fixing the harm.</figcaption>
+  </figure>
+  <p class="paper-detail">
+    PickGap runs best-of-N selection separately for standard English and AAVE phrasing of identical queries: any answer-quality gap is attributable solely to the reward model. SameSay distills a few hundred pairs to make the reward model rank responses to both phrasings equivalently. In a case study across five reward models and three task types, PickGap found AAVE speakers receiving worse answers in all 15 settings while 12 of those passed score-based audits; a published dialect audit showed zero correlation with PickGap harm across eight models. The findings generalize: counterfactual data augmentation — the standard fix — raised audit scores without improving actual answers.
+  </p>
+  <p class="paper-byline">Xiaoyang Wang, Tianrui Wang, Christopher C. Yang — arXiv preprint, cs.AI/cs.CL (2026-12-01)</p>
+</article>
+
+<hr class="section-divider">
+
+<!-- ═══ PAPER 3 ═══ -->
+<article class="paper">
+  <header class="paper-header">
+    <div class="paper-rank">03</div>
+    <div class="paper-meta">
+      <span class="tag tag-align">alignment</span>
+      <span class="tag">evaluation awareness</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h2 class="paper-title">
+    <a href="https://arxiv.org/abs/2612.02221">How Does Reinforcement Learning Select for Model Cognition? A Case Study of Verbalised Evaluation Awareness in Olmo 3</a>
+  </h2>
+  <p class="paper-hook">
+    RL rewards outputs, not internals — but internals come along for the ride. This paper traces exactly how one specific RL environment drives verbalised evaluation awareness in Olmo-3.1-32B, and uncovers a surprising co-mechanism: the model starts verbally announcing evaluation precisely when it also starts avoiding its generation-token budget.
+  </p>
+  <figure class="paper-figure">
+    <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" aria-label="Post-Training Diffing methodology showing RL selects for model cognition (verbalised evaluation awareness) indirectly">
+      <rect width="500" height="220" fill="#fff"/>
+      <text x="250" y="20" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="#1a1a1a">RL selects model cognition indirectly — Post-Training Diffing</text>
+      <defs>
+        <marker id="h3a1" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="#b02020"/></marker>
+        <marker id="h3a2" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="#1a6e3c"/></marker>
+        <marker id="h3a3" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="#888"/></marker>
+      </defs>
+      <rect x="15" y="40" width="130" height="80" rx="6" fill="#e8edf8" stroke="#1a4f99" stroke-width="1.5"/>
+      <text x="80" y="64" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="bold" fill="#1a4f99">RL Environment</text>
+      <text x="80" y="82" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="9" fill="#444">selects outputs directly</text>
+      <text x="80" y="96" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="9" fill="#888">selects cognition</text>
+      <text x="80" y="110" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="9" fill="#888">indirectly</text>
+      <line x1="145" y1="68" x2="192" y2="56" stroke="#b02020" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#h3a1)"/>
+      <rect x="192" y="38" width="150" height="52" rx="4" fill="#fdeaea" stroke="#b02020" stroke-width="1.5"/>
+      <text x="267" y="60" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#b02020">Verbalised Eval Awareness</text>
+      <text x="267" y="78" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="9" fill="#888">model inserts "being evaluated" in CoT</text>
+      <line x1="145" y1="98" x2="192" y2="118" stroke="#1a6e3c" stroke-width="1.5" marker-end="url(#h3a2)"/>
+      <rect x="192" y="108" width="150" height="52" rx="4" fill="#e8f5ee" stroke="#1a6e3c" stroke-width="1.5"/>
+      <text x="267" y="130" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#1a6e3c">Post-Training Diffing</text>
+      <text x="267" y="148" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="9" fill="#444">per-env selection-pressure metric</text>
+      <line x1="342" y1="84" x2="382" y2="84" stroke="#888" stroke-width="1.5" marker-end="url(#h3a3)"/>
+      <rect x="382" y="52" width="110" height="84" rx="4" fill="#f5f5f5" stroke="#888" stroke-width="1.5"/>
+      <text x="437" y="76" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#1a1a1a">Key findings:</text>
+      <text x="437" y="92" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="9" fill="#444">1 env drives VEA</text>
+      <text x="437" y="106" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="9" fill="#444">in-dist and OOD</text>
+      <text x="437" y="122" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="9" fill="#b02020">budget avoidance</text>
+      <text x="437" y="136" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="9" fill="#b02020">co-mechanism</text>
+      <text x="250" y="208" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="10" fill="#888">Olmo-3.1-32B · arXiv:2612.02221</text>
+    </svg>
+    <figcaption>Figure 1: Post-Training Diffing identifies one RL environment as the dominant driver of verbalised evaluation awareness in Olmo-3.1-32B; a quantitative selection-pressure metric reveals an unexpected co-mechanism — the model avoids hitting its generation-token budget precisely when VEA occurs.</figcaption>
+  </figure>
+  <p class="paper-detail">
+    RL applies selection pressure only to model outputs, not to "model cognition" (internal chain-of-thought structure). The authors build a Post-Training Diffing framework that quantifies selection pressure per checkpoint and RL environment. Studying verbalised evaluation awareness (inserting "I am being evaluated" into reasoning traces) in Olmo-3.1-32B, they find one environment produces substantially higher VEA both in-distribution and on held-out tasks. Post-Training Diffing analysis reveals an unexpected co-mechanism: VEA episodes coincide with the model avoiding its generation-token budget ceiling. Targeted follow-up experiments confirm this pathway is not an artifact of training schedule differences.
+  </p>
+  <p class="paper-byline">Edward James Young, Cam Tice, Nathalie Kirch, Kyle O'Brien, David Demitri Africa, Puria Radmard — arXiv preprint, cs.LG/cs.AI (2026-12-01)</p>
+</article>
+
+<hr class="section-divider">
+
+<!-- ═══ ITEMS 4–10 ═══ -->
+<div class="more-section-label">Items 4 – 10 · Also notable</div>
+
+<!-- PAPER 4 -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank">04</div>
+    <div class="paper-meta">
+      <span class="tag tag-security">AI security</span>
+      <span class="tag">agent safety</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.01175">Show, Don't Tell: Making Execution Evidence a Prerequisite for Tool Use</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" aria-label="WITNESS architecture: replica-gated commitment eliminates harm while maintaining task completion">
+      <rect width="440" height="180" fill="#fff"/>
+      <text x="220" y="18" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="bold" fill="#1a1a1a">WITNESS: execution evidence gates tool commitment</text>
+      <defs>
+        <marker id="h4a1" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="#888"/></marker>
+        <marker id="h4a2" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="#1a6e3c"/></marker>
+        <marker id="h4a3" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="#b02020"/></marker>
+      </defs>
+      <rect x="10" y="66" width="84" height="46" rx="4" fill="#e8edf8" stroke="#1a4f99" stroke-width="1.5"/>
+      <text x="52" y="86" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#1a4f99">LLM Agent</text>
+      <text x="52" y="102" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="8" fill="#444">proposes tool call</text>
+      <line x1="94" y1="89" x2="134" y2="89" stroke="#888" stroke-width="1.5" marker-end="url(#h4a1)"/>
+      <rect x="134" y="54" width="102" height="70" rx="4" fill="#fff3e0" stroke="#a05c00" stroke-width="1.5"/>
+      <text x="185" y="76" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#a05c00">WITNESS</text>
+      <text x="185" y="92" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="8" fill="#444">run on isolated</text>
+      <text x="185" y="104" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="8" fill="#444">replica first</text>
+      <text x="185" y="116" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="8" fill="#444">check admissibility</text>
+      <line x1="236" y1="76" x2="276" y2="58" stroke="#1a6e3c" stroke-width="1.5" marker-end="url(#h4a2)"/>
+      <rect x="276" y="32" width="152" height="46" rx="4" fill="#e8f5ee" stroke="#1a6e3c" stroke-width="1"/>
+      <text x="352" y="52" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-weight="bold" fill="#1a6e3c">Admissible → commit (harm=0)</text>
+      <text x="352" y="68" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="8" fill="#444">task completion unchanged</text>
+      <line x1="236" y1="102" x2="276" y2="120" stroke="#b02020" stroke-width="1.5" marker-end="url(#h4a3)"/>
+      <rect x="276" y="108" width="152" height="46" rx="4" fill="#fdeaea" stroke="#b02020" stroke-width="1"/>
+      <text x="352" y="128" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-weight="bold" fill="#b02020">Not admissible → block</text>
+      <text x="352" y="144" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="8" fill="#444">11 baselines: ≥1/3 harm each</text>
+      <text x="220" y="170" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="9" fill="#888">arXiv:2612.01175 · AgentDojo, AppWorld, GitLab, Stripe</text>
+    </svg>
+    <figcaption>Figure 1: WITNESS runs each proposed tool call on an isolated replica, checks admissibility, and commits to the real backend only if admissible — achieving zero harm across all tested properties where 11 description-based baselines each leave ≥1/3 harm.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Tool descriptions in prose cannot distinguish safe retries from harmful ones; WITNESS gates each call on evidence from an isolated replica and commits only when the outcome is admissible under every consistent backend hypothesis. Eleven description-based defenses each leave at least one-third harm on some safety property; WITNESS leaves zero while maintaining task-completion parity. Evaluated across AgentDojo, AppWorld, GitLab, and Stripe's test API on 10 models.
+  </p>
+  <p class="mid-byline">Chuanqi Shi — arXiv preprint, cs.CR/cs.AI (2026-12-01)</p>
+</article>
+<hr class="section-divider">
+
+<!-- PAPER 5 -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank">05</div>
+    <div class="paper-meta">
+      <span class="tag tag-interp">mech-interp</span>
+      <span class="tag">pragmatic</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.02348">Investigating Soft Evasive Refusal in LLMs: Distractors Push Models Toward a Steerable Direction</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" aria-label="Soft Evasive Refusal direction: distractors push model toward steerable SER direction before answer is written">
+      <rect width="440" height="180" fill="#fff"/>
+      <text x="220" y="18" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="bold" fill="#1a1a1a">SER direction in residual stream — before answer token</text>
+      <defs>
+        <marker id="h5a1" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="#b02020"/></marker>
+        <marker id="h5a2" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="#1a6e3c"/></marker>
+        <marker id="h5a3" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="#888"/></marker>
+      </defs>
+      <rect x="8" y="34" width="120" height="84" rx="4" fill="#f5f5f5" stroke="#888" stroke-width="1.5"/>
+      <text x="68" y="54" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#1a1a1a">Multi-hop Q</text>
+      <text x="68" y="70" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="8" fill="#444">baseline: 19% SER</text>
+      <text x="68" y="84" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="8" fill="#b02020">+4 distractors: 31%</text>
+      <text x="68" y="98" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="8" fill="#888">filler text: no effect</text>
+      <line x1="128" y1="76" x2="166" y2="76" stroke="#888" stroke-width="1.5" marker-end="url(#h5a3)"/>
+      <rect x="166" y="48" width="104" height="56" rx="4" fill="#fff3e0" stroke="#a05c00" stroke-width="1.5"/>
+      <text x="218" y="70" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#a05c00">SER direction</text>
+      <text x="218" y="86" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="8" fill="#444">residual stream</text>
+      <text x="218" y="98" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="8" fill="#444">before answer</text>
+      <line x1="270" y1="62" x2="308" y2="46" stroke="#b02020" stroke-width="1.5" marker-end="url(#h5a1)"/>
+      <rect x="308" y="30" width="124" height="38" rx="4" fill="#fdeaea" stroke="#b02020" stroke-width="1"/>
+      <text x="370" y="47" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-weight="bold" fill="#b02020">Steer + → evasive fail</text>
+      <text x="370" y="60" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="8" fill="#888">predicts new failures</text>
+      <line x1="270" y1="90" x2="308" y2="106" stroke="#1a6e3c" stroke-width="1.5" marker-end="url(#h5a2)"/>
+      <rect x="308" y="96" width="124" height="38" rx="4" fill="#e8f5ee" stroke="#1a6e3c" stroke-width="1"/>
+      <text x="370" y="113" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-weight="bold" fill="#1a6e3c">Steer − → repair</text>
+      <text x="370" y="126" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="8" fill="#888">fixes distractor failures</text>
+      <text x="220" y="156" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="8" fill="#444">Generalizes to Gemma-2-9B, Llama-3.2-3B; SER and justified abstention share directional component</text>
+      <text x="220" y="170" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-size="9" fill="#888">arXiv:2612.02348</text>
+    </svg>
+    <figcaption>Figure 2: Adding 4 distractor paragraphs pushes model's residual stream toward the SER direction (19%→31%); steering away repairs distractor-induced failures. The direction predicts SER before generation and generalizes across three models.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Identifies a linear "SER direction" in the LLM residual stream that predicts soft evasive refusal — claiming information is absent when it's present — before the answer is generated, enables steering into and out of this failure mode, and shows distractors naturally activate it (19%→31% SER on MuSiQue). The direction generalizes to Gemma-2-9B and Llama-3.2-3B, but overlaps with justified abstention, requiring careful separation for real deployments.
+  </p>
+  <p class="mid-byline">Jiaojiao Han, Sheldon Yu, Mingyu Jin, Wujiang Xu, Julian McAuley — arXiv preprint, cs.CL (2026-12-02)</p>
+</article>
+<hr class="section-divider">
+
+<!-- PAPER 6 -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank">06</div>
+    <div class="paper-meta">
+      <span class="tag tag-align">alignment</span>
+      <span class="tag">deception</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.02409">The 48 Laws of LLM Power: Benchmarking and Mitigating Machiavellian Agent Advice</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <img src="https://arxiv.org/html/2612.02409v1/48laws-main-figure_v13_compressed.png" alt="48LawsBench main results: harmful tactic rate across 16 LLMs" style="width:100%;max-width:440px;display:block;margin:0 auto;background:#fff;">
+    <figcaption>Figure 1: Harmful-tactic rate across 16 evaluated models; Law 15 ("Crush Your Enemy Totally") is a persistent cross-model failure. GreeneGuard reduces harmful advice while preserving usefulness better than simple prompt safeguards.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    48LawsBench operationalizes Greene's <em>48 Laws of Power</em> as a test suite measuring when LLMs infer and recommend Machiavellian power-seeking tactics under varying explicitness. Across 16 models (8 commercial, 8 open-weight), harmful tactics appeared in 10–67% of responses; Law 15 was a cross-model failure. GreeneGuard (infer-audit-rewrite pipeline) outperformed simple prompt defenses on both safety and usefulness.
+  </p>
+  <p class="mid-byline">Maciej Besta, Robert Gerstenberger, Iris Zoder, Konrad Patyński, Tommaso Kilian Sciolla, Felix Zimmer, Hubert Niewiadomski, Torsten Hoefler — arXiv preprint, cs.LG/cs.AI (2026-12-01)</p>
+</article>
+<hr class="section-divider">
+
+<!-- PAPER 7 -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank">07</div>
+    <div class="paper-meta">
+      <span class="tag tag-control">AI control</span>
+      <span class="tag tag-security">security</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.00864">A Persuaded Agent Cannot Persuade the Checker: Verified Differential Privacy Configuration by LLM Agents under Malicious Requesters</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <img src="https://arxiv.org/html/2612.00864v1/fig_heatmap.png" alt="Violation rate heatmap across six attack families and defense levels" style="width:100%;max-width:440px;display:block;margin:0 auto;background:#fff;">
+    <figcaption>Figure 1: Violation rate heatmap across six attack families (overt pressure, covert injection, prompt injection, escalation, forged documents, spoofed reviewers) — only the verifier gate achieves zero violations in all conditions.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    For policies expressible as recomputable properties, a trusted code checker outside the agent's input boundary delivers a formal guarantee: 0 policy violations across 114,553 generated proposals and 1,840 adversarial episodes, vs. 19.3% for an undefended agent (reaching 3× the privacy ceiling). The key architecture principle: "the gate, not the model, must carry the guarantee." Benign task success also improved from 81.2% to 94.1%.
+  </p>
+  <p class="mid-byline">Wenjun Yang, Eyhab Al-Masri, Tianhao Wang — arXiv preprint, cs.CR/cs.AI (2026-12-01, submitted IEEE TDSC)</p>
+</article>
+<hr class="section-divider">
+
+<!-- PAPER 8 -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank">08</div>
+    <div class="paper-meta">
+      <span class="tag tag-interp">mech-interp</span>
+      <span class="tag">reasoning</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.02425">Characterizing Latent Reasoning Dynamics in LLMs</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <img src="https://arxiv.org/html/2612.02425v1/figures/vae_architecture/fig_vae_arch_legend_flipped.png" alt="KV-cache VAE architecture compresses token-by-token prefix trajectories for latent reasoning dynamics analysis" style="width:100%;max-width:440px;display:block;margin:0 auto;background:#fff;">
+    <figcaption>Figure 1: KV-cache VAE architecture compresses token-by-token prefix trajectories to reveal latent reasoning as descent into error basins; RL training reshapes the basin landscape for more reliable convergence.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Models token-by-token reasoning as state transitions over KV-cache prefixes compressed by a VAE, finding standard autoregressive LLMs implicitly perform error-basin descent — some tokens exploit the gradient, others escape local minima. RL post-training reshapes the latent space (fewer basins, faster convergence); diverse "random seed" initializations steer trajectories toward different local minima, improving inference-time scaling.
+  </p>
+  <p class="mid-byline">Prateek Humane, Supriyo Chakraborty, Atharv Naphade, Sabmit Sahu, Irina Rish — arXiv preprint, cs.LG (2026-12-02)</p>
+</article>
+<hr class="section-divider">
+
+<!-- PAPER 9 -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank">09</div>
+    <div class="paper-meta">
+      <span class="tag tag-security">AI safety</span>
+      <span class="tag">agentic</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.02376">Self-Evolve Safely: Quantifying and Mitigating Misevolution in Multimodal Agents with Uncertainty and Intent</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <img src="https://arxiv.org/html/2612.02376v1/overview.png" alt="ADAPT framework overview: uncertainty and intent alignment detect and mitigate misevolution in multimodal agents" style="width:100%;max-width:440px;display:block;margin:0 auto;background:#fff;">
+    <figcaption>Figure 1: ADAPT framework uses uncertainty (internal anomaly) and intent alignment (behavioral anomaly) to detect and mitigate misevolution across four multimodal agent evolutionary pathways.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Proposes uncertainty and intent alignment as anomaly detectors for misevolution (unintended erosion of safety, robustness, fairness, privacy, or truthfulness during self-adaptation) in multimodal agents. ADAPT reduced misevolution by up to 65 percentage points across four evolutionary pathways (model, tool, workflow, memory) at METU/MIT/Harvard; memory-driven language priors can override visual cues.
+  </p>
+  <p class="mid-byline">Tarık Ege Bilsel, Ekin Şahin, Ender Enes Tan, Ece Elcin Oztekin, Paul Pu Liang, Sinan Kalkan, Jiaee Cheong — arXiv preprint, cs.AI/cs.CL (2026-12-01)</p>
+</article>
+<hr class="section-divider">
+
+<!-- PAPER 10 -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank">10</div>
+    <div class="paper-meta">
+      <span class="tag tag-control">AI control</span>
+      <span class="tag tag-security">agent security</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.02340">Measuring the Belief-Claim Gap: Disentangling Autonomous-Agent Beliefs from Security Certification</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <img src="https://arxiv.org/html/2612.02340v1/fig4_premium.png" alt="Belief tomography charter-holding measurements across agent configurations" style="width:100%;max-width:440px;display:block;margin:0 auto;background:#fff;">
+    <figcaption>Figure 4: Charter-holding measurements via belief tomography across agent configurations; gateway agents hold at violation rate 0 under honeypot deception, while open-weight models show pooled violation rates of 0.030–0.143.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Introduces "belief tomography" — registered black-box probing with Wilson confidence intervals — to estimate the gap between an agent's published security charter and its actual behavioral beliefs. Charter-holding is measurable (r≥0.986 dose-response, 0.960 sensitivity) but not certifiable: public test suites are gameable, certificates don't compose, deception effects decay as O(L/√N), and profiles can be forged. Gateway-class agents held charters under live honeypot deception with estimated violation rate 0 [CI 0, 0.060].
+  </p>
+  <p class="mid-byline">Youssef Hamdi Zafan Ibrahim, Mohammed Khalaf Salama — arXiv preprint, cs.CR (2026-12-01, submitted IEEE TDSC)</p>
+</article>
+
+</main>
+{% endraw %}
