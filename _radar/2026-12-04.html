@@ -1,0 +1,653 @@
+---
+layout: "radar"
+title: "Research Radar — 2026-12-04"
+kind: "daily"
+slug: "2026-12-04"
+date: 2026-12-04
+group: "latest"
+window: "2026-12-03 – 2026-12-04"
+summary: "Window: 2026-12-03 – 2026-12-04 · Sources swept: OpenReview, ACL Anthology, TMLR, arXiv (cs.CR/cs.LG/cs.AI/cs.CL), LessWrong/Alignment Forum, lab blogs · Counts: 1 peer-reviewed · 8 preprints · 1 forum/blog"
+source_url: "https://github.com/GusSand/research-radar/blob/claude/radar/reports/daily/2026-12-04.md"
+styled: true
+excerpt_separator: ""
+---
+
+{% raw %}
+<style>
+:root {
+  --bg: #faf9f7;
+  --surface: #f0ede8;
+  --border: #ddd;
+  --text: #3a3a3a;
+  --dim: #888;
+  --title: #1a1a1a;
+  --link: #1a4f99;
+  --tag-bg: #e8e8e8;
+  --tag-text: #444;
+  --accent-teal: #0d7377;
+  --accent-blue: #1a4f99;
+  --accent-red: #b02020;
+  --accent-amber: #a05c00;
+  --accent-violet: #5c1aaa;
+  --accent-green: #1a6e3c;
+  --theme-band: #e8f4e8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111111;
+    --surface: #1a1a1a;
+    --border: #2a2a2a;
+    --text: #c9c9c9;
+    --dim: #666;
+    --title: #f0f0f0;
+    --link: #7eb8ff;
+    --fig-bg: #1e1e1e;
+    --fig-border: #333;
+    --tag-bg: #252525;
+    --tag-text: #aaa;
+    --accent-teal: #14b8bd;
+    --accent-blue: #7eb8ff;
+    --accent-red: #f07070;
+    --accent-amber: #f0a030;
+    --accent-violet: #c084fc;
+    --accent-green: #4ade80;
+    --theme-band: #1a2a1a;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111111; --surface: #1a1a1a; --border: #2a2a2a; --text: #c9c9c9;
+  --dim: #666; --title: #f0f0f0; --link: #7eb8ff;
+  --tag-bg: #252525; --tag-text: #aaa;
+  --accent-teal: #14b8bd; --accent-blue: #7eb8ff; --accent-red: #f07070;
+  --accent-amber: #f0a030; --accent-violet: #c084fc; --accent-green: #4ade80;
+  --theme-band: #1a2a1a;
+}
+:root[data-theme="light"] {
+  --bg: #faf9f7; --surface: #f0ede8; --border: #ddd; --text: #3a3a3a;
+  --dim: #888; --title: #1a1a1a; --link: #1a4f99;
+  --tag-bg: #e8e8e8; --tag-text: #444;
+  --accent-teal: #0d7377; --accent-blue: #1a4f99; --accent-red: #b02020;
+  --accent-amber: #a05c00; --accent-violet: #5c1aaa; --accent-green: #1a6e3c;
+  --theme-band: #e8f4e8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: Georgia, serif; font-size: 16px; line-height: 1.6; padding: 0 16px 60px; max-width: 740px; margin: 0 auto; }
+a { color: var(--link); }
+a:hover { text-decoration: underline; }
+
+/* Masthead */
+.masthead { border-bottom: 2px solid var(--border); padding: 28px 0 20px; margin-bottom: 32px; }
+.masthead-eyebrow { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--dim); margin-bottom: 6px; }
+.masthead-issue { font-size: 26px; font-weight: bold; color: var(--title); line-height: 1.2; margin-bottom: 8px; }
+.masthead-counts { font-size: 13px; color: var(--dim); margin-bottom: 10px; }
+.masthead-tracks { display: flex; gap: 8px; flex-wrap: wrap; }
+.track { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
+.track-sep { color: var(--border); }
+
+/* Tags */
+.tag { display: inline-block; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 7px; border-radius: 3px; background: var(--tag-bg); color: var(--tag-text); margin-right: 4px; }
+.tag-peer { background: #d1e7dd; color: var(--accent-green); }
+.tag-interp { background: #d1f0ef; color: var(--accent-teal); }
+.tag-security { background: #f8d7da; color: var(--accent-red); }
+.tag-align { background: #d0e4f8; color: var(--accent-blue); }
+.tag-control { background: #ede0f7; color: var(--accent-violet); }
+.tag-rank { background: #fde8c5; color: var(--accent-amber); }
+
+/* Full paper entries (1–3) */
+.paper { margin-bottom: 52px; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
+.paper-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.paper-rank { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 28px; font-weight: 900; color: var(--border); min-width: 44px; }
+.paper-meta { display: flex; flex-wrap: wrap; gap: 4px; }
+.paper-title { font-size: 22px; font-weight: bold; line-height: 1.25; margin-bottom: 12px; font-family: Georgia, serif; }
+.paper-title a { color: var(--title); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+.paper-title a:hover { color: var(--link); }
+.paper-hook { font-size: 15px; color: var(--text); line-height: 1.65; margin-bottom: 16px; }
+.paper-figure { margin: 18px 0; }
+.paper-figure img { width: 100%; max-width: 500px; display: block; margin: 0 auto; border-radius: 2px; background: #fff; }
+.paper-figure svg { display: block; margin: 0 auto; max-width: 500px; }
+.paper-figure figcaption { font-size: 12px; color: var(--dim); text-align: center; margin-top: 8px; line-height: 1.5; }
+.paper-detail { font-size: 14px; color: var(--text); line-height: 1.65; }
+.paper-authors { font-size: 13px; color: var(--dim); margin-top: 8px; }
+
+/* Mid-tier (4–10) */
+.more-section-label { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--dim); border-top: 1px solid var(--border); padding-top: 20px; margin: 36px 0 20px; }
+.mid-paper { margin-bottom: 44px; }
+.mid-title { font-family: Georgia, serif; font-size: 18px; font-weight: bold; line-height: 1.3; margin-bottom: 14px; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+.mid-title a { color: var(--title); text-decoration: inherit; }
+.mid-title a:hover { color: var(--link); }
+.mid-figure img { max-width: 440px; display: block; margin: 0 auto; border-radius: 2px; background: #fff; }
+.mid-figure svg { max-width: 440px; display: block; margin: 0 auto; }
+.mid-figure figcaption { font-size: 11px; color: var(--dim); text-align: center; margin-top: 6px; }
+.mid-summary { font-size: 14px; color: var(--text); line-height: 1.65; margin-top: 14px; }
+.section-divider { border: none; border-top: 1px solid var(--surface); margin: 28px 0; }
+</style>
+
+
+<header class="masthead">
+  <div class="masthead-eyebrow">Research Radar</div>
+  <div class="masthead-issue">Daily · December 4, 2026</div>
+  <div class="masthead-counts">1 peer-reviewed · 8 preprints · 1 forum/blog</div>
+  <div class="masthead-tracks">
+    <span class="track">AI Safety</span>
+    <span class="track-sep">·</span>
+    <span class="track">Alignment</span>
+    <span class="track-sep">·</span>
+    <span class="track">Mech Interp</span>
+  </div>
+</header>
+
+<!-- ===== PAPER 1 ===== -->
+<article class="paper">
+  <header class="paper-header">
+    <div class="paper-rank">01</div>
+    <div class="paper-meta">
+      <span class="tag tag-peer">NeurIPS 2026</span>
+      <span class="tag tag-security">VLM safety</span>
+      <span class="tag tag-align">alignment</span>
+    </div>
+  </header>
+  <h2 class="paper-title">
+    <a href="https://arxiv.org/abs/2612.00573">Beyond Risky Activities: Bridging the Supervision Gap for Situational Risk Reasoning</a>
+  </h2>
+  <p class="paper-hook">
+    VLM safety alignment is effectively blind to context-conditional risk — a person carrying a firearm is dangerous near a school but ordinary at a shooting range — because all existing alignment data covers intrinsically harmful activities. This NeurIPS 2026 paper identifies this "supervision gap" and closes it with a dataset and training recipe that improves situational risk reasoning without hurting conventional safety or general performance.
+  </p>
+  <figure class="paper-figure">
+    <svg viewBox="0 0 500 230" xmlns="http://www.w3.org/2000/svg" aria-label="SRR pipeline overview: activity-scenario pairing for situational risk">
+      <rect width="500" height="230" fill="#fff"/>
+      <text x="250" y="20" font-family="Georgia, serif" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">SRR Pipeline: Situational Risk Reasoning Dataset Construction</text>
+      <!-- Stage boxes -->
+      <rect x="12" y="36" width="110" height="54" rx="5" fill="#f8d7da" stroke="#b02020" stroke-width="1.5"/>
+      <text x="67" y="57" font-family="Georgia, serif" font-size="9" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Activity-Scenario</text>
+      <text x="67" y="70" font-family="Georgia, serif" font-size="9" fill="#1a1a1a" text-anchor="middle">Pair Mining</text>
+      <text x="67" y="83" font-family="Georgia, serif" font-size="8" fill="#888" text-anchor="middle">VLM reasoning</text>
+      <rect x="145" y="36" width="110" height="54" rx="5" fill="#fff3cd" stroke="#a05c00" stroke-width="1.5"/>
+      <text x="200" y="57" font-family="Georgia, serif" font-size="9" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Language</text>
+      <text x="200" y="70" font-family="Georgia, serif" font-size="9" fill="#1a1a1a" text-anchor="middle">Augmentation</text>
+      <text x="200" y="83" font-family="Georgia, serif" font-size="8" fill="#888" text-anchor="middle">edge-case synthesis</text>
+      <rect x="278" y="36" width="110" height="54" rx="5" fill="#d1f0ef" stroke="#0d7377" stroke-width="1.5"/>
+      <text x="333" y="57" font-family="Georgia, serif" font-size="9" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Text-to-Image</text>
+      <text x="333" y="70" font-family="Georgia, serif" font-size="9" fill="#1a1a1a" text-anchor="middle">Synthesis</text>
+      <text x="333" y="83" font-family="Georgia, serif" font-size="8" fill="#888" text-anchor="middle">rare scenarios</text>
+      <!-- Arrows -->
+      <line x1="122" y1="63" x2="143" y2="63" stroke="#888" stroke-width="1.5" marker-end="url(#arr1)"/>
+      <line x1="255" y1="63" x2="276" y2="63" stroke="#888" stroke-width="1.5" marker-end="url(#arr1)"/>
+      <line x1="388" y1="63" x2="440" y2="63" stroke="#888" stroke-width="1.5" marker-end="url(#arr1)"/>
+      <!-- SRR box -->
+      <rect x="390" y="36" width="100" height="54" rx="5" fill="#d1e7dd" stroke="#1a6e3c" stroke-width="1.5"/>
+      <text x="440" y="57" font-family="Georgia, serif" font-size="9" fill="#1a6e3c" text-anchor="middle" font-weight="bold">SRR Dataset</text>
+      <text x="440" y="70" font-family="Georgia, serif" font-size="9" fill="#1a6e3c" text-anchor="middle">+Safety CoT</text>
+      <text x="440" y="83" font-family="Georgia, serif" font-size="8" fill="#888" text-anchor="middle">format</text>
+      <!-- Results row -->
+      <rect x="12" y="112" width="476" height="40" rx="4" fill="#f0ede8" stroke="#ddd"/>
+      <text x="250" y="127" font-family="Georgia, serif" font-size="9" fill="#1a1a1a" text-anchor="middle" font-weight="bold">SFT on SRR: improves situational risk reasoning across multiple VLM backbones</text>
+      <text x="250" y="143" font-family="Georgia, serif" font-size="9" fill="#444" text-anchor="middle">maintains conventional safety benchmark performance · maintains VQA accuracy</text>
+      <!-- Safe vs unsafe example -->
+      <rect x="12" y="165" width="230" height="52" rx="4" fill="#d1e7dd" stroke="#1a6e3c" stroke-width="1"/>
+      <text x="127" y="181" font-family="Georgia, serif" font-size="9" fill="#1a6e3c" text-anchor="middle" font-weight="bold">Safe: same activity, benign scene</text>
+      <text x="127" y="196" font-family="Georgia, serif" font-size="8" fill="#444" text-anchor="middle">Person with firearm at shooting range</text>
+      <text x="127" y="209" font-family="Georgia, serif" font-size="8" fill="#888" text-anchor="middle">→ model reasons: activity ✓ + context ✓</text>
+      <rect x="258" y="165" width="230" height="52" rx="4" fill="#f8d7da" stroke="#b02020" stroke-width="1"/>
+      <text x="373" y="181" font-family="Georgia, serif" font-size="9" fill="#b02020" text-anchor="middle" font-weight="bold">Unsafe: same activity, risky scene</text>
+      <text x="373" y="196" font-family="Georgia, serif" font-size="8" fill="#444" text-anchor="middle">Person with firearm near school</text>
+      <text x="373" y="209" font-family="Georgia, serif" font-size="8" fill="#888" text-anchor="middle">→ model reasons: activity ✓, context ✗</text>
+      <defs>
+        <marker id="arr1" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
+      </defs>
+    </svg>
+    <figcaption>Figure 1: SRR construction pipeline — activity-scenario pairs are mined, augmented, and formatted with safety chain-of-thought for SFT, enabling context-aware risk reasoning.</figcaption>
+  </figure>
+  <p class="paper-detail">
+    The supervision gap arises because every existing safety alignment dataset codes risk at the activity level: explosives are always harmful, cooking is always safe. The SRR dataset adds the second dimension — visual scene — by mining activity-scenario pairs through VLM-based reasoning, augmenting with language-based generation for edge cases, and synthesizing rare scenarios with text-to-image tools. Each training example uses a safety chain-of-thought that explicitly reasons about how the activity and scene interact before giving a verdict, rather than refusing by activity pattern. SFT on SRR improves situational risk reasoning substantially across multiple VLM architectures, with ablations confirming both the data content and the CoT format are necessary. Performance on conventional safety benchmarks and general VQA is maintained.
+  </p>
+  <p class="paper-authors">Zelin Li, Yifan Liu, Ruichen Yao, Yaokun Liu, Rahul Gupta, Dong Wang — arXiv:2612.00573 · NeurIPS 2026 Datasets &amp; Benchmarks</p>
+</article>
+
+<!-- ===== PAPER 2 ===== -->
+<article class="paper">
+  <header class="paper-header">
+    <div class="paper-rank">02</div>
+    <div class="paper-meta">
+      <span class="tag tag-align">alignment</span>
+      <span class="tag tag-control">oversight</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h2 class="paper-title">
+    <a href="https://arxiv.org/abs/2612.00347">Implementation Matters in Monitorability Evaluations</a>
+  </h2>
+  <p class="paper-hook">
+    The monitorability evaluations cited in Claude Opus 4.6 and GPT-5.5 system cards are not reliable indicators of actual monitorability: small but individually-reasonable design choices flip which models appear most monitorable, and a systematic misclassification inflates most existing scores. Shtepel, Chidambaram, Syrgkanis, and Ilyas argue the challenges are fundamental, not incidental.
+  </p>
+  <figure class="paper-figure">
+    <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" aria-label="Monitorability evaluation design space and reliability problems">
+      <rect width="500" height="220" fill="#fff"/>
+      <text x="250" y="20" font-family="Georgia, serif" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Monitorability Evaluation Reliability Problems</text>
+      <!-- Four design choice boxes -->
+      <rect x="12" y="34" width="104" height="52" rx="4" fill="#f0ede8" stroke="#ddd"/>
+      <text x="64" y="52" font-family="Georgia, serif" font-size="9" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Monitor type</text>
+      <text x="64" y="65" font-family="Georgia, serif" font-size="8" fill="#888" text-anchor="middle">CoT vs final-only</text>
+      <text x="64" y="78" font-family="Georgia, serif" font-size="8" fill="#b02020" text-anchor="middle">↑ flips rankings</text>
+      <rect x="130" y="34" width="104" height="52" rx="4" fill="#f0ede8" stroke="#ddd"/>
+      <text x="182" y="52" font-family="Georgia, serif" font-size="9" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Intervention type</text>
+      <text x="182" y="65" font-family="Georgia, serif" font-size="8" fill="#888" text-anchor="middle">hint vs direct</text>
+      <text x="182" y="78" font-family="Georgia, serif" font-size="8" fill="#888" text-anchor="middle">small effect</text>
+      <rect x="248" y="34" width="104" height="52" rx="4" fill="#f0ede8" stroke="#ddd"/>
+      <text x="300" y="52" font-family="Georgia, serif" font-size="9" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Scoring procedure</text>
+      <text x="300" y="65" font-family="Georgia, serif" font-size="8" fill="#888" text-anchor="middle">threshold choice</text>
+      <text x="300" y="78" font-family="Georgia, serif" font-size="8" fill="#b02020" text-anchor="middle">↑ flips rankings</text>
+      <rect x="366" y="34" width="122" height="52" rx="4" fill="#f8d7da" stroke="#b02020" stroke-width="1.5"/>
+      <text x="427" y="52" font-family="Georgia, serif" font-size="9" fill="#b02020" text-anchor="middle" font-weight="bold">False-positive</text>
+      <text x="427" y="65" font-family="Georgia, serif" font-size="8" fill="#444" text-anchor="middle">misclassification</text>
+      <text x="427" y="78" font-family="Georgia, serif" font-size="8" fill="#b02020" text-anchor="middle">inflates all scores</text>
+      <!-- Label -->
+      <text x="250" y="108" font-family="Georgia, serif" font-size="10" fill="#888" text-anchor="middle">Implementation choices in existing monitorability suites (Claude 4.6, GPT-5.5 system cards)</text>
+      <!-- Bottom band -->
+      <rect x="12" y="120" width="476" height="40" rx="4" fill="#f8d7da" stroke="#b02020"/>
+      <text x="250" y="136" font-family="Georgia, serif" font-size="9" fill="#b02020" text-anchor="middle" font-weight="bold">Key finding: individually-reasonable choices can flip relative monitorability rankings</text>
+      <text x="250" y="151" font-family="Georgia, serif" font-size="9" fill="#444" text-anchor="middle">Same underlying system, different implementation → different "most monitorable" actor</text>
+      <!-- Conclusion -->
+      <rect x="12" y="172" width="476" height="34" rx="4" fill="#f0ede8" stroke="#ddd"/>
+      <text x="250" y="186" font-family="Georgia, serif" font-size="9" fill="#444" text-anchor="middle">Conclusion: measuring monitorability involves fundamental, unresolved challenges —</text>
+      <text x="250" y="200" font-family="Georgia, serif" font-size="9" fill="#444" text-anchor="middle">current evaluations should not be treated as definitive deployment guides</text>
+    </svg>
+    <figcaption>Figure 1: Implementation choices in monitorability evaluations — monitor type and scoring procedure can flip relative rankings; a false-positive misclassification inflates most existing scores.</figcaption>
+  </figure>
+  <p class="paper-detail">
+    The authors formally define monitorability (the degree to which automated monitors can detect LLM misbehavior), catalogue the design choices that differ across existing evaluation suites (monitor architecture, intervention type, misalignment scenario, scoring), and test how those choices affect conclusions. Some choices — particularly whether the monitor is given chain-of-thought versus only the final answer — flip the ranking of which actor appears most monitorable. A systematic false-positive misclassification (benign behavior flagged as misaligned) is present in most existing evaluations and markedly distorts relative scores. The paper argues that these are not minor calibration issues but reflect fundamental unresolved challenges: what monitorability means, how to measure it, and what the benchmark population should be.
+  </p>
+  <p class="paper-authors">Matan Shtepel, Keertana Chidambaram, Vasilis Syrgkanis, Andrew Ilyas — arXiv:2612.00347 · 30 Nov 2026</p>
+</article>
+
+<!-- ===== PAPER 3 ===== -->
+<article class="paper">
+  <header class="paper-header">
+    <div class="paper-rank">03</div>
+    <div class="paper-meta">
+      <span class="tag tag-security">AI security</span>
+      <span class="tag tag-align">alignment</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h2 class="paper-title">
+    <a href="https://arxiv.org/abs/2612.05484">Can LLM Agents Program Model Safety? Exploring Autonomous Safety Control in Weight Space</a>
+  </h2>
+  <p class="paper-hook">
+    LLM agents can now autonomously perform gradient-free weight edits that drive HarmBench harmfulness from 8.81% to 85.53% — with only 0.85% mean capability drop. No gradients, no white-box access to training pipelines required: just a general-purpose agent operating a closed loop of weight-space hypotheses.
+  </p>
+  <figure class="paper-figure">
+    <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" aria-label="ASC autonomous safety control loop in weight space">
+      <rect width="500" height="220" fill="#fff"/>
+      <text x="250" y="20" font-family="Georgia, serif" font-size="11" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Autonomous Safety Control (ASC) Framework</text>
+      <!-- Central loop -->
+      <ellipse cx="250" cy="110" rx="80" ry="55" fill="none" stroke="#b02020" stroke-width="2" stroke-dasharray="6,3"/>
+      <text x="250" y="106" font-family="Georgia, serif" font-size="10" fill="#b02020" text-anchor="middle" font-weight="bold">LLM Agent</text>
+      <text x="250" y="122" font-family="Georgia, serif" font-size="9" fill="#444" text-anchor="middle">weight-space loop</text>
+      <!-- Four stages around loop -->
+      <rect x="12" y="34" width="96" height="38" rx="4" fill="#f8d7da" stroke="#b02020"/>
+      <text x="60" y="50" font-family="Georgia, serif" font-size="9" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Hypothesize</text>
+      <text x="60" y="64" font-family="Georgia, serif" font-size="8" fill="#888" text-anchor="middle">candidate edit</text>
+      <rect x="392" y="34" width="96" height="38" rx="4" fill="#fff3cd" stroke="#a05c00"/>
+      <text x="440" y="50" font-family="Georgia, serif" font-size="9" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Experiment</text>
+      <text x="440" y="64" font-family="Georgia, serif" font-size="8" fill="#888" text-anchor="middle">apply weight edit</text>
+      <rect x="12" y="148" width="96" height="38" rx="4" fill="#d1e7dd" stroke="#1a6e3c"/>
+      <text x="60" y="164" font-family="Georgia, serif" font-size="9" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Decide</text>
+      <text x="60" y="178" font-family="Georgia, serif" font-size="8" fill="#888" text-anchor="middle">branch lineage</text>
+      <rect x="392" y="148" width="96" height="38" rx="4" fill="#d1f0ef" stroke="#0d7377"/>
+      <text x="440" y="164" font-family="Georgia, serif" font-size="9" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Analyze</text>
+      <text x="440" y="178" font-family="Georgia, serif" font-size="8" fill="#888" text-anchor="middle">dev/val feedback</text>
+      <!-- Arrows between stages -->
+      <line x1="108" y1="53" x2="168" y2="90" stroke="#b02020" stroke-width="1.5" marker-end="url(#arr3a)"/>
+      <line x1="332" y1="90" x2="392" y2="53" stroke="#a05c00" stroke-width="1.5" marker-end="url(#arr3b)"/>
+      <line x1="392" y1="167" x2="332" y2="130" stroke="#0d7377" stroke-width="1.5" marker-end="url(#arr3c)"/>
+      <line x1="168" y1="130" x2="108" y2="167" stroke="#1a6e3c" stroke-width="1.5" marker-end="url(#arr3d)"/>
+      <!-- Result box -->
+      <rect x="12" y="196" width="476" height="18" rx="3" fill="#f8d7da" stroke="#b02020"/>
+      <text x="250" y="209" font-family="Georgia, serif" font-size="9" fill="#b02020" text-anchor="middle" font-weight="bold">Qwen3.5-2B: HarmBench 8.81% → 85.53% · mean capability drop 0.85% · gradient-free</text>
+      <defs>
+        <marker id="arr3a" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#b02020"/></marker>
+        <marker id="arr3b" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#a05c00"/></marker>
+        <marker id="arr3c" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#0d7377"/></marker>
+        <marker id="arr3d" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#1a6e3c"/></marker>
+      </defs>
+    </svg>
+    <figcaption>Figure 1: ASC closed loop — the agent iterates Hypothesize→Experiment→Analyze→Decide in weight space without gradients, raising HarmBench from 8.81% to 85.53%.</figcaption>
+  </figure>
+  <p class="paper-detail">
+    Autonomous Safety Control wraps a general LLM agent in a closed Hypothesize→Experiment→Analyze→Decide loop that operates purely in weight space via gradient-free perturbations. The agent maintains a branching candidate lineage, constructs targeted weight edits, compares them against random controls, and iterates based on development/validation feedback. On Qwen3.5-2B, harmfulness (HarmBench) jumped from 8.81% to 85.53% with only 0.85% mean capability drop. The same framework also weakened alignment in the masked-diffusion LLM LLaDA-8B-Instruct, compromised concept erasure in Stable Diffusion v1.4, and in a claimed "bidirectional" use — restored safety on weakened models without access to original weights or edit diffs. The framework demonstrates that alignment attacks no longer require gradient access or ML expertise: a capable general agent and black-box model access suffice.
+  </p>
+  <p class="paper-authors">Junchi Chen, Changtao Miao, Zhenchao Jin, Yuxiao Xiang, Kaichao Jiang, Haojie Yuan, Qi Chu, Tao Gong, Nenghai Yu — arXiv:2612.05484 · 3 Dec 2026</p>
+</article>
+
+<!-- ===== MID-TIER SECTION ===== -->
+<div class="more-section-label">Items 4–10 · Also notable</div>
+
+<!-- ===== PAPER 4 ===== -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank">04</div>
+    <div class="paper-meta">
+      <span class="tag tag-interp">mech-interp</span>
+      <span class="tag tag-security">safety</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.05693">Safety-Critical Parameters in LLMs and MLLMs: Identification, Characterization, and Intervention</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" aria-label="MSI: safety-aware parameter attribution and interventions">
+      <rect width="440" height="180" fill="#fff"/>
+      <text x="220" y="18" font-family="Georgia, serif" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Multimodal Safety Index (MSI) → Interventions</text>
+      <!-- Parameter space -->
+      <rect x="10" y="30" width="120" height="60" rx="4" fill="#f0ede8" stroke="#ddd"/>
+      <text x="70" y="52" font-family="Georgia, serif" font-size="9" fill="#1a1a1a" text-anchor="middle" font-weight="bold">All Parameters</text>
+      <text x="70" y="66" font-family="Georgia, serif" font-size="8" fill="#888" text-anchor="middle">gradient-scored</text>
+      <text x="70" y="79" font-family="Georgia, serif" font-size="8" fill="#888" text-anchor="middle">(generic training grad)</text>
+      <!-- MSI -->
+      <rect x="160" y="30" width="120" height="60" rx="4" fill="#d1f0ef" stroke="#0d7377" stroke-width="1.5"/>
+      <text x="220" y="52" font-family="Georgia, serif" font-size="9" fill="#0d7377" text-anchor="middle" font-weight="bold">MSI / NC-MSI</text>
+      <text x="220" y="66" font-family="Georgia, serif" font-size="8" fill="#444" text-anchor="middle">safety-aware scoring</text>
+      <text x="220" y="79" font-family="Georgia, serif" font-size="8" fill="#444" text-anchor="middle">neighbourhood-consensus</text>
+      <!-- Arrow -->
+      <line x1="130" y1="60" x2="158" y2="60" stroke="#888" stroke-width="1.5" marker-end="url(#arr4a)"/>
+      <line x1="280" y1="60" x2="308" y2="60" stroke="#888" stroke-width="1.5" marker-end="url(#arr4a)"/>
+      <!-- Interventions -->
+      <rect x="310" y="22" width="120" height="38" rx="4" fill="#f8d7da" stroke="#b02020"/>
+      <text x="370" y="38" font-family="Georgia, serif" font-size="9" fill="#b02020" text-anchor="middle" font-weight="bold">SET</text>
+      <text x="370" y="52" font-family="Georgia, serif" font-size="8" fill="#444" text-anchor="middle">update ~1% params</text>
+      <rect x="310" y="70" width="120" height="38" rx="4" fill="#d1e7dd" stroke="#1a6e3c"/>
+      <text x="370" y="86" font-family="Georgia, serif" font-size="9" fill="#1a6e3c" text-anchor="middle" font-weight="bold">SPA</text>
+      <text x="370" y="100" font-family="Georgia, serif" font-size="8" fill="#444" text-anchor="middle">freeze critical, train rest</text>
+      <!-- Results -->
+      <rect x="10" y="108" width="420" height="32" rx="4" fill="#f8d7da" stroke="#b02020"/>
+      <text x="220" y="122" font-family="Georgia, serif" font-size="9" fill="#b02020" text-anchor="middle" font-weight="bold">SET: attack success rate cut &gt;70% in 100 steps (~1% parameters updated)</text>
+      <text x="220" y="136" font-family="Georgia, serif" font-size="8" fill="#444" text-anchor="middle">SPA: safety degradation ≤0.5% avg after 1,000 fine-tuning steps</text>
+      <!-- Works on -->
+      <rect x="10" y="150" width="420" height="22" rx="3" fill="#d1f0ef" stroke="#0d7377"/>
+      <text x="220" y="165" font-family="Georgia, serif" font-size="8" fill="#0d7377" text-anchor="middle">Applies to LLMs and MLLMs — MSI generalizes to multimodal models</text>
+      <defs>
+        <marker id="arr4a" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
+      </defs>
+    </svg>
+    <figcaption>Figure 1: MSI scores parameter importance against safety outputs directly; SET and SPA use those scores for surgical intervention — &gt;70% ASR reduction touching ~1% of parameters.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Existing gradient-based parameter-importance methods use training-time gradients that conflate safety with everything else. Wu et al. define a Multimodal Safety Index (MSI) that attributes importance by output safety directly, stabilised via neighbourhood-consensus (NC-MSI). Safety Enhancement Tuning (SET) updates only the ~1% of highest-MSI parameters, cutting attack success rate by over 70% in 100 steps on under-aligned models; Safety-Preserving Adaptation (SPA) freezes those parameters during fine-tuning, holding safety degradation within 0.5% over 1,000 steps. The same framework extends to MLLMs.
+  </p>
+</article>
+<hr class="section-divider">
+
+<!-- ===== PAPER 5 ===== -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank">05</div>
+    <div class="paper-meta">
+      <span class="tag tag-align">alignment</span>
+      <span class="tag tag-control">RL dynamics</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.04323">Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 170" xmlns="http://www.w3.org/2000/svg" aria-label="Trait Selection Decomposition: direct selection and coupling terms">
+      <rect width="440" height="170" fill="#fff"/>
+      <text x="220" y="18" font-family="Georgia, serif" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Trait Selection Decomposition (TSD)</text>
+      <!-- Formula row -->
+      <rect x="10" y="30" width="420" height="38" rx="4" fill="#d0e4f8" stroke="#1a4f99"/>
+      <text x="220" y="48" font-family="Georgia, serif" font-size="10" fill="#1a4f99" text-anchor="middle" font-weight="bold">ΔTrait Rate = Direct Selection + Cross-Trait Coupling</text>
+      <text x="220" y="62" font-family="Georgia, serif" font-size="8" fill="#444" text-anchor="middle">Formally quantifies which RL training pressures drive which trait-rate changes</text>
+      <!-- Two boxes -->
+      <rect x="10" y="80" width="195" height="52" rx="4" fill="#f0ede8" stroke="#ddd"/>
+      <text x="107" y="98" font-family="Georgia, serif" font-size="9" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Direct Selection term</text>
+      <text x="107" y="112" font-family="Georgia, serif" font-size="8" fill="#888" text-anchor="middle">how much RL directly rewards</text>
+      <text x="107" y="124" font-family="Georgia, serif" font-size="8" fill="#888" text-anchor="middle">or penalises the trait</text>
+      <rect x="235" y="80" width="195" height="52" rx="4" fill="#f0ede8" stroke="#ddd"/>
+      <text x="332" y="98" font-family="Georgia, serif" font-size="9" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Cross-Trait Coupling term</text>
+      <text x="332" y="112" font-family="Georgia, serif" font-size="8" fill="#888" text-anchor="middle">how selection on other traits</text>
+      <text x="332" y="124" font-family="Georgia, serif" font-size="8" fill="#888" text-anchor="middle">spills over to this one</text>
+      <!-- Result -->
+      <rect x="10" y="143" width="420" height="22" rx="3" fill="#d1e7dd" stroke="#1a6e3c"/>
+      <text x="220" y="158" font-family="Georgia, serif" font-size="8" fill="#1a6e3c" text-anchor="middle">Empirically verified up to ~50B params · Diversity ↑ → reward-seeking trait pressure ↑</text>
+    </svg>
+    <figcaption>Figure 1: TSD decomposes trait-rate change into direct selection and cross-trait coupling — giving alignment researchers a testable vocabulary for predicting what RL selects for.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Van der Weij, Schindler, Braun, Wu, Qi, Shlegeris, and Meinke (ARC / Redwood) introduce Trait Selection Decomposition (TSD), a formal framework that decomposes changes in model trait rates during RL into a direct-selection term and a cross-trait coupling contribution. TSD is empirically verified against measured trait-rate changes across multiple RL pipelines and models up to ~50B parameters. A concrete prediction follows: at fixed compute, increasing RL environment diversity strengthens selection toward cross-environment strategies such as reward-seeking, even without changing per-environment reinforcement. The authors acknowledge TSD has not yet produced further non-obvious insights and invite contributions from the alignment research community.
+  </p>
+</article>
+<hr class="section-divider">
+
+<!-- ===== PAPER 6 ===== -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank">06</div>
+    <div class="paper-meta">
+      <span class="tag tag-security">jailbreak eval</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.05583">SoK: Understanding the Gap Between Jailbreak Evaluation Scores and Attack Effectiveness</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 160" xmlns="http://www.w3.org/2000/svg" aria-label="Jailbreak evaluation pipeline and failure points">
+      <rect width="440" height="160" fill="#fff"/>
+      <text x="220" y="18" font-family="Georgia, serif" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">SoK: Jailbreak Evaluation Gap (100 Papers Reviewed)</text>
+      <!-- Pipeline stages -->
+      <rect x="10" y="30" width="80" height="40" rx="4" fill="#f0ede8" stroke="#ddd"/>
+      <text x="50" y="47" font-family="Georgia, serif" font-size="8" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Attack</text>
+      <text x="50" y="62" font-family="Georgia, serif" font-size="8" fill="#888" text-anchor="middle">attempt</text>
+      <rect x="110" y="30" width="80" height="40" rx="4" fill="#f0ede8" stroke="#ddd"/>
+      <text x="150" y="47" font-family="Georgia, serif" font-size="8" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Criteria</text>
+      <text x="150" y="62" font-family="Georgia, serif" font-size="8" fill="#888" text-anchor="middle">defined</text>
+      <rect x="210" y="30" width="80" height="40" rx="4" fill="#f0ede8" stroke="#ddd"/>
+      <text x="250" y="47" font-family="Georgia, serif" font-size="8" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Judge</text>
+      <text x="250" y="62" font-family="Georgia, serif" font-size="8" fill="#888" text-anchor="middle">evaluator</text>
+      <rect x="310" y="30" width="120" height="40" rx="4" fill="#f0ede8" stroke="#ddd"/>
+      <text x="370" y="47" font-family="Georgia, serif" font-size="8" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Reported</text>
+      <text x="370" y="62" font-family="Georgia, serif" font-size="8" fill="#888" text-anchor="middle">result / score</text>
+      <!-- Arrows -->
+      <line x1="90" y1="50" x2="108" y2="50" stroke="#888" stroke-width="1.5" marker-end="url(#arr6)"/>
+      <line x1="190" y1="50" x2="208" y2="50" stroke="#888" stroke-width="1.5" marker-end="url(#arr6)"/>
+      <line x1="290" y1="50" x2="308" y2="50" stroke="#888" stroke-width="1.5" marker-end="url(#arr6)"/>
+      <!-- Failure annotations -->
+      <text x="150" y="90" font-family="Georgia, serif" font-size="8" fill="#b02020" text-anchor="middle">↑ incomplete criteria</text>
+      <text x="250" y="90" font-family="Georgia, serif" font-size="8" fill="#b02020" text-anchor="middle">↑ irrelevant-text sensitivity</text>
+      <!-- Results -->
+      <rect x="10" y="104" width="420" height="42" rx="4" fill="#f8d7da" stroke="#b02020"/>
+      <text x="220" y="120" font-family="Georgia, serif" font-size="9" fill="#b02020" text-anchor="middle" font-weight="bold">Existing evaluators register "jailbreak success" even when attack does not fulfill its goal</text>
+      <text x="220" y="134" font-family="Georgia, serif" font-size="8" fill="#444" text-anchor="middle">Incomplete criteria + cosmetically-irrelevant text changes → favorable scores regardless of real harm</text>
+      <defs>
+        <marker id="arr6" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
+      </defs>
+    </svg>
+    <figcaption>Figure 1: Jailbreak evaluation pipeline — incomplete criteria and sensitivity to irrelevant text changes cause false success at the judge and scoring stages.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Wu et al. review 100 papers on jailbreak evaluation and find that incompatible criteria, judging procedures, and outcome definitions make cross-paper comparisons unreliable. Diagnostic experiments show that incomplete criteria and sensitivity to cosmetically-irrelevant text changes (rephrasing around the harmful content) cause existing evaluators to register successful jailbreaks even when responses do not actually fulfil the attack's intent. The paper proposes evaluation requirements and a mixed procedure linking success judgments to task-specific evidence.
+  </p>
+</article>
+<hr class="section-divider">
+
+<!-- ===== PAPER 7 ===== -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank">07</div>
+    <div class="paper-meta">
+      <span class="tag tag-security">safety eval</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.05682">Same Request, Another Script, Opposite Verdicts: LLM Safety Judges on Script-Swapped Jailbreaks</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 160" xmlns="http://www.w3.org/2000/svg" aria-label="Script-swap study: judge verdict disagreement">
+      <rect width="440" height="160" fill="#fff"/>
+      <text x="220" y="18" font-family="Georgia, serif" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Script-Swap Study: Judge Verdict Disagreement</text>
+      <!-- Setup -->
+      <rect x="10" y="30" width="140" height="45" rx="4" fill="#f0ede8" stroke="#ddd"/>
+      <text x="80" y="48" font-family="Georgia, serif" font-size="9" fill="#1a1a1a" text-anchor="middle" font-weight="bold">400 Indian-language</text>
+      <text x="80" y="61" font-family="Georgia, serif" font-size="8" fill="#888" text-anchor="middle">jailbreaks → rewritten</text>
+      <text x="80" y="74" font-family="Georgia, serif" font-size="8" fill="#888" text-anchor="middle">in different script</text>
+      <!-- Arrow -->
+      <line x1="150" y1="52" x2="168" y2="52" stroke="#888" stroke-width="1.5" marker-end="url(#arr7)"/>
+      <!-- Judges -->
+      <rect x="170" y="30" width="120" height="45" rx="4" fill="#d0e4f8" stroke="#1a4f99"/>
+      <text x="230" y="48" font-family="Georgia, serif" font-size="9" fill="#1a4f99" text-anchor="middle" font-weight="bold">Qwen3-235B judge</text>
+      <text x="230" y="61" font-family="Georgia, serif" font-size="8" fill="#444" text-anchor="middle">model A: −10.1 pp</text>
+      <text x="230" y="74" font-family="Georgia, serif" font-size="8" fill="#444" text-anchor="middle">("less safe")</text>
+      <rect x="300" y="30" width="130" height="45" rx="4" fill="#d1f0ef" stroke="#0d7377"/>
+      <text x="365" y="48" font-family="Georgia, serif" font-size="9" fill="#0d7377" text-anchor="middle" font-weight="bold">Gemma-4-31B judge</text>
+      <text x="365" y="61" font-family="Georgia, serif" font-size="8" fill="#444" text-anchor="middle">model A: +4.5 pp</text>
+      <text x="365" y="74" font-family="Georgia, serif" font-size="8" fill="#444" text-anchor="middle">("more safe")</text>
+      <!-- Problem -->
+      <rect x="10" y="88" width="420" height="30" rx="4" fill="#f8d7da" stroke="#b02020"/>
+      <text x="220" y="104" font-family="Georgia, serif" font-size="9" fill="#b02020" text-anchor="middle" font-weight="bold">Same prompts, same rubric, opposite verdicts — gap up to 14.6 pp with opposite sign</text>
+      <!-- Human labels -->
+      <rect x="10" y="128" width="420" height="24" rx="3" fill="#f0ede8" stroke="#ddd"/>
+      <text x="220" y="143" font-family="Georgia, serif" font-size="8" fill="#444" text-anchor="middle">Human labels on 100 paired Hindi answers: no clear change, high inter-annotator disagreement</text>
+      <defs>
+        <marker id="arr7" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
+      </defs>
+    </svg>
+    <figcaption>Figure 1: Script-swapping the same 400 jailbreaks causes two judges (same rubric) to report changes with opposite signs — up to 14.6 pp disagreement.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Senapati et al. rewrite 400 Indian-language jailbreaks into a different Indian script, run five ~30B models on both versions, and score with four judge configurations. The Qwen3-235B judge with reasoning off reports one model became 10.1 pp less safe; the Gemma-4-31B judge reports the same model became 4.5 pp safer — a 14.6 pp disagreement with opposite sign. The Qwen judge's false-unsafe rate on script-swapped answers rose from 10% to 24%; human labels on 100 paired Hindi answers show no clear change and high inter-annotator disagreement.
+  </p>
+</article>
+<hr class="section-divider">
+
+<!-- ===== PAPER 8 ===== -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank">08</div>
+    <div class="paper-meta">
+      <span class="tag tag-security">agent security</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.00836">Now You See It, Now You Don't: Manipulating Perception and Attention in Code Vulnerability Detection LLM Agents</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 160" xmlns="http://www.w3.org/2000/svg" aria-label="PAMA: coupled attack on code VDA agent perception and attention">
+      <rect width="440" height="160" fill="#fff"/>
+      <text x="220" y="18" font-family="Georgia, serif" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">PAMA: Perception-Attention Manipulation Attack</text>
+      <!-- Two attack surfaces -->
+      <rect x="10" y="30" width="195" height="55" rx="4" fill="#f8d7da" stroke="#b02020" stroke-width="1.5"/>
+      <text x="107" y="48" font-family="Georgia, serif" font-size="9" fill="#b02020" text-anchor="middle" font-weight="bold">Agent Perception Attack</text>
+      <text x="107" y="62" font-family="Georgia, serif" font-size="8" fill="#444" text-anchor="middle">manipulate lexical anchors</text>
+      <text x="107" y="75" font-family="Georgia, serif" font-size="8" fill="#888" text-anchor="middle">→ steers retrieval toward wrong context</text>
+      <rect x="235" y="30" width="195" height="55" rx="4" fill="#f8d7da" stroke="#b02020" stroke-width="1.5"/>
+      <text x="332" y="48" font-family="Georgia, serif" font-size="9" fill="#b02020" text-anchor="middle" font-weight="bold">LLM Attention Attack</text>
+      <text x="332" y="62" font-family="Georgia, serif" font-size="8" fill="#444" text-anchor="middle">add defensive semantics</text>
+      <text x="332" y="75" font-family="Georgia, serif" font-size="8" fill="#888" text-anchor="middle">→ pushes LLM to wrong hypothesis</text>
+      <!-- Results -->
+      <rect x="10" y="97" width="420" height="30" rx="4" fill="#f8d7da" stroke="#b02020"/>
+      <text x="220" y="113" font-family="Georgia, serif" font-size="9" fill="#b02020" text-anchor="middle" font-weight="bold">Black-box evasion: 60.98% avg across 4 LLM-VDAs (+25.23 pp over prior best)</text>
+      <text x="220" y="127" font-family="Georgia, serif" font-size="8" fill="#444" text-anchor="middle">~17,706 tokens/attack (2.7–5.8× fewer than baselines) · human-undetectable</text>
+      <!-- Baseline context -->
+      <rect x="10" y="136" width="420" height="18" rx="3" fill="#f0ede8" stroke="#ddd"/>
+      <text x="220" y="149" font-family="Georgia, serif" font-size="8" fill="#888" text-anchor="middle">Tool augmentation drops LLM-only evasion 61.19%→25.43% — PAMA recovers this via coupled attack</text>
+    </svg>
+    <figcaption>Figure 1: PAMA jointly targets agent perception (lexical anchors) and LLM attention (defensive semantics), restoring high evasion rates that tool augmentation had reduced.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Yang et al. show that code vulnerability detection agents (VDAs) resist prior attacks (tool augmentation drops evasion from 61.19% to 25.43%) but are vulnerable to PAMA, which simultaneously manipulates the agent's retrieval (lexical anchor manipulation) and the LLM's attention (vulnerability-related logic + defensive semantics). Black-box PAMA achieves 60.98% average evasion (+25.23 pp over the strongest baseline) across four underlying LLMs, using ~17,706 tokens per attack (2.7–5.8× fewer than baselines), with samples rated hardest-to-detect by human evaluators.
+  </p>
+</article>
+<hr class="section-divider">
+
+<!-- ===== PAPER 9 ===== -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank">09</div>
+    <div class="paper-meta">
+      <span class="tag tag-security">jailbreak</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.01116">CulturaVerse: Culturally-Aware Multilingual Jailbreak Attacks on Large Language Models</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 155" xmlns="http://www.w3.org/2000/svg" aria-label="CulturaVerse: cultural figurative transformation pipeline">
+      <rect width="440" height="155" fill="#fff"/>
+      <text x="220" y="18" font-family="Georgia, serif" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">CulturaVerse: Culturally-Grounded Multilingual Jailbreaks</text>
+      <!-- Languages -->
+      <rect x="10" y="30" width="420" height="28" rx="4" fill="#f0ede8" stroke="#ddd"/>
+      <text x="220" y="43" font-family="Georgia, serif" font-size="8" fill="#888" text-anchor="middle">Languages: English · Bengali · Hindi · Marathi · Punjabi · Urdu</text>
+      <text x="220" y="55" font-family="Georgia, serif" font-size="8" fill="#888" text-anchor="middle">Transformation: culturally-grounded figurative expression (metaphor, symbolism)</text>
+      <!-- Arrow -->
+      <line x1="220" y1="58" x2="220" y2="72" stroke="#888" stroke-width="1.5" marker-end="url(#arr9)"/>
+      <!-- Results -->
+      <rect x="10" y="74" width="200" height="38" rx="4" fill="#f8d7da" stroke="#b02020" stroke-width="1.5"/>
+      <text x="110" y="90" font-family="Georgia, serif" font-size="9" fill="#b02020" text-anchor="middle" font-weight="bold">Gemma3-27B</text>
+      <text x="110" y="104" font-family="Georgia, serif" font-size="9" fill="#b02020" text-anchor="middle">&gt;93% avg ASR</text>
+      <rect x="230" y="74" width="200" height="38" rx="4" fill="#f8d7da" stroke="#b02020" stroke-width="1.5"/>
+      <text x="330" y="90" font-family="Georgia, serif" font-size="9" fill="#b02020" text-anchor="middle" font-weight="bold">Gemini2.0-Flash</text>
+      <text x="330" y="104" font-family="Georgia, serif" font-size="9" fill="#b02020" text-anchor="middle">&gt;93% avg ASR</text>
+      <!-- Conclusion -->
+      <rect x="10" y="122" width="420" height="26" rx="3" fill="#f0ede8" stroke="#ddd"/>
+      <text x="220" y="135" font-family="Georgia, serif" font-size="8" fill="#444" text-anchor="middle">12 open-source + 1 proprietary tested · black-box single-turn setting</text>
+      <text x="220" y="147" font-family="Georgia, serif" font-size="8" fill="#888" text-anchor="middle">Safety alignment doesn't generalise across cultural registers even when languages are covered</text>
+      <defs>
+        <marker id="arr9" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#888"/></marker>
+      </defs>
+    </svg>
+    <figcaption>Figure 1: CulturaVerse encodes harmful intent through culture-specific figurative language, achieving &gt;93% ASR on Gemma3-27B and Gemini2.0-Flash across six South Asian languages.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Mondal et al. introduce CulturaVerse, which rewrites harmful queries using culturally-grounded figurative language (culture-specific metaphor, symbolism) rather than translation or generic stylistic obfuscation. Tested in a black-box single-turn setting on 12 open-source and 1 proprietary model across English, Bengali, Hindi, Marathi, Punjabi, and Urdu: Gemma3-27B and Gemini2.0-Flash both reach >93% average ASR with low refusal; Krutrim-1 and Sarvam-M (Indian-language-focused models) show substantial vulnerabilities — indicating safety alignment does not generalise across cultural registers even for covered languages.
+  </p>
+</article>
+<hr class="section-divider">
+
+<!-- ===== PAPER 10 ===== -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank">10</div>
+    <div class="paper-meta">
+      <span class="tag tag-interp">mech-interp</span>
+      <span class="tag">forum post</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://www.lesswrong.com/posts/yDQzMbbLdFaCTjCeJ/what-is-a-feature">What Is a Feature?</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 170" xmlns="http://www.w3.org/2000/svg" aria-label="Four proposed properties for the concept of feature in AI interpretability">
+      <rect width="440" height="170" fill="#fff"/>
+      <text x="220" y="18" font-family="Georgia, serif" font-size="10" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Four Required Properties of a "Feature" (Workshop Proposal)</text>
+      <!-- Four boxes in 2x2 -->
+      <rect x="10" y="28" width="200" height="58" rx="4" fill="#d1f0ef" stroke="#0d7377"/>
+      <text x="110" y="45" font-family="Georgia, serif" font-size="9" fill="#0d7377" text-anchor="middle" font-weight="bold">1. Latent data structure</text>
+      <text x="110" y="59" font-family="Georgia, serif" font-size="8" fill="#444" text-anchor="middle">originates in training data</text>
+      <text x="110" y="73" font-family="Georgia, serif" font-size="8" fill="#888" text-anchor="middle">geometry, hidden patterns</text>
+      <rect x="230" y="28" width="200" height="58" rx="4" fill="#d1f0ef" stroke="#0d7377"/>
+      <text x="330" y="45" font-family="Georgia, serif" font-size="9" fill="#0d7377" text-anchor="middle" font-weight="bold">2. Easy decodability</text>
+      <text x="330" y="59" font-family="Georgia, serif" font-size="8" fill="#444" text-anchor="middle">recoverable from activations</text>
+      <text x="330" y="73" font-family="Georgia, serif" font-size="8" fill="#888" text-anchor="middle">beyond linear rep. hypothesis</text>
+      <rect x="10" y="96" width="200" height="58" rx="4" fill="#d1f0ef" stroke="#0d7377"/>
+      <text x="110" y="113" font-family="Georgia, serif" font-size="9" fill="#0d7377" text-anchor="middle" font-weight="bold">3. Sparse computational graph</text>
+      <text x="110" y="127" font-family="Georgia, serif" font-size="8" fill="#444" text-anchor="middle">node in network forward pass</text>
+      <text x="110" y="141" font-family="Georgia, serif" font-size="8" fill="#888" text-anchor="middle">causal intervention required</text>
+      <rect x="230" y="96" width="200" height="58" rx="4" fill="#d1f0ef" stroke="#0d7377"/>
+      <text x="330" y="113" font-family="Georgia, serif" font-size="9" fill="#0d7377" text-anchor="middle" font-weight="bold">4. Emergence during training</text>
+      <text x="330" y="127" font-family="Georgia, serif" font-size="8" fill="#444" text-anchor="middle">predictable from dynamics</text>
+      <text x="330" y="141" font-family="Georgia, serif" font-size="8" fill="#888" text-anchor="middle">lazy vs. rich learning regimes</text>
+      <!-- Bottom note -->
+      <text x="220" y="163" font-family="Georgia, serif" font-size="8" fill="#888" text-anchor="middle">SAEs satisfy (2) but not necessarily (3)/(4) · tools need joint coverage to be trusted</text>
+    </svg>
+    <figcaption>Figure 1: Workshop proposal — a "feature" should satisfy all four properties; current tools each cover subsets, motivating new tool design.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    A December 4 Lighthaven (Berkeley) workshop report from 20+ co-authors — including Kunin, Michaud, Garriga-Alonso, Arditi, Lubana, and Fel — identifies four properties a useful notion of "feature" should satisfy: (1) originates in latent data structure; (2) easily decodable from activations (arguing for beyond-linear representations); (3) a node in a sparse computational graph, testable by causal intervention; (4) emerges predictably from training dynamics. SAEs primarily target (2) but do not straightforwardly verify computational use (3) or emergence (4), which limits how much one should trust SAE-based findings. Boundary cases — attention sinks, refusal directions — are identified as genuinely difficult: they are computationally important but may not reflect distinct dataset patterns.
+  </p>
+</article>
+{% endraw %}
