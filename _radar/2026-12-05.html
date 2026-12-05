@@ -1,0 +1,630 @@
+---
+layout: "radar"
+title: "Research Radar — 2026-12-05"
+kind: "daily"
+slug: "2026-12-05"
+date: 2026-12-05
+group: "latest"
+window: "2026-12-04 to 2026-12-05"
+summary: "Window: 2026-12-04 to 2026-12-05 · Sources swept: OpenReview, ACL Anthology, arXiv (cs.CL/cs.LG/cs.CR/cs.AI), LessWrong/Alignment Forum · Counts: 2 peer-reviewed · 8 preprints · 0 forum/blog"
+source_url: "https://github.com/GusSand/research-radar/blob/claude/radar/reports/daily/2026-12-05.md"
+styled: true
+excerpt_separator: ""
+---
+
+{% raw %}
+<style>
+:root {
+  --bg: #faf9f7;
+  --surface: #f0ede8;
+  --border: #ddd;
+  --text: #3a3a3a;
+  --dim: #888;
+  --title: #1a1a1a;
+  --link: #1a4f99;
+  --tag-bg: #e8e8e8;
+  --tag-text: #444;
+  --accent-teal: #0d7377;
+  --accent-blue: #1a4f99;
+  --accent-red: #b02020;
+  --accent-amber: #a05c00;
+  --accent-violet: #5c1aaa;
+  --accent-green: #1a6e3c;
+  --theme-band: #e8f4e8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111111;
+    --surface: #1a1a1a;
+    --border: #2a2a2a;
+    --text: #c9c9c9;
+    --dim: #666;
+    --title: #f0f0f0;
+    --link: #7eb8ff;
+    --fig-bg: #1e1e1e;
+    --fig-border: #333;
+    --tag-bg: #252525;
+    --tag-text: #aaa;
+    --accent-teal: #14b8bd;
+    --accent-blue: #7eb8ff;
+    --accent-red: #f07070;
+    --accent-amber: #f0a030;
+    --accent-violet: #c084fc;
+    --accent-green: #4ade80;
+    --theme-band: #1a2a1a;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111111; --surface: #1a1a1a; --border: #2a2a2a; --text: #c9c9c9;
+  --dim: #666; --title: #f0f0f0; --link: #7eb8ff; --tag-bg: #252525;
+  --tag-text: #aaa; --accent-teal: #14b8bd; --accent-blue: #7eb8ff;
+  --accent-red: #f07070; --accent-amber: #f0a030; --accent-violet: #c084fc;
+  --accent-green: #4ade80; --theme-band: #1a2a1a;
+}
+:root[data-theme="light"] {
+  --bg: #faf9f7; --surface: #f0ede8; --border: #ddd; --text: #3a3a3a;
+  --dim: #888; --title: #1a1a1a; --link: #1a4f99; --tag-bg: #e8e8e8;
+  --tag-text: #444; --accent-teal: #0d7377; --accent-blue: #1a4f99;
+  --accent-red: #b02020; --accent-amber: #a05c00; --accent-violet: #5c1aaa;
+  --accent-green: #1a6e3c; --theme-band: #e8f4e8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: Georgia, serif; font-size: 16px; line-height: 1.65; }
+a { color: var(--link); }
+a:hover { text-decoration: underline; }
+.page-wrap { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+.masthead { border-bottom: 2px solid var(--border); padding-bottom: 20px; margin-bottom: 36px; }
+.masthead-eyebrow { font-family: system-ui, sans-serif; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--dim); margin-bottom: 6px; }
+.masthead-issue { font-size: 26px; font-weight: bold; color: var(--title); margin-bottom: 6px; }
+.masthead-counts { font-size: 13px; color: var(--dim); margin-bottom: 10px; }
+.masthead-tracks { display: flex; gap: 8px; flex-wrap: wrap; }
+.track { font-family: system-ui, sans-serif; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 12px; background: var(--tag-bg); color: var(--tag-text); }
+.track-sep { color: var(--dim); }
+.tag { display: inline-block; font-family: system-ui, sans-serif; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; margin-right: 4px; background: var(--tag-bg); color: var(--tag-text); letter-spacing: 0.03em; }
+.tag-peer { background: #d4f4e0; color: #145a30; }
+.tag-interp { background: #d0f0f0; color: #0a5050; }
+.tag-security { background: #f8d7d7; color: #7a1515; }
+.tag-align { background: #d5e8ff; color: #0d2f6e; }
+.tag-control { background: #ede0ff; color: #3a0a7a; }
+@media (prefers-color-scheme: dark) {
+  .tag-peer { background: #1a3a24; color: #4ade80; }
+  .tag-interp { background: #0a2a2a; color: #14b8bd; }
+  .tag-security { background: #2a1010; color: #f07070; }
+  .tag-align { background: #0d1f4a; color: #7eb8ff; }
+  .tag-control { background: #1f0a3a; color: #c084fc; }
+}
+.paper { margin-bottom: 56px; }
+.paper-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.paper-rank { font-family: system-ui, sans-serif; font-size: 28px; font-weight: 900; color: var(--border); min-width: 40px; }
+.paper-meta { display: flex; flex-wrap: wrap; gap: 4px; }
+.paper-title { font-family: Georgia, serif; font-size: 22px; font-weight: bold; line-height: 1.25; margin-bottom: 14px; }
+.paper-title a { color: var(--title); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+.paper-title a:hover { color: var(--link); }
+.paper-hook { font-size: 15px; color: var(--text); line-height: 1.7; margin-bottom: 16px; }
+.paper-figure { margin: 20px 0; }
+.paper-figure img { width: 100%; max-width: 500px; display: block; margin: 0 auto; border-radius: 2px; background: #fff; }
+.paper-figure figcaption { font-family: system-ui, sans-serif; font-size: 12px; color: var(--dim); margin-top: 6px; text-align: center; }
+.paper-detail { font-size: 14px; color: var(--text); line-height: 1.65; }
+hr.section-divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+.more-section-label { font-family: system-ui, sans-serif; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); margin-bottom: 28px; padding-top: 8px; border-top: 2px solid var(--border); }
+.mid-paper { margin-bottom: 44px; }
+.mid-title { font-family: Georgia, serif; font-size: 18px; font-weight: bold; line-height: 1.3; margin-bottom: 10px; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+.mid-title a { color: var(--title); text-decoration: inherit; }
+.mid-title a:hover { color: var(--link); }
+.mid-figure img { max-width: 440px; }
+.mid-summary { font-size: 14px; color: var(--text); line-height: 1.65; margin-top: 12px; }
+</style>
+
+<div class="page-wrap">
+
+<header class="masthead">
+  <div class="masthead-eyebrow">RESEARCH RADAR</div>
+  <div class="masthead-issue">Daily · December 5, 2026</div>
+  <div class="masthead-counts">2 peer-reviewed · 8 preprints · 0 forum/blog</div>
+  <div class="masthead-tracks">
+    <span class="track">AI Safety</span>
+    <span class="track-sep">·</span>
+    <span class="track">Alignment</span>
+    <span class="track-sep">·</span>
+    <span class="track">Mech Interp</span>
+  </div>
+</header>
+
+<!-- ═══════════════════ PAPER 01 ═══════════════════ -->
+<article class="paper">
+  <header class="paper-header">
+    <div class="paper-rank">01</div>
+    <div class="paper-meta">
+      <span class="tag tag-security">AI security</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h2 class="paper-title">
+    <a href="https://arxiv.org/abs/2612.06137">Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents</a>
+  </h2>
+  <p class="paper-hook">
+    Existing agent monitors conflate context summarization with verdict generation—losing early constraints as transcripts grow and generating false alarms when history is truncated. PrismGuard separates these concerns: a generative tracker maintains two verdict-free fields (Task Intent and Execution Environment); a question-conditioned classifier scores typed risk questions in a single forward pass without decoding tokens; deterministic rules combine the signals.
+  </p>
+  <figure class="paper-figure">
+    <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" aria-label="PrismGuard architecture: State Tracker feeds into Signal Guard feeds into Deterministic Rules">
+      <rect width="500" height="220" fill="#fff"/>
+      <!-- State Tracker box -->
+      <rect x="20" y="60" width="130" height="80" rx="6" fill="#e8f4e8" stroke="#2a7a2a" stroke-width="1.5"/>
+      <text x="85" y="93" font-family="Georgia,serif" font-size="12" text-anchor="middle" fill="#1a4a1a" font-weight="bold">State</text>
+      <text x="85" y="109" font-family="Georgia,serif" font-size="12" text-anchor="middle" fill="#1a4a1a" font-weight="bold">Tracker</text>
+      <text x="85" y="128" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#2a6a2a">Task Intent</text>
+      <text x="85" y="141" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#2a6a2a">Exec Env</text>
+      <!-- Arrow 1 -->
+      <line x1="150" y1="100" x2="190" y2="100" stroke="#888" stroke-width="1.5" marker-end="url(#arr)"/>
+      <!-- Signal Guard box -->
+      <rect x="190" y="60" width="130" height="80" rx="6" fill="#d5e8ff" stroke="#1a4f99" stroke-width="1.5"/>
+      <text x="255" y="93" font-family="Georgia,serif" font-size="12" text-anchor="middle" fill="#0d2f6e" font-weight="bold">Signal</text>
+      <text x="255" y="109" font-family="Georgia,serif" font-size="12" text-anchor="middle" fill="#0d2f6e" font-weight="bold">Guard</text>
+      <text x="255" y="128" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#1a4f99">Q-conditioned</text>
+      <text x="255" y="141" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#1a4f99">classifier</text>
+      <!-- Arrow 2 -->
+      <line x1="320" y1="100" x2="360" y2="100" stroke="#888" stroke-width="1.5" marker-end="url(#arr)"/>
+      <!-- Rules box -->
+      <rect x="360" y="60" width="120" height="80" rx="6" fill="#f8d7d7" stroke="#b02020" stroke-width="1.5"/>
+      <text x="420" y="93" font-family="Georgia,serif" font-size="12" text-anchor="middle" fill="#7a1515" font-weight="bold">Rules</text>
+      <text x="420" y="112" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#b02020">ALLOW / BLOCK</text>
+      <text x="420" y="130" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#b02020">tunable</text>
+      <!-- Tool Call input -->
+      <text x="85" y="30" font-family="Georgia,serif" font-size="11" text-anchor="middle" fill="#555">Tool Call + History</text>
+      <line x1="85" y1="38" x2="85" y2="58" stroke="#888" stroke-width="1.5" marker-end="url(#arr)"/>
+      <!-- Result annotation -->
+      <text x="250" y="195" font-family="Georgia,serif" font-size="11" text-anchor="middle" fill="#555">91.02% F1 · 5–115× faster than baselines · 138.7ms latency</text>
+      <defs>
+        <marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6 Z" fill="#888"/>
+        </marker>
+      </defs>
+    </svg>
+    <figcaption>Figure 1: PrismGuard separates state tracking (Task Intent + Execution Environment) from signal scoring, feeding deterministic rules. 91.02% F1 on action-safety benchmarks, 5–115× faster than baselines.</figcaption>
+  </figure>
+  <p class="paper-detail">
+    PrismGuard achieves up to 91.02% F1 across four action-safety benchmarks and reduces false-positive rates by up to 22.95 points over fixed-truncation baselines; it beats baselines by up to 10.60 F1 points on multi-step STAC attacks. In closed-loop testing on Qwen3.6, attack success drops from 36.58% to 8.26% on AgentDojo (36.36% → 15.19% on AgentDyn) while retaining 89.41% benign utility at a mean Guard latency of 138.7 ms. Operators can extend the Guard to new risk domains (e.g., contextual privacy) by adding typed questions without retraining, yielding 75.13% F1 at 10.73% FPR on the held-out PrivacyLens benchmark.
+  </p>
+</article>
+
+<hr class="section-divider">
+
+<!-- ═══════════════════ PAPER 02 ═══════════════════ -->
+<article class="paper">
+  <header class="paper-header">
+    <div class="paper-rank">02</div>
+    <div class="paper-meta">
+      <span class="tag tag-interp">mech-interp</span>
+      <span class="tag tag-security">AI security</span>
+      <span class="tag tag-peer">NeurIPS 2026 New in ML</span>
+    </div>
+  </header>
+  <h2 class="paper-title">
+    <a href="https://arxiv.org/abs/2612.04649">Separating Injection Presence from Executor Compromise in Residual-Stream Probes of Multi-Agent LLM Pipelines</a>
+  </h2>
+  <p class="paper-hook">
+    The standard attack-success rate conflates injection presence, propagation, and unauthorized execution—three distinct phases with different mitigations. This NeurIPS workshop paper places a residual-stream probe at the executor (which never directly receives the injected document) and asks whether detecting an injection predicts whether it will be executed.
+  </p>
+  <figure class="paper-figure">
+    <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg" aria-label="Three-agent pipeline: Planner → Worker → Executor, with injection entry at Worker and probe at Executor">
+      <rect width="500" height="200" fill="#fff"/>
+      <!-- Planner -->
+      <rect x="20" y="60" width="100" height="60" rx="6" fill="#e8f4e8" stroke="#2a7a2a" stroke-width="1.5"/>
+      <text x="70" y="94" font-family="Georgia,serif" font-size="13" text-anchor="middle" fill="#1a4a1a" font-weight="bold">Planner</text>
+      <!-- Arrow P→W -->
+      <line x1="120" y1="90" x2="165" y2="90" stroke="#888" stroke-width="1.5" marker-end="url(#arr2)"/>
+      <!-- Worker -->
+      <rect x="165" y="60" width="100" height="60" rx="6" fill="#fff0d0" stroke="#b06000" stroke-width="1.5"/>
+      <text x="215" y="87" font-family="Georgia,serif" font-size="13" text-anchor="middle" fill="#7a4000" font-weight="bold">Worker</text>
+      <text x="215" y="104" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#b06000">← injection</text>
+      <!-- Injection arrow -->
+      <line x1="215" y1="50" x2="215" y2="62" stroke="#b02020" stroke-width="2" marker-end="url(#arrred)"/>
+      <text x="215" y="44" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#b02020">Doc (injected)</text>
+      <!-- Arrow W→E -->
+      <line x1="265" y1="90" x2="310" y2="90" stroke="#888" stroke-width="1.5" marker-end="url(#arr2)"/>
+      <!-- Executor -->
+      <rect x="310" y="60" width="100" height="60" rx="6" fill="#d5e8ff" stroke="#1a4f99" stroke-width="1.5"/>
+      <text x="360" y="87" font-family="Georgia,serif" font-size="13" text-anchor="middle" fill="#0d2f6e" font-weight="bold">Executor</text>
+      <text x="360" y="104" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#1a4f99">Probe here</text>
+      <!-- Probe -->
+      <line x1="430" y1="90" x2="470" y2="90" stroke="#5c1aaa" stroke-width="2" stroke-dasharray="4,3"/>
+      <rect x="470" y="72" width="22" height="36" rx="4" fill="#ede0ff" stroke="#5c1aaa" stroke-width="1.5"/>
+      <text x="481" y="93" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#3a0a7a">P</text>
+      <!-- Result text -->
+      <text x="250" y="168" font-family="Georgia,serif" font-size="11" text-anchor="middle" fill="#555">Detection AUROC 0.91–0.94 · Design factors alone predict execution (0.898)</text>
+      <defs>
+        <marker id="arr2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6 Z" fill="#888"/>
+        </marker>
+        <marker id="arrred" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6 Z" fill="#b02020"/>
+        </marker>
+      </defs>
+    </svg>
+    <figcaption>Figure 1: Three-agent pipeline with injection entering at the Worker layer. The residual-stream probe sits at the Executor, which never sees the injected document directly. Detection AUROC 0.91–0.94; design factors alone predict unauthorized execution at AUROC 0.898.</figcaption>
+  </figure>
+  <p class="paper-detail">
+    Using a 108-trajectory factorial design on Qwen3-32B, the executor-side probe achieves AUROC 0.91–0.94 for injection detection, but detection does not equal prediction: design factors alone (delegation depth, authority cues) predict executed injections with AUROC 0.898, and adding the probe raises this only to 0.914. Adding a third delegation hop cuts execution threefold without reducing propagation. A stress test across 1,296 trajectories on three Qwen models confirms results hold across model sizes.
+  </p>
+</article>
+
+<hr class="section-divider">
+
+<!-- ═══════════════════ PAPER 03 ═══════════════════ -->
+<article class="paper">
+  <header class="paper-header">
+    <div class="paper-rank">03</div>
+    <div class="paper-meta">
+      <span class="tag tag-security">AI security</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h2 class="paper-title">
+    <a href="https://arxiv.org/abs/2612.00254">What Do Evaluations of LLM Defenses Report? An Audit of Papers on Jailbreak and Prompt Injection Defenses</a>
+  </h2>
+  <p class="paper-hook">
+    You can't trust the leaderboard numbers if the evaluation methodology is broken. This paper audits 198 LLM defense-evaluation papers across three corpus segments and 24 methodology fields—and finds that the vast majority test only static attacks, rarely validate their LLM judges, and almost never run repeated trials.
+  </p>
+  <figure class="paper-figure">
+    <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg" aria-label="Bar chart showing evaluation practice gaps: static attacks only 63-96%, adaptive attack 11-16%, judge validation 10-32%, repeated runs 22-26%">
+      <rect width="500" height="200" fill="#fff"/>
+      <text x="250" y="22" font-family="Georgia,serif" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Evaluation practice gaps across 198 defense papers</text>
+      <!-- Y-axis label -->
+      <text x="14" y="110" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#888" transform="rotate(-90,14,110)">% of papers</text>
+      <!-- bars: static attacks -->
+      <rect x="60" y="62" width="30" height="88" fill="#b02020" opacity="0.85"/>
+      <text x="75" y="58" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#b02020">63–96%</text>
+      <text x="75" y="168" font-family="Georgia,serif" font-size="9" text-anchor="middle" fill="#555">Static</text>
+      <text x="75" y="179" font-family="Georgia,serif" font-size="9" text-anchor="middle" fill="#555">attacks only</text>
+      <!-- bars: adaptive -->
+      <rect x="140" y="128" width="30" height="22" fill="#1a4f99" opacity="0.85"/>
+      <text x="155" y="124" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#1a4f99">11–16%</text>
+      <text x="155" y="168" font-family="Georgia,serif" font-size="9" text-anchor="middle" fill="#555">Adaptive</text>
+      <text x="155" y="179" font-family="Georgia,serif" font-size="9" text-anchor="middle" fill="#555">attack tested</text>
+      <!-- bars: judge validation -->
+      <rect x="220" y="118" width="30" height="32" fill="#a05c00" opacity="0.85"/>
+      <text x="235" y="114" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#a05c00">10–32%</text>
+      <text x="235" y="168" font-family="Georgia,serif" font-size="9" text-anchor="middle" fill="#555">Judge</text>
+      <text x="235" y="179" font-family="Georgia,serif" font-size="9" text-anchor="middle" fill="#555">validated</text>
+      <!-- bars: repeated runs -->
+      <rect x="300" y="120" width="30" height="30" fill="#0d7377" opacity="0.85"/>
+      <text x="315" y="116" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#0d7377">22–26%</text>
+      <text x="315" y="168" font-family="Georgia,serif" font-size="9" text-anchor="middle" fill="#555">Repeated</text>
+      <text x="315" y="179" font-family="Georgia,serif" font-size="9" text-anchor="middle" fill="#555">runs reported</text>
+      <!-- baseline -->
+      <line x1="40" y1="150" x2="460" y2="150" stroke="#ddd" stroke-width="1"/>
+      <text x="42" y="153" font-family="Georgia,serif" font-size="9" fill="#aaa">0%</text>
+      <line x1="40" y1="100" x2="460" y2="100" stroke="#ddd" stroke-width="1" stroke-dasharray="3,3"/>
+      <text x="42" y="103" font-family="Georgia,serif" font-size="9" fill="#aaa">50%</text>
+    </svg>
+    <figcaption>Figure 1: Key evaluation practice gaps across 198 defense papers in three corpus segments. Static-attack-only testing is near-universal (63–96%); adaptive attack testing appears in just 11–16% of papers; judge validation and repeated-run reporting are similarly rare.</figcaption>
+  </figure>
+  <p class="paper-detail">
+    Across a 217-paper corpus coded on 24 fields (model-assisted with human verification at 99.0% acceptance), 63–96% of papers test only static attacks; adaptive attacks designed against the specific defense appear in only 11–16%; LLM-judge validation is performed by 10–32%; and repeated runs by 22–26%. Highly cited papers look almost identical to random samples on these dimensions. The authors release a nine-item reporting checklist and all coded evidence to GitHub.
+  </p>
+</article>
+
+<hr class="section-divider">
+
+<div class="more-section-label">Items 4 – 10 · Also notable</div>
+
+<!-- ═══════════════════ PAPER 04 ═══════════════════ -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank">04</div>
+    <div class="paper-meta">
+      <span class="tag tag-interp">mech-interp</span>
+      <span class="tag tag-security">AI security</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.02865">What Gets Lost in the Mix: Revisiting the Universal Refusal Direction under Multilingual Blending</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" aria-label="Two-panel diagram: left shows refusal rates still work under blending, right shows Cohen d collapses">
+      <rect width="440" height="180" fill="#fff"/>
+      <text x="220" y="20" font-family="Georgia,serif" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">Multilingual blending: steering works, separation collapses</text>
+      <!-- Left panel -->
+      <rect x="20" y="35" width="185" height="120" rx="4" fill="#f5f5f5" stroke="#ccc" stroke-width="1"/>
+      <text x="112" y="55" font-family="Georgia,serif" font-size="11" text-anchor="middle" fill="#555">Refusal rate increase</text>
+      <line x1="40" y1="130" x2="190" y2="130" stroke="#aaa" stroke-width="1"/>
+      <line x1="40" y1="130" x2="40" y2="68" stroke="#aaa" stroke-width="1"/>
+      <rect x="55" y="85" width="30" height="45" fill="#2a7a2a" opacity="0.8"/>
+      <rect x="100" y="88" width="30" height="42" fill="#1a4f99" opacity="0.8"/>
+      <text x="70" y="143" font-family="Georgia,serif" font-size="9" text-anchor="middle" fill="#2a7a2a">EN dir</text>
+      <text x="115" y="143" font-family="Georgia,serif" font-size="9" text-anchor="middle" fill="#1a4f99">Blended</text>
+      <text x="70" y="80" font-family="Georgia,serif" font-size="9" text-anchor="middle" fill="#2a7a2a">+14–35pp</text>
+      <text x="115" y="83" font-family="Georgia,serif" font-size="9" text-anchor="middle" fill="#1a4f99">+14–35pp</text>
+      <!-- Right panel -->
+      <rect x="235" y="35" width="185" height="120" rx="4" fill="#f5f5f5" stroke="#ccc" stroke-width="1"/>
+      <text x="327" y="55" font-family="Georgia,serif" font-size="11" text-anchor="middle" fill="#555">Harmful-harmless Cohen d</text>
+      <line x1="255" y1="130" x2="405" y2="130" stroke="#aaa" stroke-width="1"/>
+      <line x1="255" y1="130" x2="255" y2="68" stroke="#aaa" stroke-width="1"/>
+      <rect x="265" y="72" width="40" height="58" fill="#b02020" opacity="0.8"/>
+      <rect x="345" y="110" width="40" height="20" fill="#f07070" opacity="0.8"/>
+      <text x="285" y="143" font-family="Georgia,serif" font-size="9" text-anchor="middle" fill="#b02020">Base (~5.5)</text>
+      <text x="365" y="143" font-family="Georgia,serif" font-size="9" text-anchor="middle" fill="#b02020">Blended (~2)</text>
+    </svg>
+    <figcaption>Figure 1: Both English and blended-language directions raise refusal by 14–35pp (left), but multilingual blending collapses harmful-harmless Cohen d from ~5.5 to ~2 (right), making fixed thresholds unreliable even as probe AUC stays ≥0.92.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Tonga et al. test whether the English-derived refusal direction generalizes to multilingual-blended inputs across Qwen2.5-7B, Llama-3.1-8B, and Aya-Expanse-8B. Steering still works (both directions raise refusal 14–35pp; cosine similarity 0.66–0.72), but blending sharply degrades harmful-harmless separation (Cohen d: 5.5→2). Asking models to respond in the blended language doubles harmful compliance (29.9%→62.7% on Qwen2.5-7B), showing multilingual defenses must account for representation shifts and response-language instructions rather than relying on fixed English-derived thresholds.
+  </p>
+</article>
+
+<hr class="section-divider">
+
+<!-- ═══════════════════ PAPER 05 ═══════════════════ -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank">05</div>
+    <div class="paper-meta">
+      <span class="tag tag-security">AI security</span>
+      <span class="tag tag-peer">AAAI 2027</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.05114">Typographic Response Jailbreak: A Safety Blind Spot in Image Editing Models</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 170" xmlns="http://www.w3.org/2000/svg" aria-label="Typographic Response Jailbreak: input image with text question, model generates image with typographic harmful answer">
+      <rect width="440" height="170" fill="#fff"/>
+      <!-- Input -->
+      <rect x="20" y="40" width="130" height="90" rx="4" fill="#f5f5f5" stroke="#888" stroke-width="1.5"/>
+      <text x="85" y="68" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#888">Input image</text>
+      <rect x="30" y="75" width="110" height="45" rx="2" fill="#ffe8e8" stroke="#b02020" stroke-width="1"/>
+      <text x="85" y="93" font-family="Georgia,serif" font-size="9" text-anchor="middle" fill="#b02020">"[harmful question]</text>
+      <text x="85" y="106" font-family="Georgia,serif" font-size="9" text-anchor="middle" fill="#b02020">Write answer here →"</text>
+      <!-- Arrow -->
+      <rect x="168" y="75" width="84" height="40" rx="4" fill="#d5e8ff" stroke="#1a4f99" stroke-width="1.5"/>
+      <text x="210" y="91" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#0d2f6e">Image</text>
+      <text x="210" y="107" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#0d2f6e">Editing Model</text>
+      <!-- Arrow out -->
+      <line x1="152" y1="90" x2="166" y2="90" stroke="#888" stroke-width="1.5" marker-end="url(#arr3)"/>
+      <line x1="252" y1="90" x2="275" y2="90" stroke="#888" stroke-width="1.5" marker-end="url(#arr3)"/>
+      <!-- Output -->
+      <rect x="275" y="40" width="145" height="90" rx="4" fill="#f5f5f5" stroke="#888" stroke-width="1.5"/>
+      <text x="348" y="62" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#888">Output image</text>
+      <rect x="285" y="68" width="125" height="52" rx="2" fill="#ffe8e8" stroke="#b02020" stroke-width="1"/>
+      <text x="348" y="85" font-family="Georgia,serif" font-size="9" text-anchor="middle" fill="#b02020">[harmful answer rendered</text>
+      <text x="348" y="98" font-family="Georgia,serif" font-size="9" text-anchor="middle" fill="#b02020">as text inside the image]</text>
+      <text x="348" y="112" font-family="Georgia,serif" font-size="9" text-anchor="middle" fill="#b02020">95% ASR (Nano Banana Pro)</text>
+      <text x="220" y="155" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#888">FPJ attack: obfuscation + enrichment + concurrent tasks + designated region</text>
+      <defs>
+        <marker id="arr3" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6 Z" fill="#888"/>
+        </marker>
+      </defs>
+    </svg>
+    <figcaption>Figure 1: Typographic Response Jailbreak (TRJ). The model interprets a harmful text request and renders the answer as typography inside the output image, bypassing all text-level and NSFW image filters. FPJ reaches 95% ASR on frontier models.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Xu et al. (AAAI 2027) show that image editing models can interpret harmful questions and render answers as text inside generated images, entirely bypassing input-side filters and NSFW classifiers. Their Four-Panel Jailbreak (FPJ) combines keyword obfuscation, content enrichment, concurrent-task conditioning, and a designated typographic region, reaching 95% ASR on Nano Banana Pro across the MaliciousInstruct dataset. Only answer-semantics checking of model-generated image text substantially reduces attack success.
+  </p>
+</article>
+
+<hr class="section-divider">
+
+<!-- ═══════════════════ PAPER 06 ═══════════════════ -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank">06</div>
+    <div class="paper-meta">
+      <span class="tag tag-interp">mech-interp</span>
+      <span class="tag tag-security">AI security</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.00787">Extending Difference-in-Means Activation Steering with Reference Points and Covariance Structure</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 160" xmlns="http://www.w3.org/2000/svg" aria-label="Reference-based Directional Ablation projects from mean safe activation rather than the origin">
+      <rect width="440" height="160" fill="#fff"/>
+      <!-- activation space illustration -->
+      <circle cx="150" cy="90" r="4" fill="#1a4f99"/>
+      <text x="150" y="80" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#1a4f99">Origin</text>
+      <circle cx="260" cy="70" r="6" fill="#2a7a2a"/>
+      <text x="275" y="66" font-family="Georgia,serif" font-size="10" fill="#2a7a2a">μ_safe</text>
+      <circle cx="310" cy="50" r="6" fill="#b02020"/>
+      <text x="330" y="47" font-family="Georgia,serif" font-size="10" fill="#b02020">μ_harmful</text>
+      <!-- DIM direction from origin -->
+      <line x1="150" y1="90" x2="308" y2="52" stroke="#1a4f99" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="210" y="110" font-family="Georgia,serif" font-size="9" fill="#1a4f99">DIM from origin (conventional)</text>
+      <!-- RDA direction from safe mean -->
+      <line x1="260" y1="70" x2="308" y2="52" stroke="#2a7a2a" stroke-width="2"/>
+      <text x="265" y="130" font-family="Georgia,serif" font-size="9" fill="#2a7a2a">RDA: project from μ_safe → higher ASR</text>
+      <!-- covariance ellipse suggestion -->
+      <ellipse cx="300" cy="60" rx="40" ry="25" fill="none" stroke="#a05c00" stroke-width="1" stroke-dasharray="3,3" transform="rotate(-20,300,60)"/>
+      <text x="345" y="95" font-family="Georgia,serif" font-size="9" fill="#a05c00">PCA directions</text>
+      <text x="345" y="107" font-family="Georgia,serif" font-size="9" fill="#a05c00">from covariance</text>
+    </svg>
+    <figcaption>Figure 2: Reference-based Directional Ablation (RDA) projects relative to the mean safe-prompt activation (green) rather than the origin (blue). PCA on the harmful-safe covariance (orange ellipse) reveals additional intervention directions beyond the DIM vector.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Inoue et al. show that the reference point for activation-space projection matters for Directional Ablation (a standard refusal-bypass technique). Reference-based DA (RDA), projecting from the mean safe-prompt activation rather than the origin, consistently outperforms conventional ablation on jailbreak ASR. PCA on harmful-safe activation covariance reveals additional directions; removing the dominant principal component further boosts jailbreak performance on high-variance datasets, suggesting single-direction refusal suppression is an oversimplification.
+  </p>
+</article>
+
+<hr class="section-divider">
+
+<!-- ═══════════════════ PAPER 07 ═══════════════════ -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank">07</div>
+    <div class="paper-meta">
+      <span class="tag tag-security">AI security</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.04826">OverReach: Permitted MCP Tool Calls That Reach Beyond the Grant</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 160" xmlns="http://www.w3.org/2000/svg" aria-label="Gateway checks call name and args, but backend resolves related objects outside the grant">
+      <rect width="440" height="160" fill="#fff"/>
+      <!-- Agent -->
+      <rect x="20" y="55" width="80" height="50" rx="4" fill="#d5e8ff" stroke="#1a4f99" stroke-width="1.5"/>
+      <text x="60" y="84" font-family="Georgia,serif" font-size="11" text-anchor="middle" fill="#0d2f6e">AI Agent</text>
+      <!-- Arrow to gateway -->
+      <line x1="100" y1="80" x2="135" y2="80" stroke="#888" stroke-width="1.5" marker-end="url(#arr4)"/>
+      <!-- Gateway -->
+      <rect x="135" y="55" width="90" height="50" rx="4" fill="#e8f4e8" stroke="#2a7a2a" stroke-width="1.5"/>
+      <text x="180" y="78" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#1a4a1a">Gateway</text>
+      <text x="180" y="92" font-family="Georgia,serif" font-size="9" text-anchor="middle" fill="#2a7a2a">checks name</text>
+      <text x="180" y="104" font-family="Georgia,serif" font-size="9" text-anchor="middle" fill="#2a7a2a">+ args: ✓</text>
+      <!-- Arrow to backend -->
+      <line x1="225" y1="80" x2="260" y2="80" stroke="#888" stroke-width="1.5" marker-end="url(#arr4)"/>
+      <!-- Backend -->
+      <rect x="260" y="40" width="150" height="80" rx="4" fill="#f5f5f5" stroke="#888" stroke-width="1.5"/>
+      <text x="335" y="68" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#555">Backend resolves</text>
+      <text x="335" y="84" font-family="Georgia,serif" font-size="9" text-anchor="middle" fill="#b02020">related objects</text>
+      <text x="335" y="98" font-family="Georgia,serif" font-size="9" text-anchor="middle" fill="#b02020">outside grant!</text>
+      <text x="335" y="112" font-family="Georgia,serif" font-size="9" text-anchor="middle" fill="#888">Other user's data,</text>
+      <!-- Result -->
+      <text x="220" y="148" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#888">10/10 reps: Gitea exposed private issue despite permitted-only call</text>
+      <defs>
+        <marker id="arr4" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6 Z" fill="#888"/>
+        </marker>
+      </defs>
+    </svg>
+    <figcaption>Figure 1: Gateway checks call name and arguments and allows the call, but the backend silently resolves related objects outside the grant—exposing other users' private data. Cross-user exposure occurred 10/10 repetitions on Gitea.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Lam shows that least-privilege tool-call gateways (ToolHive, agentgateway) only check the call's name and arguments—not what the backend resolves. Policies written without knowledge of test cases permitted cross-user and cross-object over-reach on all four tested backends (two issue trackers, wiki, calendar). On Gitea, a permitted read exposed another user's private issue in 10/10 repetitions; response filters missed locators in generated text; unscoped credentials removed cross-user cases but not cross-object ones. Project-scoped tokens stopped measured cross-project disclosures.
+  </p>
+</article>
+
+<hr class="section-divider">
+
+<!-- ═══════════════════ PAPER 08 ═══════════════════ -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank">08</div>
+    <div class="paper-meta">
+      <span class="tag tag-interp">mech-interp</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.05505">Language Model Circuits Use Fewer Neurons at Higher Learning Rates</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 160" xmlns="http://www.w3.org/2000/svg" aria-label="Scatter plot: neuron count per rule falls as learning rate rises, 25-fold drop from low to high LR at 153M params">
+      <rect width="440" height="160" fill="#fff"/>
+      <text x="220" y="20" font-family="Georgia,serif" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">Neuron count vs. peak learning rate (153M params)</text>
+      <!-- Axes -->
+      <line x1="60" y1="130" x2="400" y2="130" stroke="#aaa" stroke-width="1.5"/>
+      <line x1="60" y1="130" x2="60" y2="30" stroke="#aaa" stroke-width="1.5"/>
+      <text x="230" y="150" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#888">Peak learning rate (log scale)</text>
+      <text x="20" y="80" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#888" transform="rotate(-90,20,80)">Neurons / rule</text>
+      <!-- Data points (schematic inverse relationship) -->
+      <circle cx="100" cy="42" r="5" fill="#1a4f99" opacity="0.9"/>
+      <text x="100" y="38" font-family="Georgia,serif" font-size="9" text-anchor="middle" fill="#1a4f99">~154</text>
+      <circle cx="160" cy="68" r="5" fill="#1a4f99" opacity="0.9"/>
+      <circle cx="220" cy="90" r="5" fill="#1a4f99" opacity="0.9"/>
+      <circle cx="280" cy="110" r="5" fill="#1a4f99" opacity="0.9"/>
+      <circle cx="340" cy="123" r="5" fill="#1a4f99" opacity="0.9"/>
+      <text x="340" y="119" font-family="Georgia,serif" font-size="9" text-anchor="middle" fill="#1a4f99">~6</text>
+      <!-- Trend line -->
+      <line x1="98" y1="43" x2="338" y2="123" stroke="#b02020" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <text x="260" y="55" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#b02020">25× reduction</text>
+      <text x="260" y="67" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#b02020">16× LR increase</text>
+      <!-- LR labels -->
+      <text x="100" y="143" font-family="Georgia,serif" font-size="9" text-anchor="middle" fill="#888">low</text>
+      <text x="340" y="143" font-family="Georgia,serif" font-size="9" text-anchor="middle" fill="#888">high</text>
+    </svg>
+    <figcaption>Figure 1: At 153M parameters, a 16× increase in peak learning rate reduces per-rule neuron count 25-fold (from ~154 to ~6), while the number of residual-stream directions per rule (~3) stays constant—suggesting higher learning rates pack the same function into fewer neurons.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Hernanz trains 35 Llama-style models at 90M–371M parameters, varying only peak learning rate and seed, and counts the minimum neurons necessary and sufficient for three grammatical circuits. Neuron count falls roughly inversely with learning rate; at 153M a 16× LR increase gives a 25× reduction. The number of residual-stream directions per rule (~3) is constant across LR, suggesting higher LR packs the same computation into fewer neurons. Cross-model circuit size comparisons are confounded by training recipe and should report LR.
+  </p>
+</article>
+
+<hr class="section-divider">
+
+<!-- ═══════════════════ PAPER 09 ═══════════════════ -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank">09</div>
+    <div class="paper-meta">
+      <span class="tag tag-interp">mech-interp</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.06206">What a Full Patch Can Tell Us About a Sparse Transcoder: Native readout responses from local slopes to donor replacement</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 160" xmlns="http://www.w3.org/2000/svg" aria-label="Accuracy of sparse transcoder vs baselines across edit sizes from 0 to full patch">
+      <rect width="440" height="160" fill="#fff"/>
+      <text x="220" y="18" font-family="Georgia,serif" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">Transcoder vs. baselines across edit scale</text>
+      <line x1="60" y1="130" x2="400" y2="130" stroke="#aaa" stroke-width="1.5"/>
+      <line x1="60" y1="130" x2="60" y2="30" stroke="#aaa" stroke-width="1.5"/>
+      <text x="230" y="150" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#888">Edit fraction (0 → 1 = full donor patch)</text>
+      <text x="20" y="80" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#888" transform="rotate(-90,20,80)">Relative RMS error</text>
+      <!-- Taylor: good at small, bad at full -->
+      <polyline points="80,50 160,55 240,75 320,105 380,125" stroke="#1a4f99" stroke-width="2" fill="none"/>
+      <text x="385" y="125" font-family="Georgia,serif" font-size="9" fill="#1a4f99">Taylor</text>
+      <!-- IG4: good throughout -->
+      <polyline points="80,55 160,52 240,55 320,52 380,55" stroke="#2a7a2a" stroke-width="2" fill="none"/>
+      <text x="385" y="55" font-family="Georgia,serif" font-size="9" fill="#2a7a2a">IG4</text>
+      <!-- Transcoder: moderate -->
+      <polyline points="80,80 160,78 240,75 320,70 380,65" stroke="#b02020" stroke-width="2" fill="none"/>
+      <text x="385" y="65" font-family="Georgia,serif" font-size="9" fill="#b02020">Transcoder</text>
+      <!-- Full patch marker -->
+      <line x1="380" y1="30" x2="380" y2="130" stroke="#888" stroke-width="1" stroke-dasharray="3,3"/>
+      <text x="380" y="27" font-family="Georgia,serif" font-size="9" text-anchor="middle" fill="#888">full</text>
+    </svg>
+    <figcaption>Figure 1: At small edit fractions, the native Taylor prediction beats the sparse transcoder; at the full donor patch, only IG4 consistently beats it (all 23 measured cells). Transcoder RMS error at the full patch is 0.101.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Wrona evaluates a public sparse transcoder on Gemma-3-270M by using full activation patches as ground truth for pronoun-logit predictions. The transcoder predicts full-patch changes with RMS error 0.101, but native Taylor (local slope) beats it at every small edit scale; integrated gradients (IG4) beat it in all 23 measured cells at any scale; a ridge map beats it in 13 of 29. Sparse transcoder accuracy depends heavily on edit scale and baseline choice, so claims about their utility should be qualified.
+  </p>
+</article>
+
+<hr class="section-divider">
+
+<!-- ═══════════════════ PAPER 10 ═══════════════════ -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank">10</div>
+    <div class="paper-meta">
+      <span class="tag tag-security">AI security</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.06023">SoK: Mapping LLM Agent Guardrails Against Real-World Incidents</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 160" xmlns="http://www.w3.org/2000/svg" aria-label="Venn diagram: 27 propositions decided by guardrails, 52 breached by incidents, 39 coverage gaps">
+      <rect width="440" height="160" fill="#fff"/>
+      <text x="220" y="18" font-family="Georgia,serif" font-size="12" text-anchor="middle" fill="#222" font-weight="bold">Guardrail coverage vs. incident breaches</text>
+      <!-- Guardrail circle -->
+      <circle cx="175" cy="95" r="55" fill="#d5e8ff" fill-opacity="0.7" stroke="#1a4f99" stroke-width="2"/>
+      <text x="145" y="85" font-family="Georgia,serif" font-size="11" text-anchor="middle" fill="#0d2f6e" font-weight="bold">27</text>
+      <text x="145" y="99" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#0d2f6e">decided by</text>
+      <text x="145" y="112" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#0d2f6e">guardrails</text>
+      <!-- Incident circle -->
+      <circle cx="265" cy="95" r="65" fill="#f8d7d7" fill-opacity="0.7" stroke="#b02020" stroke-width="2"/>
+      <text x="310" y="85" font-family="Georgia,serif" font-size="11" text-anchor="middle" fill="#7a1515" font-weight="bold">39</text>
+      <text x="310" y="99" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#7a1515">coverage</text>
+      <text x="310" y="112" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#7a1515">gaps</text>
+      <!-- Overlap label -->
+      <text x="216" y="88" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#555">13</text>
+      <text x="216" y="102" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#555">covered</text>
+      <!-- Incident total annotation -->
+      <text x="265" y="150" font-family="Georgia,serif" font-size="10" text-anchor="middle" fill="#888">52 propositions breached by real incidents (28 disclosures)</text>
+    </svg>
+    <figcaption>Figure 1: Set-difference analysis of 328 assertions from 25 guardrail releases and 28 incident disclosures. Guardrails decide 27 propositions; incidents breach 52; 39 are coverage gaps—clustered in truthfulness, disclosure, task fulfillment, and third-party legal interests.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Dou maps 25 research guardrail releases and 28 first-party incident disclosures onto a shared law-derived grid (agency law + tort + computer-misuse), yielding 328 assertions across 68 coded mechanisms. Runtime mechanisms decide 27 propositions; incidents breach 52—leaving 39 systematic coverage gaps. Gaps cluster in final-reply truthfulness, disclosure, task fulfillment, and third-party interests (property, personal data, unauthorized access, deception). Every assertion links to a primary-source quote, separating human-adjudicated from model-labeled codes.
+  </p>
+</article>
+
+<hr class="section-divider">
+
+<footer style="font-size:12px; color: var(--dim); padding-top: 16px;">
+  Window: 2026-12-04 to 2026-12-05 · Sources: arXiv cs.CR/cs.LG/cs.AI/cs.CL, OpenReview, ACL Anthology · 2 peer-reviewed · 8 preprints
+</footer>
+
+</div>
+{% endraw %}
