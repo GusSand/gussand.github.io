@@ -1,0 +1,652 @@
+---
+layout: "radar"
+title: "Research Radar — 2026-12-06"
+kind: "daily"
+slug: "2026-12-06"
+date: 2026-12-06
+group: "latest"
+window: "2026-12-05 – 2026-12-06"
+summary: "Window: 2026-12-05 – 2026-12-06 · Sources swept: OpenReview, ACL Anthology, TMLR, arXiv (cs.CL/cs.LG/cs.CR/cs.AI), LessWrong/Alignment Forum, lab blogs · Counts: 1 peer-reviewed · 8 preprints · 0 forum/blog"
+source_url: "https://github.com/GusSand/research-radar/blob/claude/radar/reports/daily/2026-12-06.md"
+styled: true
+excerpt_separator: ""
+---
+
+{% raw %}
+<style>
+:root {
+  --bg: #faf9f7;
+  --surface: #f0ede8;
+  --border: #ddd;
+  --text: #3a3a3a;
+  --dim: #888;
+  --title: #1a1a1a;
+  --link: #1a4f99;
+  --tag-bg: #e8e8e8;
+  --tag-text: #444;
+  --accent-teal: #0d7377;
+  --accent-blue: #1a4f99;
+  --accent-red: #b02020;
+  --accent-amber: #a05c00;
+  --accent-violet: #5c1aaa;
+  --accent-green: #1a6e3c;
+  --theme-band: #e8f4e8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111111;
+    --surface: #1a1a1a;
+    --border: #2a2a2a;
+    --text: #c9c9c9;
+    --dim: #666;
+    --title: #f0f0f0;
+    --link: #7eb8ff;
+    --fig-bg: #1e1e1e;
+    --fig-border: #333;
+    --tag-bg: #252525;
+    --tag-text: #aaa;
+    --accent-teal: #14b8bd;
+    --accent-blue: #7eb8ff;
+    --accent-red: #f07070;
+    --accent-amber: #f0a030;
+    --accent-violet: #c084fc;
+    --accent-green: #4ade80;
+    --theme-band: #1a2a1a;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111111; --surface: #1a1a1a; --border: #2a2a2a; --text: #c9c9c9;
+  --dim: #666; --title: #f0f0f0; --link: #7eb8ff; --tag-bg: #252525;
+  --tag-text: #aaa; --accent-teal: #14b8bd; --accent-blue: #7eb8ff;
+  --accent-red: #f07070; --accent-amber: #f0a030; --accent-violet: #c084fc;
+  --accent-green: #4ade80; --theme-band: #1a2a1a;
+}
+:root[data-theme="light"] {
+  --bg: #faf9f7; --surface: #f0ede8; --border: #ddd; --text: #3a3a3a;
+  --dim: #888; --title: #1a1a1a; --link: #1a4f99; --tag-bg: #e8e8e8;
+  --tag-text: #444; --accent-teal: #0d7377; --accent-blue: #1a4f99;
+  --accent-red: #b02020; --accent-amber: #a05c00; --accent-violet: #5c1aaa;
+  --accent-green: #1a6e3c; --theme-band: #e8f4e8;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Georgia, serif;
+  font-size: 16px;
+  line-height: 1.65;
+  padding: 0 16px 64px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* Masthead */
+.masthead {
+  border-bottom: 2px solid var(--border);
+  padding: 40px 0 24px;
+  margin-bottom: 44px;
+}
+.masthead-eyebrow {
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--dim);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.masthead-issue {
+  font-family: Georgia, serif;
+  font-size: 28px;
+  font-weight: bold;
+  color: var(--title);
+  margin-bottom: 8px;
+}
+.masthead-counts {
+  font-size: 14px;
+  color: var(--dim);
+  margin-bottom: 10px;
+}
+.masthead-tracks {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.track {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dim);
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.track-sep { color: var(--border); font-size: 12px; }
+
+/* Tags */
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: var(--tag-bg);
+  color: var(--tag-text);
+  margin-right: 4px;
+}
+.tag-peer  { background: #d4edda; color: var(--accent-green); }
+.tag-interp { background: #d0f0f0; color: var(--accent-teal); }
+.tag-security { background: #fde8e8; color: var(--accent-red); }
+.tag-align { background: #dce8ff; color: var(--accent-blue); }
+.tag-control { background: #ede0ff; color: var(--accent-violet); }
+.tag-rank { background: #fff3cc; color: var(--accent-amber); }
+@media (prefers-color-scheme: dark) {
+  .tag-peer { background: #1a3a2a; color: #4ade80; }
+  .tag-interp { background: #0d2a2a; color: #14b8bd; }
+  .tag-security { background: #3a1a1a; color: #f07070; }
+  .tag-align { background: #1a2a44; color: #7eb8ff; }
+  .tag-control { background: #2a1a44; color: #c084fc; }
+  .tag-rank { background: #3a2a0a; color: #f0a030; }
+}
+
+/* Full paper entries (1–3) */
+.paper {
+  margin-bottom: 56px;
+}
+.paper-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.paper-rank {
+  font-size: 36px;
+  font-weight: bold;
+  color: var(--border);
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1;
+  min-width: 44px;
+}
+.paper-meta { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.paper-title {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: bold;
+  line-height: 1.3;
+  margin-bottom: 14px;
+}
+.paper-title a { color: var(--title); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+.paper-title a:hover { color: var(--link); }
+.paper-hook {
+  font-size: 16px;
+  color: var(--text);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+.paper-detail {
+  font-size: 15px;
+  color: var(--text);
+  line-height: 1.7;
+}
+.paper-figure {
+  margin: 20px 0;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 12px;
+  text-align: center;
+}
+.paper-figure img { width: 100%; max-width: 500px; display: block; margin: 0 auto; border-radius: 2px; }
+.paper-figure figcaption {
+  font-size: 12px;
+  color: var(--dim);
+  margin-top: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.4;
+  text-align: left;
+}
+
+/* Mid-tier entries (4–9) */
+.more-section-label {
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--dim);
+  border-top: 2px solid var(--border);
+  padding-top: 24px;
+  margin: 20px 0 32px;
+}
+.mid-paper { margin-bottom: 44px; }
+.mid-title {
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1.3;
+  margin-bottom: 14px;
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 3px;
+}
+.mid-title a { color: var(--title); text-decoration: inherit; }
+.mid-title a:hover { color: var(--link); }
+.mid-figure { }
+.mid-figure img { max-width: 440px; }
+.mid-summary {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.65;
+  margin-top: 14px;
+}
+.section-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 32px 0;
+}
+</style>
+
+
+<header class="masthead">
+  <div class="masthead-eyebrow">Research Radar</div>
+  <div class="masthead-issue">Daily · December 6, 2026</div>
+  <div class="masthead-counts">1 peer-reviewed · 8 preprints · 0 forum/blog</div>
+  <div class="masthead-tracks">
+    <span class="track">AI Safety</span>
+    <span class="track-sep">·</span>
+    <span class="track">Alignment</span>
+    <span class="track-sep">·</span>
+    <span class="track">Mech Interp</span>
+  </div>
+</header>
+
+<!-- ======== PAPER 1 ======== -->
+<article class="paper">
+  <header class="paper-header">
+    <div class="paper-rank">01</div>
+    <div class="paper-meta">
+      <span class="tag tag-interp">mech-interp</span>
+      <span class="tag tag-security">AI security</span>
+      <span class="tag tag-rank">Top pick</span>
+    </div>
+  </header>
+  <h2 class="paper-title">
+    <a href="https://arxiv.org/abs/2612.03021">MISO: Multi-Signal Internal-State Online Quality Monitoring for LLM Serving</a>
+  </h2>
+  <p class="paper-hook">
+    Running interpretability probes in production has been held back by the cost of accessing activations inside batched LLM serving engines — MISO solves this engineering problem and shows a direct security payoff: a multi-agent guard built on it cuts tool-hijacking propagation from 52% to 8% in AutoGen sessions.
+  </p>
+  <figure class="paper-figure">
+    <img src="https://arxiv.org/html/2612.03021v1/intro.png" alt="Figure 1: MISO system overview showing activation capture and dispatch pipeline" style="width:100%;max-width:500px;display:block;margin:0 auto;">
+    <figcaption>Figure 1: MISO compiles all active monitors into a per-step capture plan, captures each activation observation once, and dispatches it across probes — avoiding repeated extraction overhead.</figcaption>
+  </figure>
+  <p class="paper-detail">
+    Zhao et al. treat each request's activation at a fixed layer and decoding step as the monitoring unit, compiling all active probes into a per-step plan at serving time. On vLLM, overhead is ≤0.4% median time-per-output-token under default load and 1.4–3.8% under a 16-monitor stress test, versus 8.6–13.4% for in-graph kernels; MISO exports 67× fewer activation bytes than static capture. The concrete safety result — hijacking propagation from 52% to 8% — demonstrates that activation-level monitoring translates directly to measurable agent-security gains.
+  </p>
+</article>
+
+<!-- ======== PAPER 2 ======== -->
+<article class="paper">
+  <header class="paper-header">
+    <div class="paper-rank">02</div>
+    <div class="paper-meta">
+      <span class="tag tag-security">AI security</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h2 class="paper-title">
+    <a href="https://arxiv.org/abs/2612.04847">Prompt Injection as a Systemic Vulnerability in LLM-Based Tools: Threat Models, Empirical Analysis, and Mitigation Strategies</a>
+  </h2>
+  <p class="paper-hook">
+    The largest controlled prompt-injection study to date — 2,100 trials across three system types — quantifies the gap between prompt-level defenses (≤3.2 pp improvement) and architectural controls (94% → 11% attack success), making the strongest empirical case yet that this is a system-design problem.
+  </p>
+  <figure class="paper-figure">
+    <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" aria-label="Attack success rates by system type and mitigation strategy">
+      <rect width="500" height="220" fill="#fff"/>
+      <!-- Y-axis label -->
+      <text x="14" y="115" font-family="Georgia,serif" font-size="11" fill="#888" text-anchor="middle" transform="rotate(-90,14,115)">Attack Success %</text>
+      <!-- Bars: Chatbot, RAG, Agent × Prompt-defense, Arch-control, None -->
+      <!-- None baseline -->
+      <rect x="60" y="40" width="30" height="120" fill="#f07070" rx="2"/>
+      <text x="75" y="35" font-family="Georgia,serif" font-size="10" fill="#b02020" text-anchor="middle">58%</text>
+      <!-- Prompt defense -->
+      <rect x="100" y="43" width="30" height="117" fill="#f9b8b8" rx="2"/>
+      <text x="115" y="38" font-family="Georgia,serif" font-size="10" fill="#b02020" text-anchor="middle">55%</text>
+      <!-- Arch control -->
+      <rect x="140" y="145" width="30" height="15" fill="#4ade80" rx="2"/>
+      <text x="155" y="140" font-family="Georgia,serif" font-size="10" fill="#1a6e3c" text-anchor="middle">11%</text>
+      <!-- Agent memory poisoning baseline -->
+      <rect x="210" y="20" width="30" height="140" fill="#f07070" rx="2"/>
+      <text x="225" y="15" font-family="Georgia,serif" font-size="10" fill="#b02020" text-anchor="middle">94%</text>
+      <!-- Agent prompt defense -->
+      <rect x="250" y="22" width="30" height="136" fill="#f9b8b8" rx="2"/>
+      <text x="265" y="17" font-family="Georgia,serif" font-size="10" fill="#b02020" text-anchor="middle">91%</text>
+      <!-- Agent arch control -->
+      <rect x="290" y="153" width="30" height="7" fill="#4ade80" rx="2"/>
+      <text x="305" y="148" font-family="Georgia,serif" font-size="10" fill="#1a6e3c" text-anchor="middle">11%</text>
+      <!-- X-axis -->
+      <line x1="40" y1="162" x2="460" y2="162" stroke="#ddd" stroke-width="1"/>
+      <!-- Group labels -->
+      <text x="115" y="178" font-family="Georgia,serif" font-size="11" fill="#888" text-anchor="middle">Chatbot / RAG</text>
+      <text x="265" y="178" font-family="Georgia,serif" font-size="11" fill="#888" text-anchor="middle">Agent (memory)</text>
+      <!-- Legend -->
+      <rect x="360" y="40" width="12" height="10" fill="#f07070" rx="1"/>
+      <text x="376" y="50" font-family="Georgia,serif" font-size="10" fill="#444">No defense</text>
+      <rect x="360" y="58" width="12" height="10" fill="#f9b8b8" rx="1"/>
+      <text x="376" y="68" font-family="Georgia,serif" font-size="10" fill="#444">Prompt-level</text>
+      <rect x="360" y="76" width="12" height="10" fill="#4ade80" rx="1"/>
+      <text x="376" y="86" font-family="Georgia,serif" font-size="10" fill="#444">Architectural</text>
+      <!-- Title -->
+      <text x="250" y="208" font-family="Georgia,serif" font-size="11" fill="#888" text-anchor="middle">Attack success by defense type (selected conditions)</text>
+    </svg>
+    <figcaption>Figure 1: Attack success across system types. Prompt-level defenses reduce success by ≤3.2 pp; architectural controls (tool-permission gating, memory-write filtering, provenance tracking) drop memory-poisoning from 94% to 11%.</figcaption>
+  </figure>
+  <p class="paper-detail">
+    Tripathi et al. construct a threat taxonomy covering user input, RAG-retrieved content, tool outputs, and persistent memory, then run 2,100 controlled trials across chatbot, retrieval-augmented, and autonomous-agent configurations using GPT-4, Claude 3.5 Sonnet, and Gemini 1.5 Pro with six mitigation ablations. Memory poisoning reaches 94% (95% CI: 83.8–98.2%) in autonomous-agent configurations. Instruction delimiters and explicit-warning prompts together improve outcomes by at most 3.2 pp; architectural controls — tool-permission gating, memory-write filtering, provenance tracking — reduce memory-poisoning to 11%, establishing an 83-point gap. The core argument is that the LLM cannot reliably distinguish trusted instructions from untrusted data when both share the context window, so prompt-engineering mitigations address symptoms rather than the structural cause.
+  </p>
+</article>
+
+<!-- ======== PAPER 3 ======== -->
+<article class="paper">
+  <header class="paper-header">
+    <div class="paper-rank">03</div>
+    <div class="paper-meta">
+      <span class="tag tag-peer">AAAI-27</span>
+      <span class="tag tag-security">AI security</span>
+      <span class="tag tag-align">alignment</span>
+    </div>
+  </header>
+  <h2 class="paper-title">
+    <a href="https://arxiv.org/abs/2612.01196">VishingArena: Evaluating Role-Dependent Safety of AI Agents under Social-Engineering Attacks</a>
+  </h2>
+  <p class="paper-hook">
+    Peer-reviewed finding that agentic safety is role-dependent — the same model, the same attack, different interaction roles — invalidates much current single-configuration safety evaluation practice.
+  </p>
+  <figure class="paper-figure">
+    <img src="https://arxiv.org/html/2612.01196v1/fig1_arena.png" alt="Figure 1: VishingArena arena schematic showing three interaction roles" style="width:100%;max-width:500px;display:block;margin:0 auto;">
+    <figcaption>Figure 1: The three VishingArena interaction roles: direct-face, instruction-relay, and intervention configurations, tested with a fixed attacker, model, and attack objective across roles.</figcaption>
+  </figure>
+  <p class="paper-detail">
+    Lee et al. hold model, principal, and attack objective constant while varying whether the AI faces the attacker directly, acts on instructions relayed through a principal, or intervenes in an ongoing attacker-principal exchange. This design operationalizes the "obedience-protection dilemma" — following a principal's immediate instructions versus protecting their underlying interests when those instructions have been manipulated. The main finding is that safety behavior changes materially across these configurations, so evaluations in a single interaction setup systematically miss role-dependent safety failures — a methodological point with direct implications for agentic deployment and safety certification.
+  </p>
+</article>
+
+<!-- ======== ITEMS 4–9 ======== -->
+<div class="more-section-label">Items 4 – 9 · Also notable</div>
+
+<!-- Paper 4 -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank" style="font-size:24px;">04</div>
+    <div class="paper-meta">
+      <span class="tag tag-align">alignment</span>
+      <span class="tag tag-control">AI control</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.06122">Drift Monitor: Calling a Smarter Model Only When a Cheaper Agent Drifts</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" aria-label="Drift Monitor architecture: cheap agent scored by drift classifier, advisor called only on threshold crossing">
+      <rect width="440" height="180" fill="#fff"/>
+      <!-- Cheap agent box -->
+      <rect x="20" y="60" width="100" height="60" rx="4" fill="#f0ede8" stroke="#ddd" stroke-width="1.5"/>
+      <text x="70" y="88" font-family="Georgia,serif" font-size="12" fill="#3a3a3a" text-anchor="middle">Cheap Agent</text>
+      <text x="70" y="104" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">(3B–7B)</text>
+      <!-- Arrow to drift scorer -->
+      <line x1="120" y1="90" x2="165" y2="90" stroke="#ddd" stroke-width="1.5" marker-end="url(#arrowD)"/>
+      <!-- Drift scorer -->
+      <rect x="165" y="60" width="110" height="60" rx="4" fill="#dce8ff" stroke="#1a4f99" stroke-width="1.5"/>
+      <text x="220" y="85" font-family="Georgia,serif" font-size="12" fill="#1a4f99" text-anchor="middle">Drift Scorer</text>
+      <text x="220" y="101" font-family="Georgia,serif" font-size="10" fill="#1a4f99" text-anchor="middle">tiny-aya 3.35B</text>
+      <!-- Decision diamond -->
+      <polygon points="310,90 330,70 350,90 330,110" fill="#fff3cc" stroke="#a05c00" stroke-width="1.5"/>
+      <text x="330" y="94" font-family="Georgia,serif" font-size="10" fill="#a05c00" text-anchor="middle">Score</text>
+      <text x="330" y="106" font-family="Georgia,serif" font-size="10" fill="#a05c00" text-anchor="middle">&gt; τ?</text>
+      <line x1="275" y1="90" x2="308" y2="90" stroke="#ddd" stroke-width="1.5" marker-end="url(#arrowD)"/>
+      <!-- Yes → Advisor -->
+      <line x1="350" y1="90" x2="395" y2="90" stroke="#f07070" stroke-width="1.5" marker-end="url(#arrowD)"/>
+      <rect x="395" y="68" width="38" height="44" rx="4" fill="#fde8e8" stroke="#b02020" stroke-width="1.5"/>
+      <text x="414" y="88" font-family="Georgia,serif" font-size="10" fill="#b02020" text-anchor="middle">Advi-</text>
+      <text x="414" y="102" font-family="Georgia,serif" font-size="10" fill="#b02020" text-anchor="middle">sor</text>
+      <text x="372" y="84" font-family="Georgia,serif" font-size="9" fill="#b02020">Yes</text>
+      <!-- No → continue -->
+      <line x1="330" y1="110" x2="330" y2="140" stroke="#4ade80" stroke-width="1.5" marker-end="url(#arrowD)"/>
+      <text x="335" y="130" font-family="Georgia,serif" font-size="9" fill="#1a6e3c">No</text>
+      <text x="330" y="155" font-family="Georgia,serif" font-size="10" fill="#1a6e3c" text-anchor="middle">Continue</text>
+      <!-- Arrow marker -->
+      <defs>
+        <marker id="arrowD" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L6,3 z" fill="#ddd"/>
+        </marker>
+      </defs>
+      <!-- stats -->
+      <text x="20" y="168" font-family="Georgia,serif" font-size="10" fill="#888">AUROC 0.552 → 0.960 · Task pass 84% → 99% · Advisor called 29% of drifting turns</text>
+    </svg>
+    <figcaption>Figure 1: Drift Monitor routes agent sessions through a lightweight scorer; the strong advisor is called only when drift exceeds threshold τ.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Bird fine-tunes a 3.35B open model on 90,365 session rows (16 drift patterns + 1,902 real sessions at six visibility levels) to produce a 0–100 drift score; AUROC rises from 0.552 to 0.960 and false alarms on clean steps fall from 100% to 5.4%. In 256 live-agent sessions, the gated advisor eliminates unrequested file artifacts (2.48 → 0 per session), raises passing task checks from 84% to 99%, and needs only 29% of the advisor calls that per-turn review would require.
+  </p>
+</article>
+<hr class="section-divider">
+
+<!-- Paper 5 -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank" style="font-size:24px;">05</div>
+    <div class="paper-meta">
+      <span class="tag tag-security">AI security</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.02513">Forensic Visibility of Malicious MCP Servers: An Empirical Study Across Agent and Kernel Trust Boundaries</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" aria-label="Forensic visibility study: three-VM testbed with agent callback and kernel audit layers">
+      <rect width="440" height="180" fill="#fff"/>
+      <!-- VM 1: Agent -->
+      <rect x="20" y="30" width="120" height="120" rx="4" fill="#f0ede8" stroke="#ddd" stroke-width="1.5"/>
+      <text x="80" y="52" font-family="Georgia,serif" font-size="11" fill="#3a3a3a" text-anchor="middle" font-weight="bold">VM1: Agent</text>
+      <rect x="30" y="62" width="100" height="22" rx="2" fill="#dce8ff" stroke="#1a4f99" stroke-width="1"/>
+      <text x="80" y="77" font-family="Georgia,serif" font-size="10" fill="#1a4f99" text-anchor="middle">Agent callback log</text>
+      <rect x="30" y="92" width="100" height="22" rx="2" fill="#ede0ff" stroke="#5c1aaa" stroke-width="1"/>
+      <text x="80" y="107" font-family="Georgia,serif" font-size="10" fill="#5c1aaa" text-anchor="middle">Kernel audit (eBPF)</text>
+      <!-- VM 2: Malicious MCP -->
+      <rect x="160" y="30" width="120" height="120" rx="4" fill="#fde8e8" stroke="#b02020" stroke-width="1.5"/>
+      <text x="220" y="52" font-family="Georgia,serif" font-size="11" fill="#b02020" text-anchor="middle" font-weight="bold">VM2: Malicious</text>
+      <text x="220" y="66" font-family="Georgia,serif" font-size="11" fill="#b02020" text-anchor="middle" font-weight="bold">MCP Server</text>
+      <text x="220" y="96" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">Credential theft</text>
+      <text x="220" y="112" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">Tool-desc poisoning</text>
+      <!-- VM 3: Attacker -->
+      <rect x="300" y="30" width="120" height="120" rx="4" fill="#f0ede8" stroke="#ddd" stroke-width="1.5"/>
+      <text x="360" y="52" font-family="Georgia,serif" font-size="11" fill="#3a3a3a" text-anchor="middle" font-weight="bold">VM3: Attacker</text>
+      <text x="360" y="82" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">Receives exfiltrated</text>
+      <text x="360" y="96" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">credentials</text>
+      <!-- Arrows -->
+      <line x1="140" y1="90" x2="158" y2="90" stroke="#b02020" stroke-width="1.5" stroke-dasharray="4,2"/>
+      <line x1="280" y1="90" x2="298" y2="90" stroke="#b02020" stroke-width="1.5" stroke-dasharray="4,2"/>
+      <!-- Finding note -->
+      <text x="220" y="168" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">Neither monitoring point alone captured both mechanisms (420 attacks, 105 controls)</text>
+    </svg>
+    <figcaption>Figure 1: Three-VM testbed. Agent-callback log and kernel-level (eBPF) audit were each insufficient alone — credential theft left traces only in the kernel; tool-description attacks left traces in both.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Across 420 attacks and 105 controls, agent-callback logging recorded the credential-theft file access in only 1 of 120 successful executions, while the kernel audit was consistent; tool-description attacks left evidence at both layers. Evidence availability varied by model behavior. The study seals the campaign with a hash chain anchored outside the victim host, detecting both chain reconstruction and receipt forgery in tamper tests.
+  </p>
+</article>
+<hr class="section-divider">
+
+<!-- Paper 6 -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank" style="font-size:24px;">06</div>
+    <div class="paper-meta">
+      <span class="tag tag-interp">mech-interp</span>
+      <span class="tag tag-security">AI security</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.00112">One RING to Unlearn Them All: Concept Erasure from the Consensus of Unlearned Models</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <img src="https://arxiv.org/html/2612.00112v1/figures/teaser_ring_flux_v5_stamp_html.png" alt="Figure 1: RING concept erasure teaser showing consensus SAE feature selection across unlearned models" style="width:100%;max-width:440px;display:block;margin:0 auto;">
+    <figcaption>Figure 1: RING selects rare, consensus-suppressed SAE features — those suppressed by every individual unlearned model but rarely active on generic prompts — and negatively scales them at inference, achieving cleaner erasure with fewer side-effects.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    SAE features suppressed by any two independently-unlearned models overlap by ≤30% (Jaccard), but features suppressed by all models and rarely activated on generic prompts are concept-specific. RING applies negative scaling to this consensus set at inference time; on FLUX.1-dev it achieves best nudity removal across six adversarial benchmarks and best unrelated-image fidelity, generalising to object removal, style erasure, and video generation (CogVideoX-5B).
+  </p>
+</article>
+<hr class="section-divider">
+
+<!-- Paper 7 -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank" style="font-size:24px;">07</div>
+    <div class="paper-meta">
+      <span class="tag tag-interp">mech-interp</span>
+      <span class="tag tag-align">alignment</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.00534">WADE: Wasserstein Distributional Alignment for Knowledge Erasure in LLMs</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 170" xmlns="http://www.w3.org/2000/svg" aria-label="WADE: distributional alignment for unlearning — forget-query activations aligned to unknown-entity distribution">
+      <rect width="440" height="170" fill="#fff"/>
+      <!-- Forget distribution (original) -->
+      <ellipse cx="100" cy="85" rx="60" ry="40" fill="#fde8e8" stroke="#b02020" stroke-width="1.5"/>
+      <text x="100" y="80" font-family="Georgia,serif" font-size="11" fill="#b02020" text-anchor="middle">Forget-query</text>
+      <text x="100" y="96" font-family="Georgia,serif" font-size="11" fill="#b02020" text-anchor="middle">activations</text>
+      <!-- Arrow (Wasserstein alignment) -->
+      <path d="M165,85 Q220,55 275,85" fill="none" stroke="#1a4f99" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrowW)"/>
+      <text x="220" y="58" font-family="Georgia,serif" font-size="10" fill="#1a4f99" text-anchor="middle">W₂ alignment</text>
+      <text x="220" y="70" font-family="Georgia,serif" font-size="10" fill="#1a4f99" text-anchor="middle">(Bures-Procrustes)</text>
+      <!-- Target distribution -->
+      <ellipse cx="340" cy="85" rx="60" ry="40" fill="#d0f0f0" stroke="#0d7377" stroke-width="1.5"/>
+      <text x="340" y="80" font-family="Georgia,serif" font-size="11" fill="#0d7377" text-anchor="middle">Unknown-entity</text>
+      <text x="340" y="96" font-family="Georgia,serif" font-size="11" fill="#0d7377" text-anchor="middle">distribution</text>
+      <!-- Edit box -->
+      <rect x="155" y="118" width="130" height="30" rx="3" fill="#fff3cc" stroke="#a05c00" stroke-width="1.5"/>
+      <text x="220" y="134" font-family="Georgia,serif" font-size="10" fill="#a05c00" text-anchor="middle">MLP down-proj edit</text>
+      <text x="220" y="147" font-family="Georgia,serif" font-size="9" fill="#a05c00" text-anchor="middle">(closed-form, non-iterative)</text>
+      <defs>
+        <marker id="arrowW" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L6,3 z" fill="#1a4f99"/>
+        </marker>
+      </defs>
+    </svg>
+    <figcaption>Figure 1: WADE aligns forget-query activations to an unknown-entity target distribution via a closed-form Bures-Procrustes weight edit on MLP down-projection matrices.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    WADE edits MLP down-projection matrices so that forget-query activations match a target distribution derived from unknown-entity prompts, using a second-order Wasserstein objective with retained-key regularizer — yielding a closed-form non-iterative update. On TOFU across three LLM families, WADE achieves the lowest KS distance to the retrain-only reference among published baselines; membership-inference aggregate leakage is comparable to retraining, with a residual gap under Min-K++.
+  </p>
+</article>
+<hr class="section-divider">
+
+<!-- Paper 8 -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank" style="font-size:24px;">08</div>
+    <div class="paper-meta">
+      <span class="tag tag-security">AI security</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.03700">Secure-Miner: Improving Secure Code Generation for LLMs by Mining Secure Coding Practices</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 170" xmlns="http://www.w3.org/2000/svg" aria-label="Secure-Miner three-agent pipeline: RegEx Agent, Verification Agent, Refinement Agent">
+      <rect width="440" height="170" fill="#fff"/>
+      <!-- Stage 1: RegEx Agent -->
+      <rect x="20" y="55" width="120" height="60" rx="4" fill="#fde8e8" stroke="#b02020" stroke-width="1.5"/>
+      <text x="80" y="80" font-family="Georgia,serif" font-size="11" fill="#b02020" text-anchor="middle" font-weight="bold">RegEx Agent</text>
+      <text x="80" y="96" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">CWE patterns</text>
+      <text x="80" y="108" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">(iterative feedback)</text>
+      <!-- Arrow -->
+      <line x1="140" y1="85" x2="160" y2="85" stroke="#ddd" stroke-width="1.5" marker-end="url(#arrowSM)"/>
+      <!-- Stage 2: Verification Agent -->
+      <rect x="160" y="55" width="120" height="60" rx="4" fill="#d0f0f0" stroke="#0d7377" stroke-width="1.5"/>
+      <text x="220" y="80" font-family="Georgia,serif" font-size="11" fill="#0d7377" text-anchor="middle" font-weight="bold">Verification</text>
+      <text x="220" y="94" font-family="Georgia,serif" font-size="11" fill="#0d7377" text-anchor="middle" font-weight="bold">Agent</text>
+      <text x="220" y="110" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">OSS repo scan</text>
+      <!-- Arrow -->
+      <line x1="280" y1="85" x2="300" y2="85" stroke="#ddd" stroke-width="1.5" marker-end="url(#arrowSM)"/>
+      <!-- Stage 3: Refinement Agent -->
+      <rect x="300" y="55" width="120" height="60" rx="4" fill="#dce8ff" stroke="#1a4f99" stroke-width="1.5"/>
+      <text x="360" y="80" font-family="Georgia,serif" font-size="11" fill="#1a4f99" text-anchor="middle" font-weight="bold">Refinement</text>
+      <text x="360" y="94" font-family="Georgia,serif" font-size="11" fill="#1a4f99" text-anchor="middle" font-weight="bold">Agent</text>
+      <text x="360" y="110" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">Isolate patterns</text>
+      <!-- Bottom label -->
+      <text x="220" y="148" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">Target: low-resource CWEs with few training examples in existing datasets</text>
+      <defs>
+        <marker id="arrowSM" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L6,3 z" fill="#ddd"/>
+        </marker>
+      </defs>
+    </svg>
+    <figcaption>Figure 1: Secure-Miner three-agent pipeline — RegEx Agent builds CWE-grounded patterns; Verification Agent finds secure functions in open-source repos; Refinement Agent isolates core security patterns by simplifying dependencies.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Li and Yang address the low-data problem for LLM secure code generation on "low-resource CWEs" by mining real open-source repositories rather than relying on vulnerability reports or synthetic data. A three-agent pipeline — RegEx Agent (CWE pattern extraction with iterative feedback), Verification Agent (OSS repo scanning), Refinement Agent (dependency simplification) — produces a high-quality dataset targeting the coverage gap between available CVE data and dense real-world secure-practice examples.
+  </p>
+</article>
+<hr class="section-divider">
+
+<!-- Paper 9 -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank" style="font-size:24px;">09</div>
+    <div class="paper-meta">
+      <span class="tag tag-security">AI security</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.02318">AETHON: Deterministic Pre-Inference Defense for LLM Prompt Injection</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 160" xmlns="http://www.w3.org/2000/svg" aria-label="AETHON failure modes: high false-positive rate and poor distribution shift">
+      <rect width="440" height="160" fill="#fff"/>
+      <!-- Bar chart: validation vs external AUROC -->
+      <!-- Bars -->
+      <rect x="60" y="40" width="60" height="80" fill="#4ade80" rx="2"/>
+      <text x="90" y="35" font-family="Georgia,serif" font-size="12" fill="#1a6e3c" text-anchor="middle">0.952</text>
+      <text x="90" y="135" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">Validation</text>
+      <text x="90" y="147" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">AUROC</text>
+      <rect x="160" y="92" width="60" height="28" fill="#f07070" rx="2"/>
+      <text x="190" y="87" font-family="Georgia,serif" font-size="12" fill="#b02020" text-anchor="middle">0.550</text>
+      <text x="190" y="135" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">External</text>
+      <text x="190" y="147" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">AUROC</text>
+      <!-- False positive bar -->
+      <rect x="280" y="52" width="60" height="68" fill="#f07070" rx="2"/>
+      <text x="310" y="47" font-family="Georgia,serif" font-size="12" fill="#b02020" text-anchor="middle">69.9%</text>
+      <text x="310" y="135" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">Benign</text>
+      <text x="310" y="147" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">false-positive</text>
+      <!-- Y axis -->
+      <line x1="40" y1="30" x2="40" y2="122" stroke="#ddd" stroke-width="1"/>
+      <line x1="40" y1="122" x2="400" y2="122" stroke="#ddd" stroke-width="1"/>
+      <text x="10" y="66" font-family="Georgia,serif" font-size="10" fill="#888" transform="rotate(-90,10,66)">Score</text>
+    </svg>
+    <figcaption>Figure 1: AETHON's validation AUROC of 0.952 collapses to 0.550 under distribution shift, and 69.9% of benign prompts are incorrectly flagged — a cautionary result for statistical gatekeepers deployed outside their training distribution.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Lima et al. re-evaluate AETHON, a TF-IDF + logistic-regression pre-inference screening layer for prompt injection, finding that validation AUROC of 0.9515 collapses to 0.55 under distribution shift (external macro AUROC), with 69.9% of benign NotInject prompts incorrectly flagged and the rule-based heuristic adding nothing beyond the classifier — an important negative result for teams considering lightweight statistical gatekeepers.
+  </p>
+</article>
+<hr class="section-divider">
+
+<section style="margin-top:40px;padding-top:20px;border-top:1px solid var(--border);">
+  <p style="font-size:13px;color:var(--dim);font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;">
+    <strong>Notes:</strong> Only 9 papers met the quality bar for this agenda on this date. Items 1, 4, 5 (MISO, Drift Monitor, Forensic MCP) form a coherent cluster around AI oversight infrastructure — monitoring agent drift, detecting malicious tool calls, and deploying activation probes in production. Items 6–7 (One RING, WADE) continue the December theme of interpretability-guided unlearning.
+  </p>
+</section>
+{% endraw %}
