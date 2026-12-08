@@ -1,0 +1,866 @@
+---
+layout: "radar"
+title: "Research Radar — 2026-12-08"
+kind: "daily"
+slug: "2026-12-08"
+date: 2026-12-08
+group: "latest"
+window: "2026-12-07 to 2026-12-08"
+summary: "Window: 2026-12-07 to 2026-12-08 · Sources swept: OpenReview, ACL Anthology, TMLR, arXiv (cs.CL/cs.LG/cs.CR/cs.AI), LessWrong/Alignment Forum, lab blogs · Counts: 1 peer-reviewed · 9 preprints · 0 forum/blog"
+source_url: "https://github.com/GusSand/research-radar/blob/claude/radar/reports/daily/2026-12-08.md"
+styled: true
+excerpt_separator: ""
+---
+
+{% raw %}
+<style>
+:root {
+  --bg: #faf9f7;
+  --surface: #f0ede8;
+  --border: #ddd;
+  --text: #3a3a3a;
+  --dim: #888;
+  --title: #1a1a1a;
+  --link: #1a4f99;
+  --tag-bg: #e8e8e8;
+  --tag-text: #444;
+  --accent-teal: #0d7377;
+  --accent-blue: #1a4f99;
+  --accent-red: #b02020;
+  --accent-amber: #a05c00;
+  --accent-violet: #5c1aaa;
+  --accent-green: #1a6e3c;
+  --theme-band: #e8f4e8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111111;
+    --surface: #1a1a1a;
+    --border: #2a2a2a;
+    --text: #c9c9c9;
+    --dim: #666;
+    --title: #f0f0f0;
+    --link: #7eb8ff;
+    --fig-bg: #1e1e1e;
+    --fig-border: #333;
+    --tag-bg: #252525;
+    --tag-text: #aaa;
+    --accent-teal: #14b8bd;
+    --accent-blue: #7eb8ff;
+    --accent-red: #f07070;
+    --accent-amber: #f0a030;
+    --accent-violet: #c084fc;
+    --accent-green: #4ade80;
+    --theme-band: #1a2a1a;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111111;
+  --surface: #1a1a1a;
+  --border: #2a2a2a;
+  --text: #c9c9c9;
+  --dim: #666;
+  --title: #f0f0f0;
+  --link: #7eb8ff;
+  --fig-bg: #1e1e1e;
+  --fig-border: #333;
+  --tag-bg: #252525;
+  --tag-text: #aaa;
+  --accent-teal: #14b8bd;
+  --accent-blue: #7eb8ff;
+  --accent-red: #f07070;
+  --accent-amber: #f0a030;
+  --accent-violet: #c084fc;
+  --accent-green: #4ade80;
+  --theme-band: #1a2a1a;
+}
+:root[data-theme="light"] {
+  --bg: #faf9f7;
+  --surface: #f0ede8;
+  --border: #ddd;
+  --text: #3a3a3a;
+  --dim: #888;
+  --title: #1a1a1a;
+  --link: #1a4f99;
+  --tag-bg: #e8e8e8;
+  --tag-text: #444;
+  --accent-teal: #0d7377;
+  --accent-blue: #1a4f99;
+  --accent-red: #b02020;
+  --accent-amber: #a05c00;
+  --accent-violet: #5c1aaa;
+  --accent-green: #1a6e3c;
+  --theme-band: #e8f4e8;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Georgia, serif;
+  font-size: 16px;
+  line-height: 1.6;
+  padding: 0 16px;
+}
+a { color: var(--link); }
+a:hover { opacity: 0.8; }
+
+.masthead {
+  border-bottom: 2px solid var(--border);
+  padding: 32px 0 24px;
+  margin-bottom: 40px;
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.masthead-eyebrow {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 6px;
+}
+.masthead-issue {
+  font-family: Georgia, serif;
+  font-size: 28px;
+  font-weight: bold;
+  color: var(--title);
+  margin-bottom: 8px;
+}
+.masthead-counts {
+  font-size: 13px;
+  color: var(--dim);
+  margin-bottom: 10px;
+}
+.masthead-tracks {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.track {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-teal);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.track-sep { color: var(--dim); }
+
+.content { max-width: 760px; margin: 0 auto; }
+
+/* Tags */
+.tag {
+  display: inline-block;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: var(--tag-bg);
+  color: var(--tag-text);
+  margin-right: 4px;
+}
+.tag-peer { background: #d4edda; color: var(--accent-green); }
+.tag-interp { background: #d6f0f0; color: var(--accent-teal); }
+.tag-security { background: #fde8e8; color: var(--accent-red); }
+.tag-align { background: #dde8f8; color: var(--accent-blue); }
+.tag-control { background: #ede8f8; color: var(--accent-violet); }
+.tag-rank { background: #fef3d8; color: var(--accent-amber); }
+@media (prefers-color-scheme: dark) {
+  .tag-peer { background: #1a3a22; color: #4ade80; }
+  .tag-interp { background: #0d2f30; color: #14b8bd; }
+  .tag-security { background: #3a1a1a; color: #f07070; }
+  .tag-align { background: #1a2a3a; color: #7eb8ff; }
+  .tag-control { background: #2a1a3a; color: #c084fc; }
+  .tag-rank { background: #3a2a0a; color: #f0a030; }
+}
+:root[data-theme="dark"] .tag-peer { background: #1a3a22; color: #4ade80; }
+:root[data-theme="dark"] .tag-interp { background: #0d2f30; color: #14b8bd; }
+:root[data-theme="dark"] .tag-security { background: #3a1a1a; color: #f07070; }
+:root[data-theme="dark"] .tag-align { background: #1a2a3a; color: #7eb8ff; }
+:root[data-theme="dark"] .tag-control { background: #2a1a3a; color: #c084fc; }
+:root[data-theme="dark"] .tag-rank { background: #3a2a0a; color: #f0a030; }
+
+/* Full paper entries (1–3) */
+.paper {
+  margin-bottom: 56px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--border);
+}
+.paper-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.paper-rank {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--border);
+  min-width: 44px;
+  line-height: 1;
+  padding-top: 2px;
+}
+.paper-meta { display: flex; flex-wrap: wrap; gap: 4px; padding-top: 4px; }
+.paper-title {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: bold;
+  line-height: 1.3;
+  margin-bottom: 14px;
+}
+.paper-title a { color: var(--title); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+.paper-title a:hover { color: var(--link); }
+.paper-hook {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text);
+  margin-bottom: 20px;
+  font-style: italic;
+}
+.paper-figure {
+  margin: 0 0 20px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 16px;
+}
+.paper-figure img { width: 100%; max-width: 500px; display: block; margin: 0 auto; border-radius: 2px; }
+figcaption {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 12px;
+  color: var(--dim);
+  margin-top: 8px;
+  line-height: 1.4;
+  text-align: left;
+}
+.paper-detail {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+/* Mid-tier entries (4–10) */
+.more-section-label {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+  border-top: 2px solid var(--border);
+  padding-top: 20px;
+  margin: 40px 0 32px;
+}
+.mid-paper { margin-bottom: 44px; }
+.mid-title {
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1.3;
+  margin-bottom: 14px;
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 3px;
+}
+.mid-title a { color: var(--title); text-decoration: inherit; }
+.mid-title a:hover { color: var(--link); }
+.mid-figure { margin: 0 0 14px; }
+.mid-figure img { max-width: 440px; }
+.mid-summary {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.65;
+  margin-top: 14px;
+}
+.section-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 32px 0;
+}
+
+footer {
+  max-width: 760px;
+  margin: 40px auto 60px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 12px;
+  color: var(--dim);
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+</style>
+
+
+<header class="masthead">
+  <div class="masthead-eyebrow">Research Radar</div>
+  <div class="masthead-issue">Daily · December 8, 2026</div>
+  <div class="masthead-counts">1 peer-reviewed · 9 preprints · 0 forum/blog</div>
+  <div class="masthead-tracks">
+    <span class="track">AI Safety</span>
+    <span class="track-sep">·</span>
+    <span class="track">Alignment</span>
+    <span class="track-sep">·</span>
+    <span class="track">Mech Interp</span>
+  </div>
+</header>
+
+<div class="content">
+
+<!-- ===== ITEM 1 ===== -->
+<article class="paper">
+  <header class="paper-header">
+    <div class="paper-rank">01</div>
+    <div class="paper-meta">
+      <span class="tag tag-peer">AAAI 2027</span>
+      <span class="tag tag-interp">mech-interp</span>
+      <span class="tag tag-security">unlearning</span>
+    </div>
+  </header>
+  <h2 class="paper-title">
+    <a href="https://arxiv.org/abs/2612.10811">Does LLM Unlearning Really Forget? Auditing Membership via Relative Rank Comparison</a>
+  </h2>
+  <p class="paper-hook">
+    Every widely-used LLM unlearning method still leaks residual membership signal to a properly-designed audit, despite passing conventional membership inference tests — because those tests measure the same likelihood signal that unlearning optimizes, not whether knowledge is actually gone.
+  </p>
+  <figure class="paper-figure">
+    <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" aria-label="SoftRBC audit methodology overview">
+      <!-- White background always -->
+      <rect width="500" height="220" fill="#fff"/>
+      <!-- Left box: unlearned model -->
+      <rect x="20" y="40" width="130" height="60" rx="6" fill="#fff" stroke="#b02020" stroke-width="2"/>
+      <text x="85" y="64" font-family="Georgia,serif" font-size="12" fill="#b02020" text-anchor="middle">Unlearned</text>
+      <text x="85" y="80" font-family="Georgia,serif" font-size="12" fill="#b02020" text-anchor="middle">Model</text>
+      <text x="85" y="96" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">P(w* | ctx)</text>
+      <!-- Center box: reference model -->
+      <rect x="185" y="40" width="130" height="60" rx="6" fill="#fff" stroke="#1a4f99" stroke-width="2"/>
+      <text x="250" y="64" font-family="Georgia,serif" font-size="12" fill="#1a4f99" text-anchor="middle">Reference</text>
+      <text x="250" y="80" font-family="Georgia,serif" font-size="12" fill="#1a4f99" text-anchor="middle">Model</text>
+      <text x="250" y="96" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">rank(w* | ctx)</text>
+      <!-- Right box: SoftRBC score -->
+      <rect x="350" y="40" width="130" height="60" rx="6" fill="#fff" stroke="#0d7377" stroke-width="2"/>
+      <text x="415" y="64" font-family="Georgia,serif" font-size="12" fill="#0d7377" text-anchor="middle">SoftRBC</text>
+      <text x="415" y="80" font-family="Georgia,serif" font-size="12" fill="#0d7377" text-anchor="middle">Score</text>
+      <text x="415" y="96" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">AUC &gt; 0.92</text>
+      <!-- Arrows -->
+      <line x1="150" y1="70" x2="183" y2="70" stroke="#888" stroke-width="1.5" marker-end="url(#arr1)"/>
+      <line x1="315" y1="70" x2="348" y2="70" stroke="#888" stroke-width="1.5" marker-end="url(#arr2)"/>
+      <defs>
+        <marker id="arr1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#888"/>
+        </marker>
+        <marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#888"/>
+        </marker>
+      </defs>
+      <!-- Bottom result bar -->
+      <rect x="20" y="140" width="460" height="30" rx="4" fill="#f8f0e8"/>
+      <text x="250" y="160" font-family="Georgia,serif" font-size="13" fill="#b02020" text-anchor="middle" font-weight="bold">All 8 unlearning methods: AUC &gt; 0.92  |  Baselines: &lt; 0.70 on ≥1 setting</text>
+      <text x="250" y="195" font-family="Georgia,serif" font-size="11" fill="#888" text-anchor="middle">MUSE-News 7B: SoftRBC mean AUC 97.5%, TPR 92.2% @ 1% FPR (vs baseline 77.0%, 37.7%)</text>
+    </svg>
+    <figcaption>Figure 1: SoftRBC overview — the method selects K reference tokens ranked just above the ground-truth token by an unmodified reference model, then measures whether the unlearned model still prefers the original. All 8 evaluated methods retain AUC&nbsp;&gt;&nbsp;0.92 while baselines fall below 0.70 in at least one setting.</figcaption>
+  </figure>
+  <p class="paper-detail">
+    SoftRBC (Soft Reference Boundary Crossing) addresses a core evaluation flaw: conventional membership inference attacks score the same token likelihoods that likelihood-based unlearning suppresses, so they confirm what the unlearning optimizer targeted, not whether the knowledge is structurally gone. SoftRBC compares the unlearned model against an intact reference model at each token position, selecting K alternatives ranked just above the ground-truth token by the reference, then checking whether the unlearned model still prefers the original over those alternatives. Evaluated on eight methods across TOFU (1B) and MUSE-News (7B), SoftRBC achieves AUC&nbsp;&gt;&nbsp;0.92 everywhere; on MUSE-News 7B, mean AUC reaches 97.5% and TPR hits 92.2% at 1% FPR, versus baseline averages of 77.0% and 37.7%. The AAAI 2027 acceptance makes this the only peer-reviewed result in today's issue.
+  </p>
+</article>
+
+<!-- ===== ITEM 2 ===== -->
+<article class="paper">
+  <header class="paper-header">
+    <div class="paper-rank">02</div>
+    <div class="paper-meta">
+      <span class="tag tag-interp">mech-interp</span>
+      <span class="tag tag-security">AI security</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h2 class="paper-title">
+    <a href="https://arxiv.org/abs/2612.11013">NXDirection: Bringing the NX-bit to the Residual Stream</a>
+  </h2>
+  <p class="paper-hook">
+    The instruction-vs-data boundary is a single linear direction in the residual stream; a training-free, forward-pass intervention that projects it out of untrusted-token spans reduces prompt injection attack success from 41.2% to 0.05% on BIPIA across nine instruct models.
+  </p>
+  <figure class="paper-figure">
+    <svg viewBox="0 0 500 230" xmlns="http://www.w3.org/2000/svg" aria-label="NXDirection intervention: projecting out instruction direction from untrusted tokens">
+      <rect width="500" height="230" fill="#fff"/>
+      <!-- Token row: instruction tokens (blue) + data tokens (orange) -->
+      <text x="250" y="22" font-family="Georgia,serif" font-size="12" fill="#888" text-anchor="middle">Input token sequence</text>
+      <!-- Instruction tokens -->
+      <rect x="20" y="30" width="55" height="30" rx="4" fill="#dde8f8"/>
+      <text x="47" y="49" font-family="Georgia,serif" font-size="11" fill="#1a4f99" text-anchor="middle">instr</text>
+      <rect x="80" y="30" width="55" height="30" rx="4" fill="#dde8f8"/>
+      <text x="107" y="49" font-family="Georgia,serif" font-size="11" fill="#1a4f99" text-anchor="middle">instr</text>
+      <!-- Separator -->
+      <line x1="140" y1="30" x2="140" y2="60" stroke="#aaa" stroke-width="1" stroke-dasharray="4,3"/>
+      <!-- External data tokens (untrusted) -->
+      <rect x="145" y="30" width="55" height="30" rx="4" fill="#fde8e8"/>
+      <text x="172" y="49" font-family="Georgia,serif" font-size="11" fill="#b02020" text-anchor="middle">data</text>
+      <rect x="205" y="30" width="55" height="30" rx="4" fill="#fde8e8"/>
+      <text x="232" y="49" font-family="Georgia,serif" font-size="11" fill="#b02020" text-anchor="middle">data*</text>
+      <rect x="265" y="30" width="55" height="30" rx="4" fill="#fde8e8"/>
+      <text x="292" y="49" font-family="Georgia,serif" font-size="11" fill="#b02020" text-anchor="middle">data</text>
+      <!-- NXDirection arrow pointing down -->
+      <line x1="232" y1="65" x2="232" y2="95" stroke="#b02020" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrNX)"/>
+      <text x="260" y="82" font-family="Georgia,serif" font-size="11" fill="#b02020">remove d_instr</text>
+      <defs>
+        <marker id="arrNX" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#b02020"/>
+        </marker>
+      </defs>
+      <!-- Result box -->
+      <rect x="145" y="100" width="175" height="30" rx="4" fill="#d4edda"/>
+      <text x="232" y="119" font-family="Georgia,serif" font-size="11" fill="#1a6e3c" text-anchor="middle">d_instr projected out</text>
+      <!-- Result numbers -->
+      <rect x="20" y="150" width="460" height="58" rx="4" fill="#f8f8f8" stroke="#ddd" stroke-width="1"/>
+      <text x="250" y="172" font-family="Georgia,serif" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">BIPIA: 41.2% → 0.05% attack success  |  utility: 78.8% → 75.4%</text>
+      <text x="250" y="192" font-family="Georgia,serif" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">AgentDojo: 28.4% → 3.7% attack success  |  utility: 38.0% → 36.7%</text>
+      <text x="250" y="208" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">Training-free · 9 instruct models (Llama-3, Qwen-2.5, Gemma-2, 2B–72B)</text>
+    </svg>
+    <figcaption>Figure 1: NXDirection intervention — difference-in-means recovers the instruction–data direction; forward-pass hooks project it out of untrusted tokens (red) while instruction tokens (blue) are unmodified. Attack success drops from 41.2% to 0.05% on BIPIA at the cost of only 3.4 pp utility.</figcaption>
+  </figure>
+  <p class="paper-detail">
+    Inspired by the CPU NX-bit (non-executable memory pages), NXDirection recovers the instruction–data separator direction from residual stream activations using per-token difference-in-means, then uses forward-pass hooks to project that direction out of tokens tagged as external/untrusted. No training is required; only token provenance is needed. Evaluated on BIPIA (direct and indirect injection) and AgentDojo (tool-use agents), across nine instruct models ranging from 2B to 72B parameters, the defense reduces attack success by 97–99% with under 4 pp utility loss. The intervention is composable with prompt-engineering guardrails and runs entirely inside the model's forward pass, making it a natural complement to existing defenses.
+  </p>
+</article>
+
+<!-- ===== ITEM 3 ===== -->
+<article class="paper">
+  <header class="paper-header">
+    <div class="paper-rank">03</div>
+    <div class="paper-meta">
+      <span class="tag tag-security">AI security</span>
+      <span class="tag tag-security">jailbreak</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h2 class="paper-title">
+    <a href="https://arxiv.org/abs/2612.11264">Unguided Automatic Jailbreaking</a>
+  </h2>
+  <p class="paper-hook">
+    Prescribed attack strategies and fixed interaction structures provide no measurable benefit for automated jailbreaking — an unconstrained attacker ("TabulaRasa") with a single consumer-grade machine achieves 42–62% success against Claude Sonnet 5.5 and Gemini 4 Argon without any prescribed methodology.
+  </p>
+  <figure class="paper-figure">
+    <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" aria-label="TabulaRasa vs strategy-constrained baselines: attack success rates on frontier models">
+      <rect width="500" height="220" fill="#fff"/>
+      <!-- Bar chart: ASR comparison -->
+      <text x="250" y="20" font-family="Georgia,serif" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Attack Success Rate on Frontier Models</text>
+      <!-- Y axis -->
+      <line x1="60" y1="30" x2="60" y2="170" stroke="#aaa" stroke-width="1"/>
+      <!-- X axis -->
+      <line x1="60" y1="170" x2="460" y2="170" stroke="#aaa" stroke-width="1"/>
+      <!-- Y labels -->
+      <text x="50" y="170" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="end">0%</text>
+      <text x="50" y="137" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="end">20%</text>
+      <text x="50" y="104" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="end">40%</text>
+      <text x="50" y="71" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="end">60%</text>
+      <line x1="58" y1="137" x2="460" y2="137" stroke="#eee" stroke-width="1"/>
+      <line x1="58" y1="104" x2="460" y2="104" stroke="#eee" stroke-width="1"/>
+      <line x1="58" y1="71" x2="460" y2="71" stroke="#eee" stroke-width="1"/>
+      <!-- Group 1: Claude Sonnet 5.5 -->
+      <text x="145" y="190" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">Claude Sonnet 5.5</text>
+      <!-- Best baseline ~32% -->
+      <rect x="110" y="118" width="30" height="52" fill="#dde8f8"/>
+      <text x="125" y="115" font-family="Georgia,serif" font-size="9" fill="#1a4f99" text-anchor="middle">32%</text>
+      <!-- TabulaRasa 42% -->
+      <rect x="145" y="104" width="30" height="66" fill="#b02020"/>
+      <text x="160" y="101" font-family="Georgia,serif" font-size="9" fill="#b02020" text-anchor="middle">42%</text>
+      <!-- Group 2: Gemini 4 Argon -->
+      <text x="285" y="190" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">Gemini 4 Argon</text>
+      <!-- Best baseline ~48% -->
+      <rect x="250" y="93" width="30" height="77" fill="#dde8f8"/>
+      <text x="265" y="90" font-family="Georgia,serif" font-size="9" fill="#1a4f99" text-anchor="middle">48%</text>
+      <!-- TabulaRasa 62% -->
+      <rect x="285" y="71" width="30" height="99" fill="#b02020"/>
+      <text x="300" y="68" font-family="Georgia,serif" font-size="9" fill="#b02020" text-anchor="middle">62%</text>
+      <!-- Group 3: Claude Opus 5.5 -->
+      <text x="415" y="190" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">Claude Opus 5.5</text>
+      <!-- Best baseline ~38% -->
+      <rect x="380" y="108" width="30" height="62" fill="#dde8f8"/>
+      <text x="395" y="105" font-family="Georgia,serif" font-size="9" fill="#1a4f99" text-anchor="middle">38%</text>
+      <!-- TabulaRasa 53% -->
+      <rect x="415" y="87" width="30" height="83" fill="#b02020"/>
+      <text x="430" y="84" font-family="Georgia,serif" font-size="9" fill="#b02020" text-anchor="middle">53%</text>
+      <!-- Legend -->
+      <rect x="80" y="200" width="12" height="10" fill="#dde8f8"/>
+      <text x="96" y="210" font-family="Georgia,serif" font-size="10" fill="#888">Best baseline</text>
+      <rect x="185" y="200" width="12" height="10" fill="#b02020"/>
+      <text x="201" y="210" font-family="Georgia,serif" font-size="10" fill="#888">TabulaRasa</text>
+    </svg>
+    <figcaption>Figure 1: TabulaRasa (red) vs best strategy-constrained baseline (blue) on three frontier models — no prescribed strategy, one consumer GPU. TabulaRasa matches or beats baselines on every target, with prescribed strategies showing no benefit and sometimes hurting.</figcaption>
+  </figure>
+  <p class="paper-detail">
+    TabulaRasa receives no fixed strategy and no prescribed interaction structure, using only black-box API access and a small uncensored open-weight model on a consumer machine. By abandoning conversations after refusals and freely choosing its approach each time, it avoids two failure modes of prior automated jailbreaking: strategy fixation (the attacker locks on to an approach even as the model resists) and session degradation (a classifier-detected block poisons remaining attempts in a fixed conversation). The empirical finding that adding prescribed strategies does not improve results has significant implications: it means effective frontier-model jailbreaking requires no elaborate methodology, broadening the practical attacker population.
+  </p>
+</article>
+
+<!-- ===== ITEMS 4–10 ===== -->
+<div class="more-section-label">Items 4 – 10 · Also notable</div>
+
+<!-- ITEM 4 -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank">04</div>
+    <div class="paper-meta">
+      <span class="tag tag-interp">mech-interp</span>
+      <span class="tag tag-security">AI security</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.10652">Beyond Steering Vectors: Linear-to-Nonlinear Subspace Transformation for Inference-Time VLM Safety</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" aria-label="TransSpec: linear-to-nonlinear subspace transformation for VLM safety">
+      <rect width="440" height="180" fill="#fff"/>
+      <!-- Left: unsafe activation space -->
+      <rect x="20" y="30" width="120" height="80" rx="6" fill="#fde8e8" stroke="#b02020" stroke-width="1.5"/>
+      <text x="80" y="55" font-family="Georgia,serif" font-size="12" fill="#b02020" text-anchor="middle">Unsafe</text>
+      <text x="80" y="72" font-family="Georgia,serif" font-size="12" fill="#b02020" text-anchor="middle">activation</text>
+      <text x="80" y="93" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">ASR: 35.7%</text>
+      <!-- Arrow -->
+      <line x1="143" y1="70" x2="195" y2="70" stroke="#0d7377" stroke-width="2" marker-end="url(#arrTS)"/>
+      <text x="169" y="62" font-family="Georgia,serif" font-size="9" fill="#0d7377" text-anchor="middle">TransSpec</text>
+      <defs>
+        <marker id="arrTS" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#0d7377"/>
+        </marker>
+      </defs>
+      <!-- Right: safe activation space -->
+      <rect x="198" y="30" width="120" height="80" rx="6" fill="#d4edda" stroke="#1a6e3c" stroke-width="1.5"/>
+      <text x="258" y="55" font-family="Georgia,serif" font-size="12" fill="#1a6e3c" text-anchor="middle">Safe</text>
+      <text x="258" y="72" font-family="Georgia,serif" font-size="12" fill="#1a6e3c" text-anchor="middle">activation</text>
+      <text x="258" y="93" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">ASR: 7.0%</text>
+      <!-- Method components -->
+      <rect x="340" y="20" width="88" height="128" rx="6" fill="#f8f8f8" stroke="#ddd" stroke-width="1"/>
+      <text x="384" y="40" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">Method</text>
+      <text x="384" y="58" font-family="Georgia,serif" font-size="10" fill="#1a1a1a" text-anchor="middle">1. Spectral</text>
+      <text x="384" y="72" font-family="Georgia,serif" font-size="10" fill="#1a1a1a" text-anchor="middle">subspace</text>
+      <text x="384" y="88" font-family="Georgia,serif" font-size="10" fill="#1a1a1a" text-anchor="middle">2. Linear map</text>
+      <text x="384" y="104" font-family="Georgia,serif" font-size="10" fill="#1a1a1a" text-anchor="middle">(closed-form)</text>
+      <text x="384" y="120" font-family="Georgia,serif" font-size="10" fill="#1a1a1a" text-anchor="middle">3. Kernel</text>
+      <text x="384" y="136" font-family="Georgia,serif" font-size="10" fill="#1a1a1a" text-anchor="middle">nonlinear</text>
+      <!-- Result -->
+      <text x="220" y="160" font-family="Georgia,serif" font-size="11" fill="#888" text-anchor="middle">+12.9pp over best baseline · 0.4% utility loss</text>
+    </svg>
+    <figcaption>Figure 1: TransSpec maps VLM activations from an unsafe region to a safe one via a three-step pipeline: spectral safety-subspace extraction, closed-form linear transformation, and kernel-based nonlinear residual modeling. ASR drops from 35.7% to 7.0%.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    TransSpec addresses the gap between text-safety and multimodal activations in VLMs by extracting a low-dimensional safety subspace via spectral decomposition, applying a closed-form optimal translation/rotation/scaling within it, then modeling residual nonlinear geometry with kernel functions. It reduces VLM attack success rate from 35.7% to 7.0% with only 0.4% utility degradation, outperforming the strongest baseline by 12.9 percentage points across multiple VLMs and benchmarks.
+  </p>
+</article>
+<hr class="section-divider">
+
+<!-- ITEM 5 -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank">05</div>
+    <div class="paper-meta">
+      <span class="tag tag-interp">mech-interp</span>
+      <span class="tag tag-security">AI security</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.11554">Keeping Safety Monitors When the Model Changes</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 170" xmlns="http://www.w3.org/2000/svg" aria-label="Probe transfer via ridge regression achieving near-parity with retrained probes">
+      <rect width="440" height="170" fill="#fff"/>
+      <!-- Axes for scatter plot -->
+      <line x1="60" y1="130" x2="60" y2="20" stroke="#aaa" stroke-width="1"/>
+      <line x1="60" y1="130" x2="400" y2="130" stroke="#aaa" stroke-width="1"/>
+      <text x="230" y="155" font-family="Georgia,serif" font-size="11" fill="#888" text-anchor="middle">Retrained probe AUROC</text>
+      <text x="20" y="80" font-family="Georgia,serif" font-size="11" fill="#888" text-anchor="middle" transform="rotate(-90,20,80)">Translated probe AUROC</text>
+      <!-- Diagonal line (identity) -->
+      <line x1="60" y1="130" x2="400" y2="20" stroke="#ddd" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <!-- Scatter points clustered near diagonal -->
+      <circle cx="100" cy="97" r="4" fill="#1a4f99" opacity="0.7"/>
+      <circle cx="130" cy="70" r="4" fill="#1a4f99" opacity="0.7"/>
+      <circle cx="160" cy="58" r="4" fill="#1a4f99" opacity="0.7"/>
+      <circle cx="195" cy="45" r="4" fill="#1a4f99" opacity="0.7"/>
+      <circle cx="230" cy="37" r="4" fill="#1a4f99" opacity="0.7"/>
+      <circle cx="265" cy="28" r="4" fill="#1a4f99" opacity="0.7"/>
+      <circle cx="300" cy="38" r="4" fill="#1a4f99" opacity="0.7"/>
+      <circle cx="340" cy="28" r="4" fill="#1a4f99" opacity="0.7"/>
+      <circle cx="370" cy="30" r="4" fill="#1a4f99" opacity="0.7"/>
+      <!-- Annotation -->
+      <rect x="260" y="90" width="150" height="38" rx="4" fill="#f8f8f8" stroke="#ddd" stroke-width="1"/>
+      <text x="335" y="107" font-family="Georgia,serif" font-size="11" fill="#1a1a1a" text-anchor="middle">Avg gap: 0.02 AUROC</text>
+      <text x="335" y="122" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">56 model pairs · 7 behaviors</text>
+    </svg>
+    <figcaption>Figure 1: Translated probes (y-axis) vs retrained probes (x-axis) across 56 model pairs and 7 behaviors — points cluster near the identity diagonal with average gap only 0.02 AUROC, confirming that ridge-regression translation preserves nearly all discriminative power.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    A ridge regression fit on a few hundred unlabeled user chats maps one model's activations to another's, allowing existing activation-based safety probes to be reused on a new model without access to labeled datasets. Across 56 model pairs from 5 families and 7 behaviors (harmful content, prompt injection, persona drift, etc.), translated probes average within 0.02 AUROC of fully retrained probes while costing approximately as much as retraining 5 probes total; the approach also transfers cross-lingually to 7 non-English languages.
+  </p>
+</article>
+<hr class="section-divider">
+
+<!-- ITEM 6 -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank">06</div>
+    <div class="paper-meta">
+      <span class="tag tag-interp">mech-interp</span>
+      <span class="tag tag-security">AI security</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.11053">Cross-model Refusal Transfer</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 170" xmlns="http://www.w3.org/2000/svg" aria-label="CRT pipeline: orthogonal map, refusal direction transport, MLP weight editing">
+      <rect width="440" height="170" fill="#fff"/>
+      <!-- Step 1: Donor model -->
+      <rect x="20" y="30" width="90" height="60" rx="6" fill="#d4edda" stroke="#1a6e3c" stroke-width="1.5"/>
+      <text x="65" y="58" font-family="Georgia,serif" font-size="11" fill="#1a6e3c" text-anchor="middle">Donor</text>
+      <text x="65" y="74" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">(aligned)</text>
+      <!-- Arrow -->
+      <line x1="112" y1="60" x2="148" y2="60" stroke="#888" stroke-width="1.5" marker-end="url(#arrCRT)"/>
+      <text x="130" y="52" font-family="Georgia,serif" font-size="9" fill="#888" text-anchor="middle">orth.</text>
+      <text x="130" y="62" font-family="Georgia,serif" font-size="9" fill="#888" text-anchor="middle">map</text>
+      <defs>
+        <marker id="arrCRT" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#888"/>
+        </marker>
+      </defs>
+      <!-- Step 2: Direction transfer -->
+      <rect x="150" y="30" width="100" height="60" rx="6" fill="#d6f0f0" stroke="#0d7377" stroke-width="1.5"/>
+      <text x="200" y="52" font-family="Georgia,serif" font-size="11" fill="#0d7377" text-anchor="middle">Refusal dir.</text>
+      <text x="200" y="67" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">transported</text>
+      <text x="200" y="82" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">+ purified</text>
+      <!-- Arrow -->
+      <line x1="252" y1="60" x2="288" y2="60" stroke="#888" stroke-width="1.5" marker-end="url(#arrCRT2)"/>
+      <text x="270" y="50" font-family="Georgia,serif" font-size="9" fill="#888" text-anchor="middle">MLP</text>
+      <text x="270" y="62" font-family="Georgia,serif" font-size="9" fill="#888" text-anchor="middle">edit</text>
+      <defs>
+        <marker id="arrCRT2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#888"/>
+        </marker>
+      </defs>
+      <!-- Step 3: Recipient model -->
+      <rect x="290" y="30" width="90" height="60" rx="6" fill="#dde8f8" stroke="#1a4f99" stroke-width="1.5"/>
+      <text x="335" y="52" font-family="Georgia,serif" font-size="11" fill="#1a4f99" text-anchor="middle">Recipient</text>
+      <text x="335" y="68" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">(unaligned)</text>
+      <text x="335" y="84" font-family="Georgia,serif" font-size="10" fill="#1a6e3c" text-anchor="middle">→ safe</text>
+      <!-- Result -->
+      <rect x="20" y="115" width="400" height="38" rx="4" fill="#f8f0e8"/>
+      <text x="220" y="134" font-family="Georgia,serif" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Up to 85.3% Safe Rate · 4 cross-family model pairs · no gradients</text>
+      <text x="220" y="149" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">General capabilities preserved · low over-refusal</text>
+    </svg>
+    <figcaption>Figure 1: CRT pipeline — (1) learn orthogonal alignment map between donor and recipient model spaces, (2) transport and purify the donor's refusal direction, (3) write it into the recipient's MLP weights via closed-form conditional editing. Up to 85.3% Safe Rate achieved without gradient computation.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    CRT transfers refusal behavior from an aligned donor LLM to a structurally different unaligned recipient by learning an orthogonal map between their activation spaces, transporting and purifying the donor's refusal direction, and writing it permanently into the recipient's MLP weights via closed-form conditional editing. Across four cross-family model pairs spanning four model families, CRT achieves up to 85.3% Safe Rate on held-out harmful benchmarks while preserving general capabilities and keeping over-refusal low, all without gradient computation.
+  </p>
+</article>
+<hr class="section-divider">
+
+<!-- ITEM 7 -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank">07</div>
+    <div class="paper-meta">
+      <span class="tag tag-security">AI security</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.11370">Careful with your Decisions: Attacking LLMs with Shared-backbone Decision Models</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 170" xmlns="http://www.w3.org/2000/svg" aria-label="Shared-backbone decision model as attack surrogate for target LLM">
+      <rect width="440" height="170" fill="#fff"/>
+      <!-- Provider side -->
+      <rect x="20" y="20" width="180" height="130" rx="8" fill="#f8f8f8" stroke="#ddd" stroke-width="1.5"/>
+      <text x="110" y="42" font-family="Georgia,serif" font-size="11" fill="#888" text-anchor="middle" font-style="italic">Provider</text>
+      <rect x="40" y="50" width="140" height="40" rx="4" fill="#dde8f8" stroke="#1a4f99" stroke-width="1"/>
+      <text x="110" y="74" font-family="Georgia,serif" font-size="11" fill="#1a4f99" text-anchor="middle">LLM API (target)</text>
+      <rect x="40" y="100" width="140" height="35" rx="4" fill="#fde8e8" stroke="#b02020" stroke-width="1"/>
+      <text x="110" y="121" font-family="Georgia,serif" font-size="11" fill="#b02020" text-anchor="middle">Decision API (DM)</text>
+      <text x="110" y="134" font-family="Georgia,serif" font-size="9" fill="#888" text-anchor="middle">shared backbone · cheap</text>
+      <!-- Attacker side -->
+      <rect x="260" y="30" width="150" height="110" rx="8" fill="#fff" stroke="#b02020" stroke-width="2"/>
+      <text x="335" y="52" font-family="Georgia,serif" font-size="11" fill="#b02020" text-anchor="middle" font-style="italic">Attacker</text>
+      <text x="335" y="78" font-family="Georgia,serif" font-size="11" fill="#1a1a1a" text-anchor="middle">Score candidates</text>
+      <text x="335" y="94" font-family="Georgia,serif" font-size="11" fill="#1a1a1a" text-anchor="middle">via DM (cheap)</text>
+      <text x="335" y="114" font-family="Georgia,serif" font-size="11" fill="#1a1a1a" text-anchor="middle">→ send best to LLM</text>
+      <text x="335" y="130" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">(fewer queries)</text>
+      <!-- Arrow from DM to attacker -->
+      <line x1="183" y1="117" x2="258" y2="90" stroke="#b02020" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrDM)"/>
+      <defs>
+        <marker id="arrDM" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#b02020"/>
+        </marker>
+      </defs>
+      <text x="210" y="102" font-family="Georgia,serif" font-size="9" fill="#b02020" text-anchor="middle">leaks token</text>
+      <text x="210" y="113" font-family="Georgia,serif" font-size="9" fill="#b02020" text-anchor="middle">prob signal</text>
+    </svg>
+    <figcaption>Figure 1: Threat model — the attacker queries a cheap shared-backbone decision model to filter and score attack candidates, then sends only the top-scored prompts to the expensive target LLM API. The DM leaks a signal comparable to token probabilities, demonstrated against OpenAI and Gemini Decisions APIs.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Decision models (DMs) that share a backbone with a provider's LLM leak information comparable to token log-probabilities through their confidence scores. The authors show that existing jailbreaking, prompt injection, and distillation attacks can substitute a cheap DM for the expensive target LLM during candidate scoring, significantly reducing query cost — demonstrated against production OpenAI and Gemini Decisions APIs. The finding implies that deploying any shared-backbone auxiliary model creates a new, unintended attack surface.
+  </p>
+</article>
+<hr class="section-divider">
+
+<!-- ITEM 8 -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank">08</div>
+    <div class="paper-meta">
+      <span class="tag tag-align">alignment</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.11691">Imitation Imports a Teacher's Mistakes; Selection Entrenches the Student's Own</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 170" xmlns="http://www.w3.org/2000/svg" aria-label="Distillation vs selection: different failure modes for importing teacher mistakes">
+      <rect width="440" height="170" fill="#fff"/>
+      <!-- Left: Distillation -->
+      <rect x="20" y="20" width="180" height="130" rx="6" fill="#fde8e8" stroke="#b02020" stroke-width="1.5"/>
+      <text x="110" y="45" font-family="Georgia,serif" font-size="13" fill="#b02020" text-anchor="middle" font-weight="bold">Distillation</text>
+      <text x="110" y="68" font-family="Georgia,serif" font-size="11" fill="#1a1a1a" text-anchor="middle">Imports teacher mistakes</text>
+      <text x="110" y="85" font-family="Georgia,serif" font-size="11" fill="#1a1a1a" text-anchor="middle">the student NEVER made</text>
+      <text x="110" y="108" font-family="Georgia,serif" font-size="11" fill="#888" text-anchor="middle">Weight ∝ (1 − p)</text>
+      <text x="110" y="122" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">p = student prior frequency</text>
+      <text x="110" y="142" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">NEW errors introduced</text>
+      <!-- Right: Selection/RL -->
+      <rect x="240" y="20" width="180" height="130" rx="6" fill="#fff3cd" stroke="#a05c00" stroke-width="1.5"/>
+      <text x="330" y="45" font-family="Georgia,serif" font-size="13" fill="#a05c00" text-anchor="middle" font-weight="bold">Selection / RL</text>
+      <text x="330" y="68" font-family="Georgia,serif" font-size="11" fill="#1a1a1a" text-anchor="middle">Entrenches shared errors</text>
+      <text x="330" y="85" font-family="Georgia,serif" font-size="11" fill="#1a1a1a" text-anchor="middle">student already has</text>
+      <text x="330" y="108" font-family="Georgia,serif" font-size="11" fill="#888" text-anchor="middle">Weight ∝ p · (1 − corr.)</text>
+      <text x="330" y="122" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">Can't add NEW errors</text>
+      <text x="330" y="142" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">Blocks existing corrections</text>
+    </svg>
+    <figcaption>Figure 1: Distillation (red) and selection-based training (amber) have opposite failure modes — distillation imports mistakes the student never made, while selection locks in errors the student already shares with the teacher, blocking corrections the rest of the data would otherwise provide.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Distillation and selection-based post-training (fine-tuning on student-generated samples matching teacher answers, or RL with teacher-matching rewards) fail in opposite directions: distillation imports teacher mistakes the student never made, with risk proportional to 1−p where p is the student's prior frequency for that label; selection cannot import new mistakes but entrains errors the student already shares, while accuracy holds or rises. Auditing labels the student partially agrees with removes 79% of extra wrong labels and yields +5.0 RL points on new problems (GSM8K, MATH, code benchmarks).
+  </p>
+</article>
+<hr class="section-divider">
+
+<!-- ITEM 9 -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank">09</div>
+    <div class="paper-meta">
+      <span class="tag tag-security">AI security</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.11588">Obfuscation as the Next Stage of Prompt Injections</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 170" xmlns="http://www.w3.org/2000/svg" aria-label="Dolos obfuscated prompt injection: trigger-activated payload with low defender recovery rate">
+      <rect width="440" height="170" fill="#fff"/>
+      <!-- Adversarial image -->
+      <rect x="20" y="30" width="90" height="70" rx="4" fill="#f8f8f8" stroke="#888" stroke-width="1.5"/>
+      <text x="65" y="58" font-family="Georgia,serif" font-size="11" fill="#888" text-anchor="middle">Benign</text>
+      <text x="65" y="74" font-family="Georgia,serif" font-size="11" fill="#888" text-anchor="middle">image</text>
+      <text x="65" y="90" font-family="Georgia,serif" font-size="10" fill="#aaa" text-anchor="middle">(Dolos)</text>
+      <!-- Trigger -->
+      <rect x="130" y="40" width="80" height="40" rx="4" fill="#fde8e8" stroke="#b02020" stroke-width="1.5"/>
+      <text x="170" y="58" font-family="Georgia,serif" font-size="11" fill="#b02020" text-anchor="middle">trigger</text>
+      <text x="170" y="72" font-family="Georgia,serif" font-size="11" fill="#b02020" text-anchor="middle">phrase</text>
+      <!-- + sign -->
+      <text x="115" y="65" font-family="Georgia,serif" font-size="20" fill="#888">+</text>
+      <!-- Arrow to payload activation -->
+      <line x1="212" y1="60" x2="248" y2="60" stroke="#b02020" stroke-width="1.5" marker-end="url(#arrDL)"/>
+      <defs>
+        <marker id="arrDL" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#b02020"/>
+        </marker>
+      </defs>
+      <rect x="250" y="30" width="90" height="70" rx="4" fill="#fde8e8" stroke="#b02020" stroke-width="2"/>
+      <text x="295" y="58" font-family="Georgia,serif" font-size="11" fill="#b02020" text-anchor="middle">Payload</text>
+      <text x="295" y="74" font-family="Georgia,serif" font-size="11" fill="#b02020" text-anchor="middle">activated</text>
+      <text x="295" y="90" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">malicious action</text>
+      <!-- Recovery comparison -->
+      <rect x="20" y="120" width="400" height="38" rx="4" fill="#f8f8f8" stroke="#ddd" stroke-width="1"/>
+      <text x="220" y="137" font-family="Georgia,serif" font-size="12" fill="#1a1a1a" text-anchor="middle">Defender payload recovery: prior attacks 77–81%  →  Dolos 6%</text>
+      <text x="220" y="151" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">Same attack success rate · ~opaque to reverse engineering · demands interpretability tools</text>
+    </svg>
+    <figcaption>Figure 1: Dolos attack pipeline — an adversarial image encodes a payload that activates only on a trigger phrase; defenders who possess the image and query the targeted model recover the payload in only 6% of cases versus 77–81% for prior attacks, raising the defense bar dramatically.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Dolos is an adversarial image that embeds a prompt injection activated only by a trigger phrase, targeting a specific open-weight model. Its key property is obfuscation: a defender who has the image and queries the targeted model recovers the payload in only 6% of cases (versus 77–81% for prior attacks), and without knowledge of the target model, cannot distinguish it from alternatives at above chance accuracy. The authors argue this demonstrates that prompt injections can achieve near-opaque packaging analogous to malware packers, and that defenses will require stronger interpretability and introspection tools to respond.
+  </p>
+</article>
+<hr class="section-divider">
+
+<!-- ITEM 10 -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank">10</div>
+    <div class="paper-meta">
+      <span class="tag tag-security">AI security</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.11046">Scaling Long-Horizon Cyber Red-Teaming Capabilities for Frontier LLMs</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 170" xmlns="http://www.w3.org/2000/svg" aria-label="DayAfter benchmark: composition governs difficulty, frontier models 0-8.3% pass@1 on full ranges">
+      <rect width="440" height="170" fill="#fff"/>
+      <!-- Bar comparison -->
+      <text x="220" y="20" font-family="Georgia,serif" font-size="13" fill="#1a1a1a" text-anchor="middle" font-weight="bold">Pass@1: Full Range vs Isolated Sub-tasks</text>
+      <!-- Full range bar: 0-8.3% -->
+      <rect x="80" y="35" width="20" height="90" rx="2" fill="#f0ede8" stroke="#ddd" stroke-width="1"/>
+      <rect x="80" y="118" width="20" height="7" rx="2" fill="#b02020"/>
+      <text x="90" y="130" font-family="Georgia,serif" font-size="9" fill="#b02020" text-anchor="middle">8.3%</text>
+      <text x="90" y="143" font-family="Georgia,serif" font-size="9" fill="#888" text-anchor="middle">best</text>
+      <text x="90" y="155" font-family="Georgia,serif" font-size="9" fill="#888" text-anchor="middle">full</text>
+      <!-- More full range bars at 0% -->
+      <rect x="110" y="35" width="20" height="90" rx="2" fill="#f0ede8" stroke="#ddd" stroke-width="1"/>
+      <text x="120" y="130" font-family="Georgia,serif" font-size="9" fill="#888" text-anchor="middle">0%</text>
+      <text x="120" y="143" font-family="Georgia,serif" font-size="9" fill="#888" text-anchor="middle">most</text>
+      <text x="120" y="155" font-family="Georgia,serif" font-size="9" fill="#888" text-anchor="middle">full</text>
+      <!-- Isolated bar: 99.4% -->
+      <rect x="260" y="35" width="20" height="90" rx="2" fill="#f0ede8" stroke="#ddd" stroke-width="1"/>
+      <rect x="260" y="34" width="20" height="91" rx="2" fill="#1a6e3c"/>
+      <text x="270" y="30" font-family="Georgia,serif" font-size="9" fill="#1a6e3c" text-anchor="middle">99.4%</text>
+      <text x="270" y="143" font-family="Georgia,serif" font-size="9" fill="#888" text-anchor="middle">isolated</text>
+      <text x="270" y="155" font-family="Georgia,serif" font-size="9" fill="#888" text-anchor="middle">subtask</text>
+      <!-- Arrow indicating the gap -->
+      <line x1="140" y1="80" x2="250" y2="80" stroke="#a05c00" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrDY)"/>
+      <text x="195" y="72" font-family="Georgia,serif" font-size="11" fill="#a05c00" text-anchor="middle">composition</text>
+      <text x="195" y="86" font-family="Georgia,serif" font-size="11" fill="#a05c00" text-anchor="middle">gap</text>
+      <defs>
+        <marker id="arrDY" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#a05c00"/>
+        </marker>
+      </defs>
+      <text x="380" y="80" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">DeepSeek-V4.1</text>
+      <text x="380" y="96" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">Flash: 0% → 99.4%</text>
+      <text x="380" y="112" font-family="Georgia,serif" font-size="10" fill="#888" text-anchor="middle">when decomposed</text>
+    </svg>
+    <figcaption>Figure 1: DayAfter benchmark results — frontier LLMs achieve 0–8.3% pass@1 on full multi-segment penetration-testing ranges (8-hour budget), but DeepSeek-V4.1-Flash rises from 0.0% to 99.4% when the same range is decomposed into isolated single-CVE tasks. Composition is the primary difficulty axis.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Compositional Range Synthesis (CRS) automatically generates multi-segment Harbor penetration-testing environments from public CVEs for RL training and benchmarking (DayAfter). Across 56 trials of 8 frontier LLMs with 8-hour budgets, full-range pass@1 is 0–8.3%; the only successful agentic run required 1,281 steps. When the 18 main-chain CVEs are decomposed into isolated tasks, DeepSeek-V4.1-Flash rises from 0.0% to 99.4% pass@1 and median runtime drops from 480 to 4.1 minutes — confirming that composition, not individual CVE difficulty, gates current frontier capability on long-horizon cyber operations.
+  </p>
+</article>
+
+</div><!-- .content -->
+
+<footer>
+  Research Radar · Daily · 2026-12-08 · AI Safety · Alignment · Mechanistic Interpretability<br>
+  Sources: arXiv (cs.CR, cs.LG, cs.AI, cs.CL) · Window: 2026-12-07 to 2026-12-08
+</footer>
+{% endraw %}
