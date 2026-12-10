@@ -1,0 +1,586 @@
+---
+layout: "radar"
+title: "Research Radar — 2026-12-10"
+kind: "daily"
+slug: "2026-12-10"
+date: 2026-12-10
+group: "latest"
+window: "2026-12-09 – 2026-12-10"
+summary: "Window: 2026-12-09 – 2026-12-10 · Sources swept: OpenReview, ACL Anthology, arXiv (cs.CL/cs.LG/cs.CR/cs.AI), LessWrong/Alignment Forum · Counts: 1 peer-reviewed · 9 preprints · 0 forum/blog"
+source_url: "https://github.com/GusSand/research-radar/blob/claude/radar/reports/daily/2026-12-10.md"
+styled: true
+excerpt_separator: ""
+---
+
+{% raw %}
+<style>
+:root {
+  --bg: #faf9f7;
+  --surface: #f0ede8;
+  --border: #ddd;
+  --text: #3a3a3a;
+  --dim: #888;
+  --title: #1a1a1a;
+  --link: #1a4f99;
+  --tag-bg: #e8e8e8;
+  --tag-text: #444;
+  --accent-teal: #0d7377;
+  --accent-blue: #1a4f99;
+  --accent-red: #b02020;
+  --accent-amber: #a05c00;
+  --accent-violet: #5c1aaa;
+  --accent-green: #1a6e3c;
+  --theme-band: #e8f4e8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111111;
+    --surface: #1a1a1a;
+    --border: #2a2a2a;
+    --text: #c9c9c9;
+    --dim: #666;
+    --title: #f0f0f0;
+    --link: #7eb8ff;
+    --fig-bg: #1e1e1e;
+    --fig-border: #333;
+    --tag-bg: #252525;
+    --tag-text: #aaa;
+    --accent-teal: #14b8bd;
+    --accent-blue: #7eb8ff;
+    --accent-red: #f07070;
+    --accent-amber: #f0a030;
+    --accent-violet: #c084fc;
+    --accent-green: #4ade80;
+    --theme-band: #1a2a1a;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111111; --surface: #1a1a1a; --border: #2a2a2a; --text: #c9c9c9;
+  --dim: #666; --title: #f0f0f0; --link: #7eb8ff; --tag-bg: #252525;
+  --tag-text: #aaa; --accent-teal: #14b8bd; --accent-blue: #7eb8ff;
+  --accent-red: #f07070; --accent-amber: #f0a030; --accent-violet: #c084fc;
+  --accent-green: #4ade80; --theme-band: #1a2a1a;
+}
+:root[data-theme="light"] {
+  --bg: #faf9f7; --surface: #f0ede8; --border: #ddd; --text: #3a3a3a;
+  --dim: #888; --title: #1a1a1a; --link: #1a4f99; --tag-bg: #e8e8e8;
+  --tag-text: #444; --accent-teal: #0d7377; --accent-blue: #1a4f99;
+  --accent-red: #b02020; --accent-amber: #a05c00; --accent-violet: #5c1aaa;
+  --accent-green: #1a6e3c; --theme-band: #e8f4e8;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: Georgia, serif; font-size: 16px; line-height: 1.65; padding: 0 16px 60px; max-width: 740px; margin: 0 auto; }
+a { color: var(--link); }
+a:hover { text-decoration: underline; }
+
+.masthead { border-bottom: 2px solid var(--border); padding: 28px 0 20px; margin-bottom: 32px; }
+.masthead-eyebrow { font-family: Georgia, serif; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--dim); margin-bottom: 6px; }
+.masthead-issue { font-family: Georgia, serif; font-size: 24px; font-weight: bold; color: var(--title); margin-bottom: 6px; }
+.masthead-counts { font-size: 13px; color: var(--dim); margin-bottom: 10px; }
+.masthead-tracks { display: flex; gap: 8px; font-size: 13px; color: var(--dim); }
+.track { background: var(--tag-bg); color: var(--tag-text); padding: 2px 8px; border-radius: 3px; font-size: 12px; }
+.track-sep { color: var(--dim); }
+
+.tag { display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 11px; font-family: sans-serif; margin-right: 4px; margin-bottom: 4px; background: var(--tag-bg); color: var(--tag-text); }
+.tag-peer  { background: #d4edda; color: var(--accent-green); }
+.tag-interp { background: #d1f5f7; color: var(--accent-teal); }
+.tag-security { background: #fde8e8; color: var(--accent-red); }
+.tag-align  { background: #dce8fb; color: var(--accent-blue); }
+.tag-control { background: #ede0f7; color: var(--accent-violet); }
+.tag-rank   { background: #fdf3dc; color: var(--accent-amber); }
+
+.paper { margin-bottom: 52px; border-bottom: 1px solid var(--border); padding-bottom: 40px; }
+.paper:last-of-type { border-bottom: none; }
+.paper-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.paper-rank { font-family: Georgia, serif; font-size: 28px; font-weight: bold; color: var(--dim); min-width: 44px; }
+.paper-meta { display: flex; flex-wrap: wrap; gap: 4px; }
+.paper-title { font-family: Georgia, serif; font-size: 22px; font-weight: bold; line-height: 1.25; margin-bottom: 14px; }
+.paper-title a { color: var(--title); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+.paper-title a:hover { color: var(--link); }
+.paper-hook { font-size: 15px; color: var(--text); line-height: 1.7; margin-bottom: 16px; }
+.paper-figure { margin: 18px 0; }
+.paper-figure img { width: 100%; max-width: 500px; display: block; margin: 0 auto; border-radius: 2px; }
+.paper-figure svg { width: 100%; max-width: 500px; display: block; margin: 0 auto; }
+.paper-figure figcaption { font-size: 12px; color: var(--dim); margin-top: 8px; text-align: center; font-style: italic; }
+.paper-detail { font-size: 14px; color: var(--text); line-height: 1.65; }
+
+.more-section-label { font-family: Georgia, serif; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); border-top: 1px solid var(--border); padding-top: 20px; margin: 36px 0 24px; }
+.mid-paper { margin-bottom: 44px; }
+.mid-title { font-family: Georgia, serif; font-size: 18px; font-weight: bold; line-height: 1.3; margin-bottom: 10px; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+.mid-title a { color: var(--title); text-decoration: inherit; }
+.mid-title a:hover { color: var(--link); }
+.mid-figure { margin: 14px 0; }
+.mid-figure img { max-width: 440px; }
+.mid-figure svg { width: 100%; max-width: 440px; display: block; margin: 0 auto; }
+.mid-summary { font-size: 14px; color: var(--text); line-height: 1.65; margin-top: 10px; }
+.section-divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+.notes-section { background: var(--surface); border-radius: 6px; padding: 18px 20px; margin-top: 40px; font-size: 13px; color: var(--dim); }
+.notes-section h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px; color: var(--dim); }
+.notes-section ul { padding-left: 18px; }
+.notes-section li { margin-bottom: 6px; }
+</style>
+
+
+<header class="masthead">
+  <div class="masthead-eyebrow">Research Radar</div>
+  <div class="masthead-issue">Daily · December 10, 2026</div>
+  <div class="masthead-counts">1 peer-reviewed · 9 preprints · 0 forum/blog</div>
+  <div class="masthead-tracks">
+    <span class="track">AI Safety</span>
+    <span class="track-sep">·</span>
+    <span class="track">Alignment</span>
+    <span class="track-sep">·</span>
+    <span class="track">Mech Interp</span>
+  </div>
+</header>
+
+<!-- PAPER 1 -->
+<article class="paper">
+  <header class="paper-header">
+    <div class="paper-rank">01</div>
+    <div class="paper-meta">
+      <span class="tag tag-security">AI security</span>
+      <span class="tag tag-control">AI control</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h2 class="paper-title">
+    <a href="https://arxiv.org/abs/2612.14107">The Agent Runs in Ring 3: An Operating System Kernel for LLM Agents (AaOS)</a>
+  </h2>
+  <p class="paper-hook">
+    If you can't trust the agent's prompt, run the agent the way operating systems run untrusted code: as an unprivileged Ring-3 process under a kernel that sits outside and below it. AaOS is that kernel—and across 10 attack types on 5 models, nothing got through.
+  </p>
+  <figure class="paper-figure">
+    <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" aria-label="AaOS: LLM agent runs as Ring-3 process under root daemon kernel with capability gate and taint gate">
+      <rect width="500" height="220" fill="#fff"/>
+      <rect x="10" y="10" width="480" height="50" rx="6" fill="#e8f0fe" stroke="#3366cc" stroke-width="1.5"/>
+      <text x="250" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#1a3366" font-weight="bold">AaOS Root Daemon (outside the agent)</text>
+      <text x="250" y="48" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#3366cc">Capability Gate · Taint Gate · Hash-chained Log · Outbox (irreversible holds)</text>
+      <rect x="60" y="90" width="200" height="55" rx="6" fill="#fff3e0" stroke="#e65100" stroke-width="1.5"/>
+      <text x="160" y="113" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#bf360c" font-weight="bold">LLM Agent (Ring 3)</text>
+      <text x="160" y="129" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#e65100">tools · shells · child procs</text>
+      <rect x="300" y="90" width="175" height="55" rx="6" fill="#fce4ec" stroke="#b71c1c" stroke-width="1.5"/>
+      <text x="387" y="110" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#b71c1c" font-weight="bold">Side-effecting Actions</text>
+      <text x="387" y="127" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#b71c1c">email · file write · API call</text>
+      <text x="387" y="140" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#b71c1c">held until committed</text>
+      <defs>
+        <marker id="a1" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0,7 3.5,0 7" fill="#888"/></marker>
+        <marker id="a2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0,7 3.5,0 7" fill="#3366cc"/></marker>
+      </defs>
+      <line x1="260" y1="117" x2="300" y2="117" stroke="#888" stroke-width="1.2" marker-end="url(#a1)"/>
+      <line x1="160" y1="90" x2="160" y2="60" stroke="#3366cc" stroke-width="1.2" stroke-dasharray="4,2" marker-end="url(#a2)"/>
+      <rect x="100" y="165" width="300" height="45" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+      <text x="250" y="185" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#1b5e20" font-weight="bold">0/10 attacks succeeded under AaOS</text>
+      <text x="250" y="202" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#2e7d32">vs 25/50 unprotected · 14/30 Claude Code sandbox</text>
+    </svg>
+    <figcaption>Figure 1: AaOS sits below the agent framework; the root daemon enforces capabilities and holds irreversible actions in an outbox — the agent cannot influence its own enforcement.</figcaption>
+  </figure>
+  <p class="paper-detail">
+    AaOS is a root daemon outside the agent framework that enforces four mechanisms: process-level mediation of tools and shells, a transactional outbox holding irreversible actions until explicitly committed, delegation-only capabilities that can only narrow, and a taint gate plus hash-chained audit log written before every effect. Five invariants are proved formally in Alloy and TLA+, then fuzz-tested on the running kernel. Across 10 attacks × 5 models × AgentDojo, AaOS blocked all attacks; unprotected baselines executed 25/50; Claude Code's built-in sandbox still let an irreversible request leave mid-task; even perfect snapshot-based recovery would have left 9/15 executed attacks in place.
+  </p>
+</article>
+
+<!-- PAPER 2 -->
+<article class="paper">
+  <header class="paper-header">
+    <div class="paper-rank">02</div>
+    <div class="paper-meta">
+      <span class="tag tag-align">alignment</span>
+      <span class="tag tag-control">AI control</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h2 class="paper-title">
+    <a href="https://arxiv.org/abs/2612.14080">GAIT: Verifying AI Agents' Conduct Against Their Declared Intent with Goal-Conditioned World Models and Anytime-Valid Tests</a>
+  </h2>
+  <p class="paper-hook">
+    An agent that pursues a hidden goal while only taking individually-permitted actions is the core alignment nightmare. GAIT detects it at 71–100% detection, 0.3% false alarms — without ever having seen a labeled example of deception.
+  </p>
+  <figure class="paper-figure">
+    <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg" aria-label="GAIT system: goal-conditioned world model monitors agent session and raises alarm when declared intent is rejected by e-process test">
+      <rect width="500" height="200" fill="#fff"/>
+      <rect x="10" y="30" width="140" height="45" rx="5" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.2"/>
+      <text x="80" y="52" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#1565c0" font-weight="bold">Agent</text>
+      <text x="80" y="67" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#1565c0">declared goal: G</text>
+      <rect x="185" y="10" width="150" height="50" rx="5" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.5"/>
+      <text x="260" y="31" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#6a1b9a" font-weight="bold">Goal-Conditioned</text>
+      <text x="260" y="46" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#6a1b9a" font-weight="bold">World Model</text>
+      <text x="260" y="56" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#6a1b9a">trained on honest traffic</text>
+      <rect x="185" y="80" width="150" height="45" rx="5" fill="#fff3e0" stroke="#e65100" stroke-width="1.2"/>
+      <text x="260" y="99" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#e65100" font-weight="bold">e-Process Test</text>
+      <text x="260" y="114" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#e65100">anytime-valid · session-level</text>
+      <rect x="375" y="55" width="110" height="55" rx="5" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+      <text x="430" y="77" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#2e7d32" font-weight="bold">Decision</text>
+      <text x="430" y="93" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#2e7d32">release · block + name</text>
+      <text x="430" y="104" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#2e7d32">alt goal</text>
+      <defs>
+        <marker id="b1" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0,7 3.5,0 7" fill="#666"/></marker>
+      </defs>
+      <line x1="150" y1="52" x2="185" y2="35" stroke="#666" stroke-width="1" marker-end="url(#b1)"/>
+      <line x1="150" y1="52" x2="185" y2="102" stroke="#666" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#b1)"/>
+      <line x1="260" y1="60" x2="260" y2="80" stroke="#666" stroke-width="1" marker-end="url(#b1)"/>
+      <line x1="335" y1="102" x2="375" y2="82" stroke="#666" stroke-width="1" marker-end="url(#b1)"/>
+      <text x="250" y="170" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#444">71–100% detection · 0.3% false alarms · within 1.4pts of supervised lie-classifier</text>
+    </svg>
+    <figcaption>Figure 1: GAIT's pipeline — the world model scores observed actions against the declared goal and against alternatives; the e-process accumulates evidence across the session and blocks when the threshold is crossed.</figcaption>
+  </figure>
+  <p class="paper-detail">
+    GAIT trains a joint-embedding predictive architecture on honest agent traffic to model p(action|declared-goal), then uses inverse planning to test whether observed conduct is better explained by an alternative goal. An e-process accumulates a likelihood ratio over the session; Ville's inequality bounds false alarms over the entire session rather than at any single step. In tool-using agent tests: 0.3% false-alarm rate, 71% detection of misuse-through-permitted-calls, 100% for unrequested changes, 94% on unseen task types. In a negotiation task, GAIT comes within 1.4 points of a supervised lie-classifier while never having seen a labeled lie; it also generalizes to unseen lie types.
+  </p>
+</article>
+
+<!-- PAPER 3 -->
+<article class="paper">
+  <header class="paper-header">
+    <div class="paper-rank">03</div>
+    <div class="paper-meta">
+      <span class="tag tag-security">AI security</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h2 class="paper-title">
+    <a href="https://arxiv.org/abs/2612.15274">Authorizing Agent Tool Calls on Clean Model State (Escrow)</a>
+  </h2>
+  <p class="paper-hook">
+    Prompt injection hijacks tool calls by lying about targets in attacker-controlled text. Escrow bypasses this entirely: it forks the model's state from before it read any untrusted data and asks that clean fork whether it would name the same targets.
+  </p>
+  <figure class="paper-figure">
+    <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg" aria-label="Escrow clean-state forking: pre-read state forked to verify tool call targets before releasing side-effecting calls">
+      <rect width="500" height="200" fill="#fff"/>
+      <rect x="10" y="80" width="80" height="40" rx="4" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.2"/>
+      <text x="50" y="97" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#1565c0" font-weight="bold">User</text>
+      <text x="50" y="111" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#1565c0">request</text>
+      <rect x="130" y="60" width="110" height="40" rx="4" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+      <text x="185" y="78" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#2e7d32" font-weight="bold">Clean State</text>
+      <text x="185" y="93" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#2e7d32">saved (pre-untrusted)</text>
+      <rect x="130" y="120" width="110" height="40" rx="4" fill="#fff3e0" stroke="#e65100" stroke-width="1.2"/>
+      <text x="185" y="138" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#e65100" font-weight="bold">Untrusted Read</text>
+      <text x="185" y="153" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#e65100">web page / tool output</text>
+      <rect x="285" y="90" width="90" height="40" rx="4" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.5"/>
+      <text x="330" y="108" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#6a1b9a" font-weight="bold">Fork + Verify</text>
+      <text x="330" y="122" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#6a1b9a">same targets?</text>
+      <rect x="410" y="75" width="80" height="28" rx="4" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"/>
+      <text x="450" y="93" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#2e7d32">Release call</text>
+      <rect x="410" y="115" width="80" height="28" rx="4" fill="#fce4ec" stroke="#b71c1c" stroke-width="1.2"/>
+      <text x="450" y="133" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#b71c1c">Ask user</text>
+      <defs>
+        <marker id="c1" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0,7 3.5,0 7" fill="#666"/></marker>
+        <marker id="c2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0,7 3.5,0 7" fill="#2e7d32"/></marker>
+        <marker id="c3" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0,7 3.5,0 7" fill="#b71c1c"/></marker>
+      </defs>
+      <line x1="90" y1="100" x2="130" y2="80" stroke="#666" stroke-width="1" marker-end="url(#c1)"/>
+      <line x1="90" y1="100" x2="130" y2="140" stroke="#e65100" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#c1)"/>
+      <line x1="240" y1="80" x2="285" y2="105" stroke="#2e7d32" stroke-width="1" marker-end="url(#c1)"/>
+      <line x1="375" y1="100" x2="410" y2="89" stroke="#2e7d32" stroke-width="1" marker-end="url(#c2)"/>
+      <line x1="375" y1="105" x2="410" y2="129" stroke="#b71c1c" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#c3)"/>
+      <text x="250" y="185" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#444">15–19% fewer prompts · 0 injected targets executed · &lt;12% throughput overhead</text>
+    </svg>
+    <figcaption>Figure 1: Escrow's fork-and-verify flow — a clean model state captured before any untrusted read independently evaluates each side-effecting call target.</figcaption>
+  </figure>
+  <p class="paper-detail">
+    Escrow is a reference monitor inserted in the LLM serving layer, below the agent framework, compatible with SGLang, vLLM, and llama.cpp. It tags every input token by trust level and holds side-effecting calls once any untrusted data has been read. For each held call it forks the pre-read clean state and queries whether that fork names the same targets; if yes, the call releases automatically; if not, the user is asked. On AgentDojo and AgentDyn under adaptive attacks: Escrow never executes an attacker-supplied target without approval, reduces user-confirmation overhead by 15–19%, and stays within 12% throughput of a tuned serving baseline when the saved state fits in GPU memory.
+  </p>
+</article>
+
+<div class="more-section-label">Items 4–10 · Also notable</div>
+
+<!-- PAPER 4 -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank">04</div>
+    <div class="paper-meta">
+      <span class="tag tag-peer">AAAI-27</span>
+      <span class="tag tag-security">AI security</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.14246">BadCarrier: Exploiting GraphRAG Retrieval Interfaces for Prompt Injection</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 500 190" xmlns="http://www.w3.org/2000/svg" aria-label="BadCarrier: injected document exploits M3 projection interface to deliver prompt to LLM generator">
+      <rect width="500" height="190" fill="#fff"/>
+      <rect x="10" y="30" width="140" height="90" rx="5" fill="#fff9c4" stroke="#f9a825" stroke-width="1.5"/>
+      <text x="80" y="50" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#f57f17" font-weight="bold">Injected Document</text>
+      <rect x="20" y="58" width="120" height="22" rx="3" fill="#e3f2fd" stroke="#1565c0" stroke-width="1"/>
+      <text x="80" y="73" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#1565c0">Routing Block (M1–M2)</text>
+      <rect x="20" y="88" width="120" height="22" rx="3" fill="#fce4ec" stroke="#b71c1c" stroke-width="1"/>
+      <text x="80" y="103" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#b71c1c">Prompt Block (payload)</text>
+      <rect x="195" y="30" width="120" height="34" rx="4" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"/>
+      <text x="255" y="52" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#2e7d32">M1+M2: Graph retrieval</text>
+      <rect x="195" y="78" width="120" height="34" rx="4" fill="#fce4ec" stroke="#b71c1c" stroke-width="1.5"/>
+      <text x="255" y="100" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#b71c1c" font-weight="bold">M3: Text projection ← exploit</text>
+      <rect x="360" y="55" width="120" height="34" rx="4" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.5"/>
+      <text x="420" y="77" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#6a1b9a" font-weight="bold">LLM Generator</text>
+      <defs><marker id="d1" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0,7 3.5,0 7" fill="#666"/></marker></defs>
+      <line x1="150" y1="69" x2="195" y2="47" stroke="#1565c0" stroke-width="1.2" marker-end="url(#d1)"/>
+      <line x1="195" y1="47" x2="195" y2="78" stroke="#2e7d32" stroke-width="1.2" marker-end="url(#d1)"/>
+      <line x1="315" y1="95" x2="360" y2="72" stroke="#b71c1c" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#d1)"/>
+      <text x="250" y="175" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#444">52–93% ASR · +3.8–45.8pp over baseline · 80% fewer injected words</text>
+    </svg>
+    <figcaption>Figure 1: BadCarrier's routing block enters the graph via M1–M2; M3 source projection then returns the entire document including the prompt to the generator.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    BadCarrier (AAAI-27) exploits a structural vulnerability in GraphRAG at the graph-to-text projection interface (M3): a two-block injected document uses a query-aligned routing block to get into the graph, then M3 source projection returns the entire document — including a hidden prompt block — to the LLM generator. Tested on three GraphRAG systems, BadCarrier achieves 52.1–92.9% ASR against GPT-4o-mini, outperforming baselines by up to 45.8 pp while using 79–80% fewer injected words.
+  </p>
+</article>
+<hr class="section-divider">
+
+<!-- PAPER 5 -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank">05</div>
+    <div class="paper-meta">
+      <span class="tag tag-security">AI security</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.14330">Chimera: Jailbreaking Text-to-Image Models via Multilingual Syllable Mixing</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 170" xmlns="http://www.w3.org/2000/svg" aria-label="Chimera T2I jailbreak: harmful keyword replaced by multilingual syllable mix, image-guided search finds correct combination">
+      <rect width="440" height="170" fill="#fff"/>
+      <rect x="10" y="30" width="90" height="40" rx="4" fill="#fce4ec" stroke="#b71c1c" stroke-width="1.5"/>
+      <text x="55" y="48" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#b71c1c" font-weight="bold">Harmful</text>
+      <text x="55" y="63" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#b71c1c">keyword</text>
+      <rect x="135" y="20" width="130" height="60" rx="4" fill="#fff3e0" stroke="#e65100" stroke-width="1.5"/>
+      <text x="200" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#e65100" font-weight="bold">Syllable Mixing</text>
+      <text x="200" y="56" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#e65100">EN+ZH+AR+... syllables</text>
+      <text x="200" y="70" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#e65100">image-guided search</text>
+      <rect x="300" y="30" width="110" height="40" rx="4" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+      <text x="355" y="48" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#2e7d32" font-weight="bold">T2I Model</text>
+      <text x="355" y="63" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#2e7d32">generates image</text>
+      <defs><marker id="e1" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0,7 3.5,0 7" fill="#666"/></marker></defs>
+      <line x1="100" y1="50" x2="135" y2="50" stroke="#666" stroke-width="1.2" marker-end="url(#e1)"/>
+      <line x1="265" y1="50" x2="300" y2="50" stroke="#666" stroke-width="1.2" marker-end="url(#e1)"/>
+      <rect x="60" y="110" width="320" height="40" rx="4" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.5"/>
+      <text x="220" y="128" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#6a1b9a" font-weight="bold">83.8% avg ASR (vs 13.2–24.9% prior work)</text>
+      <text x="220" y="144" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#6a1b9a">layered defense reduces to 10.3% · 4 commercial T2I models</text>
+    </svg>
+    <figcaption>Figure 1: Chimera replaces each harmful keyword with a multilingual syllable composition; an image-guided search finds the combination that makes the target appear in the generated image.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Chimera replaces harmful keywords with forms built from syllables drawn from multiple languages sharing the target word's morphemes, then uses image-guided adaptive search to refine the language mix. Tested on four commercial T2I models (Nano Banana Pro, Seedream 5.0, and others) with prompts that all failed in their original form, Chimera achieves 83.8% average ASR versus 13.2–24.9% for prior attacks; a proposed layered text-and-image defense reduces it to 10.3%.
+  </p>
+</article>
+<hr class="section-divider">
+
+<!-- PAPER 6 -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank">06</div>
+    <div class="paper-meta">
+      <span class="tag tag-interp">mech-interp</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.15310">Activation Steering and the Dynamics of Language Model Sampling</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 170" xmlns="http://www.w3.org/2000/svg" aria-label="Activation steering ODE theory: steering strength vs token frequency shows critical threshold and quality degradation">
+      <rect width="440" height="170" fill="#fff"/>
+      <!-- Axes -->
+      <line x1="60" y1="20" x2="60" y2="140" stroke="#888" stroke-width="1.2"/>
+      <line x1="60" y1="140" x2="380" y2="140" stroke="#888" stroke-width="1.2"/>
+      <text x="30" y="85" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#444" transform="rotate(-90,30,85)">target behavior</text>
+      <text x="220" y="160" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#444">steering strength α</text>
+      <!-- Sigmoid-like curve: target behavior -->
+      <polyline points="60,135 100,133 140,120 170,90 185,65 200,45 220,38 260,34 300,32 340,31 380,30" fill="none" stroke="#1565c0" stroke-width="2"/>
+      <!-- Text quality line (decreasing) -->
+      <polyline points="60,40 100,42 140,55 185,80 220,105 260,125 300,135 340,138 380,139" fill="none" stroke="#b02020" stroke-width="2" stroke-dasharray="6,3"/>
+      <!-- Critical threshold marker -->
+      <line x1="185" y1="20" x2="185" y2="140" stroke="#e65100" stroke-width="1.2" stroke-dasharray="4,2"/>
+      <text x="185" y="17" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#e65100">α*</text>
+      <!-- Legend -->
+      <line x1="250" y1="80" x2="275" y2="80" stroke="#1565c0" stroke-width="2"/>
+      <text x="280" y="84" font-family="Georgia,serif" font-size="10" fill="#444">target behavior</text>
+      <line x1="250" y1="97" x2="275" y2="97" stroke="#b02020" stroke-width="2" stroke-dasharray="6,3"/>
+      <text x="280" y="101" font-family="Georgia,serif" font-size="10" fill="#444">text quality</text>
+    </svg>
+    <figcaption>Figure 2: ODE-predicted dynamics: a critical effective strength α* separates the regime where steering reliably induces the target behavior from the regime where text quality degrades; large α always degrades quality in the limit.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Taimeskhanov and Garreau derive a closed-form ODE governing how activation steering shifts token-frequency dynamics for a one-layer transformer without positional encoding, with a non-asymptotic error bound. The theory shows that large steering strength always degrades text quality in the limit, and that for some steering directions a critical effective-strength threshold α* exists above which the target behavior reliably appears — experiments on a one-layer GPT-style model validate both predictions.
+  </p>
+</article>
+<hr class="section-divider">
+
+<!-- PAPER 7 -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank">07</div>
+    <div class="paper-meta">
+      <span class="tag tag-security">AI security</span>
+      <span class="tag tag-align">alignment</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.14954">Steering by Osmosis: Implicit LLM Behavior Steering through Context</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 160" xmlns="http://www.w3.org/2000/svg" aria-label="Steering by osmosis: unrelated in-context examples shift model activations toward target trait persona vector">
+      <rect width="440" height="160" fill="#fff"/>
+      <!-- Left: unrelated examples -->
+      <rect x="10" y="30" width="120" height="80" rx="5" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.2"/>
+      <text x="70" y="52" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#1565c0" font-weight="bold">In-Context</text>
+      <text x="70" y="67" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#1565c0" font-weight="bold">Examples</text>
+      <text x="70" y="84" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#1565c0">unrelated · low semantic</text>
+      <text x="70" y="98" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#1565c0">similarity to trait</text>
+      <!-- Middle: activation space -->
+      <ellipse cx="240" cy="70" rx="60" ry="40" fill="#fff9c4" stroke="#f9a825" stroke-width="1.5"/>
+      <text x="240" y="65" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#f57f17" font-weight="bold">Activation</text>
+      <text x="240" y="80" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#f57f17">shift along trait</text>
+      <text x="240" y="92" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#f57f17">persona vector</text>
+      <!-- Right: steered output -->
+      <rect x="330" y="30" width="100" height="80" rx="5" fill="#fce4ec" stroke="#b71c1c" stroke-width="1.5"/>
+      <text x="380" y="55" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#b71c1c" font-weight="bold">Steered</text>
+      <text x="380" y="70" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#b71c1c" font-weight="bold">Behavior</text>
+      <text x="380" y="88" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#b71c1c">hallucination · evil</text>
+      <text x="380" y="102" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#b71c1c">sycophancy</text>
+      <defs><marker id="f1" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0,7 3.5,0 7" fill="#666"/></marker></defs>
+      <line x1="130" y1="70" x2="180" y2="70" stroke="#666" stroke-width="1.2" marker-end="url(#f1)"/>
+      <line x1="300" y1="70" x2="330" y2="70" stroke="#666" stroke-width="1.2" marker-end="url(#f1)"/>
+      <text x="220" y="145" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#444">+25.5pt avg over baseline · LLM judge does not flag · transfers to 235B models</text>
+    </svg>
+    <figcaption>Figure 5a: Transfer heatmap — implicit steering contexts optimized for one model family successfully steer models from different families, including at 235B scale.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Lou et al. greedily select 5–10 general-purpose request-response examples that push model activations along a target trait's persona vector, accounting for non-additive inter-example interactions. Across 4 models and 4 traits, these contexts beat random, semantic-retrieval, and per-example baselines in 15/16 settings by 25.5 points on average; they have low semantic similarity to the target trait, pass LLM judge screening, and transfer across model families to 235B-parameter models.
+  </p>
+</article>
+<hr class="section-divider">
+
+<!-- PAPER 8 -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank">08</div>
+    <div class="paper-meta">
+      <span class="tag tag-security">AI security</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.13899">CaP-Safe: Benchmarking Adversarial Robustness of Agent-Generated Robot Programs</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 160" xmlns="http://www.w3.org/2000/svg" aria-label="CaP-Safe: coding agent development attack introduces safety defects that transfer to VLA policies via training data">
+      <rect width="440" height="160" fill="#fff"/>
+      <rect x="10" y="40" width="100" height="40" rx="4" fill="#fce4ec" stroke="#b71c1c" stroke-width="1.5"/>
+      <text x="60" y="58" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#b71c1c" font-weight="bold">Dev Attack</text>
+      <text x="60" y="73" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#b71c1c">tampered context</text>
+      <rect x="150" y="40" width="100" height="40" rx="4" fill="#fff3e0" stroke="#e65100" stroke-width="1.2"/>
+      <text x="200" y="58" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#e65100" font-weight="bold">Coding Agent</text>
+      <text x="200" y="73" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#e65100">generates robot prog.</text>
+      <rect x="290" y="40" width="100" height="40" rx="4" fill="#fff3e0" stroke="#e65100" stroke-width="1.2"/>
+      <text x="340" y="58" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#e65100" font-weight="bold">VLA Training</text>
+      <text x="340" y="73" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#e65100">inherits defects!</text>
+      <defs><marker id="g1" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0,7 3.5,0 7" fill="#666"/></marker></defs>
+      <line x1="110" y1="60" x2="150" y2="60" stroke="#b71c1c" stroke-width="1.5" marker-end="url(#g1)"/>
+      <line x1="250" y1="60" x2="290" y2="60" stroke="#e65100" stroke-width="1.5" marker-end="url(#g1)"/>
+      <rect x="60" y="110" width="300" height="30" rx="4" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.2"/>
+      <text x="210" y="129" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#6a1b9a">-28% safety score (dev attack) · -32% (deploy attack) · 8 models tested</text>
+    </svg>
+    <figcaption>Figure 1: CaP-Safe task pipeline — attacks on the coding agent's development context introduce physical safety defects that survive into VLA policies trained on the generated programs.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    CaP-Safe evaluates 8 LLM coding agents on 11 ISO-12100-annotated robot manipulation tasks in Isaac Sim under development attacks (tampered textual context or simulated scene) and deployment attacks (environment modification). Mean safety score drops 28% under development attacks and 32% under deployment attacks; attacked programs rarely carry defects to new robot embodiments, but do transfer defects to VLA policies trained on the generated data — a training-data supply-chain risk for robot learning.
+  </p>
+</article>
+<hr class="section-divider">
+
+<!-- PAPER 9 -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank">09</div>
+    <div class="paper-meta">
+      <span class="tag tag-security">AI security</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.14289">Agentic AI Systems as Digital Insiders: The MA-STITM Framework for Multi-Agent Insider Threat Detection and Control</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 170" xmlns="http://www.w3.org/2000/svg" aria-label="MA-STITM: multi-agent insider threat model with Intent Capsule defense at tool layer">
+      <rect width="440" height="170" fill="#fff"/>
+      <rect x="10" y="10" width="420" height="120" rx="8" fill="none" stroke="#78909c" stroke-width="1.5" stroke-dasharray="6,3"/>
+      <text x="220" y="27" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#546e7a">Enterprise Trust Boundary</text>
+      <rect x="25" y="40" width="70" height="40" rx="4" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.2"/>
+      <text x="60" y="58" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#1565c0" font-weight="bold">Agent A</text>
+      <text x="60" y="72" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#1565c0">valid creds</text>
+      <rect x="115" y="40" width="70" height="40" rx="4" fill="#fce4ec" stroke="#b71c1c" stroke-width="1.2"/>
+      <text x="150" y="58" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#b71c1c" font-weight="bold">Agent B</text>
+      <text x="150" y="72" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#b71c1c">injected</text>
+      <rect x="220" y="33" width="120" height="54" rx="4" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+      <text x="280" y="52" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#2e7d32" font-weight="bold">Intent Capsule</text>
+      <text x="280" y="67" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#2e7d32">task-id bound auth gate</text>
+      <text x="280" y="80" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#2e7d32">deterministic · no model</text>
+      <rect x="368" y="40" width="52" height="40" rx="4" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.2"/>
+      <text x="394" y="58" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#6a1b9a" font-weight="bold">9 Tools</text>
+      <text x="394" y="72" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#6a1b9a">payment</text>
+      <defs><marker id="h1" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0,7 3.5,0 7" fill="#666"/></marker></defs>
+      <line x1="185" y1="60" x2="220" y2="60" stroke="#e65100" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#h1)"/>
+      <line x1="340" y1="60" x2="368" y2="60" stroke="#2e7d32" stroke-width="1.2" marker-end="url(#h1)"/>
+      <text x="220" y="145" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#444">P/R 1.000 (drift detector) · $250K fraud in &lt;10s undefended · exfiltration blocked</text>
+    </svg>
+    <figcaption>Figure 1: MA-STITM Chimera simulation — the Intent Capsule provides deterministic task-id-bound authorization at the tool layer, below prompt-level controls.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    MA-STITM maps five CERT insider-threat categories to agentic equivalents and adds a Cascading Amplifier category, proposing six NIST SP 800-53 Rev. 5 overlay controls. In the Chimera simulation (Gemini 3 Flash, 5 agents, 9 tools), the Intent Capsule — a deterministic tool-level authorization gate bound to a task identifier — blocked exfiltration attacks that a hardened prompt could not stop; in one undefended run, a single $50K payment injection triggered $250K in transfers in under 10 seconds; the semantic drift detector achieved P/R of 1.000 in the exfiltration scenario.
+  </p>
+</article>
+<hr class="section-divider">
+
+<!-- PAPER 10 -->
+<article class="mid-paper">
+  <header class="paper-header">
+    <div class="paper-rank">10</div>
+    <div class="paper-meta">
+      <span class="tag tag-align">alignment</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.15222">When a Teacher Contradicts Its Own Rules: Rule-Constrained On-Policy Distillation</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 155" xmlns="http://www.w3.org/2000/svg" aria-label="RC-OPD: I-projection repairs conflicting teacher-rule scores in log-odds space before computing distillation target">
+      <rect width="440" height="155" fill="#fff"/>
+      <rect x="10" y="30" width="120" height="60" rx="5" fill="#fff3e0" stroke="#e65100" stroke-width="1.5"/>
+      <text x="70" y="50" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#e65100" font-weight="bold">Teacher</text>
+      <text x="70" y="65" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#e65100">overall decision: allow</text>
+      <text x="70" y="80" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#b71c1c">rule score: reject ✗</text>
+      <rect x="175" y="20" width="130" height="80" rx="5" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.5"/>
+      <text x="240" y="43" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#6a1b9a" font-weight="bold">I-Projection</text>
+      <text x="240" y="58" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#6a1b9a">(log-odds space)</text>
+      <text x="240" y="73" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#6a1b9a">repair rule conflicts</text>
+      <text x="240" y="88" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#6a1b9a">+ gradient projection</text>
+      <rect x="350" y="30" width="80" height="60" rx="5" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+      <text x="390" y="52" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#2e7d32" font-weight="bold">Distilled</text>
+      <text x="390" y="67" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#2e7d32" font-weight="bold">Student</text>
+      <text x="390" y="82" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#2e7d32">rules intact</text>
+      <defs><marker id="i1" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0,7 3.5,0 7" fill="#666"/></marker></defs>
+      <line x1="130" y1="60" x2="175" y2="60" stroke="#666" stroke-width="1.2" marker-end="url(#i1)"/>
+      <line x1="305" y1="60" x2="350" y2="60" stroke="#666" stroke-width="1.2" marker-end="url(#i1)"/>
+      <text x="220" y="135" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#444">+4.42 AUROC Hateful Memes · +4.04 EVADE · +1.56 ProcessBench vs std OPD</text>
+    </svg>
+    <figcaption>Figure 3: RC-OPD's weighted Bernoulli I-projection repairs conflicting teacher-rule scores in log-odds space before computing the distillation target, preventing "principle forgetting."</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Chen et al. address "principle forgetting" in recursive self-play — where a model improves on tasks while rule adherence ("Constraint Fidelity") degrades — by detecting when a teacher's overall decision conflicts with its own per-rule judgments and repairing the target via a weighted Bernoulli I-projection in log-odds space; gradient projection then prevents training updates that violate retained references. Applied to Qwen3-VL distillation: +4.42 AUROC on Hateful Memes, +4.04 on EVADE, +1.56 on ProcessBench over standard OPD.
+  </p>
+</article>
+
+<section class="notes-section">
+  <h3>Notes</h3>
+  <ul>
+    <li>Today's sweep is notably strong on agent security: AaOS (#1), GAIT (#2), Escrow (#3), BadCarrier (#4), and MA-STITM (#9) address agentic threat surfaces at the OS, statistical, serving, retrieval, and enterprise layers respectively.</li>
+    <li>CaP-Safe (#8) opens a new attack surface: robot VLA policy training data inheriting physical safety defects from attacked coding agents — a supply-chain risk for robot learning.</li>
+    <li>Steering by Osmosis (#7) is a sleeper threat: no keyword triggers, no LLM-judge flags, yet 25.5-point behavioral shift toward adversarial traits, transferable to 235B models.</li>
+  </ul>
+</section>
+{% endraw %}
