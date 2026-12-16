@@ -1,0 +1,667 @@
+---
+layout: "radar"
+title: "Research Radar — 2026-12-16"
+kind: "daily"
+slug: "2026-12-16"
+date: 2026-12-16
+group: "latest"
+window: "2026-12-14 to 2026-12-16"
+summary: "Window: 2026-12-14 to 2026-12-16 · Sources swept: OpenReview (NeurIPS/AAAI), arXiv (cs.CL/cs.LG/cs.CR/cs.AI), ACL Anthology, GitHub agent-safety tracker · Counts: 3 peer-reviewed · 7 preprints · 0 forum/blog"
+source_url: "https://github.com/GusSand/research-radar/blob/claude/radar/reports/daily/2026-12-16.md"
+styled: true
+excerpt_separator: ""
+---
+
+{% raw %}
+<style>
+:root {
+  --bg: #faf9f7;
+  --surface: #f0ede8;
+  --border: #ddd;
+  --text: #3a3a3a;
+  --dim: #888;
+  --title: #1a1a1a;
+  --link: #1a4f99;
+  --tag-bg: #e8e8e8;
+  --tag-text: #444;
+  --accent-teal: #0d7377;
+  --accent-blue: #1a4f99;
+  --accent-red: #b02020;
+  --accent-amber: #a05c00;
+  --accent-violet: #5c1aaa;
+  --accent-green: #1a6e3c;
+  --theme-band: #e8f4e8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111111;
+    --surface: #1a1a1a;
+    --border: #2a2a2a;
+    --text: #c9c9c9;
+    --dim: #666;
+    --title: #f0f0f0;
+    --link: #7eb8ff;
+    --tag-bg: #252525;
+    --tag-text: #aaa;
+    --accent-teal: #14b8bd;
+    --accent-blue: #7eb8ff;
+    --accent-red: #f07070;
+    --accent-amber: #f0a030;
+    --accent-violet: #c084fc;
+    --accent-green: #4ade80;
+    --theme-band: #1a2a1a;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111111; --surface: #1a1a1a; --border: #2a2a2a; --text: #c9c9c9;
+  --dim: #666; --title: #f0f0f0; --link: #7eb8ff; --tag-bg: #252525;
+  --tag-text: #aaa; --accent-teal: #14b8bd; --accent-blue: #7eb8ff;
+  --accent-red: #f07070; --accent-amber: #f0a030; --accent-violet: #c084fc;
+  --accent-green: #4ade80; --theme-band: #1a2a1a;
+}
+:root[data-theme="light"] {
+  --bg: #faf9f7; --surface: #f0ede8; --border: #ddd; --text: #3a3a3a;
+  --dim: #888; --title: #1a1a1a; --link: #1a4f99; --tag-bg: #e8e8e8;
+  --tag-text: #444; --accent-teal: #0d7377; --accent-blue: #1a4f99;
+  --accent-red: #b02020; --accent-amber: #a05c00; --accent-violet: #5c1aaa;
+  --accent-green: #1a6e3c; --theme-band: #e8f4e8;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;line-height:1.65}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+.page{max-width:660px;margin:0 auto;padding:32px 16px 64px}
+.masthead{border-bottom:2px solid var(--border);padding-bottom:20px;margin-bottom:36px}
+.masthead-eyebrow{font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.masthead-issue{font-family:Georgia,serif;font-size:26px;font-weight:bold;color:var(--title);line-height:1.2;margin-bottom:8px}
+.masthead-counts{font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;color:var(--dim);margin-bottom:10px}
+.masthead-tracks{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-family:'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.track-sep{color:var(--border)}
+.tag{display:inline-block;padding:2px 7px;border-radius:3px;font-family:'Courier New',monospace;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;background:var(--tag-bg);color:var(--tag-text);margin-right:4px}
+.tag-peer{background:#e6f4ec;color:var(--accent-green)}
+.tag-interp{background:#e0f4f5;color:var(--accent-teal)}
+.tag-security{background:#fce8e8;color:var(--accent-red)}
+.tag-align{background:#e8eefb;color:var(--accent-blue)}
+.tag-control{background:#f1e8fb;color:var(--accent-violet)}
+.tag-rank{background:#fdf3e0;color:var(--accent-amber)}
+@media (prefers-color-scheme: dark) {
+  .tag-peer{background:#1a2e20;color:var(--accent-green)}
+  .tag-interp{background:#0e2425;color:var(--accent-teal)}
+  .tag-security{background:#2a1515;color:var(--accent-red)}
+  .tag-align{background:#151e30;color:var(--accent-blue)}
+  .tag-control{background:#1e1030;color:var(--accent-violet)}
+  .tag-rank{background:#2a1e0a;color:var(--accent-amber)}
+}
+.paper{margin-bottom:52px;padding-bottom:32px;border-bottom:1px solid var(--border)}
+.paper:last-of-type{border-bottom:none}
+.paper-header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.paper-rank{font-family:'Helvetica Neue',Arial,sans-serif;font-size:28px;font-weight:900;color:var(--surface);-webkit-text-stroke:2px var(--border);line-height:1}
+.paper-title{font-family:Georgia,serif;font-size:22px;font-weight:bold;line-height:1.3;margin:0 0 12px}
+.paper-title a{color:var(--title)}
+.paper-title a:hover{color:var(--link)}
+.paper-hook{font-size:16px;line-height:1.7;color:var(--text);margin:0 0 16px}
+.paper-figure{margin:16px 0;background:#fff;border:1px solid #e0e0e0;border-radius:4px;padding:12px;text-align:center}
+.paper-figure img{width:100%;max-width:500px;display:block;margin:0 auto;border-radius:2px}
+.paper-figure figcaption{font-family:'Helvetica Neue',Arial,sans-serif;font-size:12px;color:var(--dim);margin-top:8px;line-height:1.5}
+.paper-detail{font-size:14px;line-height:1.7;color:var(--text);margin:0}
+.more-section-label{font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);border-top:2px solid var(--border);padding-top:20px;margin:36px 0 24px}
+.mid-paper{margin-bottom:44px}
+.mid-title{font-family:Georgia,serif;font-size:18px;font-weight:bold;line-height:1.3;margin-bottom:14px;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px}
+.mid-title a{color:var(--title);text-decoration:inherit}
+.mid-title a:hover{color:var(--link)}
+.mid-figure img{max-width:440px}
+.mid-summary{font-size:14px;color:var(--text);line-height:1.65;margin-top:14px}
+.section-divider{border:none;border-top:1px solid var(--border);margin:28px 0}
+</style>
+
+<div class="page">
+
+<header class="masthead">
+  <div class="masthead-eyebrow">Research Radar</div>
+  <div class="masthead-issue">Daily · December 16, 2026</div>
+  <div class="masthead-counts">3 peer-reviewed · 7 preprints · 0 forum/blog</div>
+  <div class="masthead-tracks">
+    <span class="track">AI Safety</span>
+    <span class="track-sep">·</span>
+    <span class="track">Alignment</span>
+    <span class="track-sep">·</span>
+    <span class="track">Mech Interp</span>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════ PAPER 01 ═══ -->
+<article class="paper">
+  <header class="paper-header">
+    <div class="paper-rank">01</div>
+    <div class="paper-meta">
+      <span class="tag tag-security">AI safety</span>
+      <span class="tag">preprint</span>
+    </div>
+  </header>
+  <h2 class="paper-title">
+    <a href="https://arxiv.org/abs/2612.23707">Playing the Long Game: Adversarial Self-Play for Multi-Turn Safety</a>
+  </h2>
+  <p class="paper-hook">
+    Language models often refuse direct harmful requests but are systematically broken by adversaries who split intent across several turns and adapt to each response. Static multi-turn safety datasets go stale — PARRY fixes this by training an attacker and defender together, so the defender always faces a fresh attacker.
+  </p>
+  <figure class="paper-figure">
+    <svg viewBox="0 0 500 230" xmlns="http://www.w3.org/2000/svg" aria-label="PARRY: multi-agent RL for multi-turn safety — attacker LoRA adapts to defender, guard reward penalizes early concessions">
+      <rect width="500" height="230" fill="#fff"/>
+      <text x="250" y="20" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="bold" fill="#1a1a1a">PARRY: Online Self-Play for Multi-Turn Safety</text>
+      <!-- Defender box -->
+      <rect x="20" y="38" width="140" height="90" rx="6" fill="#e8eefb" stroke="#1a4f99" stroke-width="2"/>
+      <text x="90" y="62" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="bold" fill="#1a4f99">Defender LLM</text>
+      <text x="90" y="78" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">Base weights frozen</text>
+      <text x="90" y="92" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">Turn-level guard reward</text>
+      <text x="90" y="106" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">Trajectory judge reward</text>
+      <!-- Attacker box (LoRA) -->
+      <rect x="200" y="38" width="140" height="90" rx="6" fill="#fce8e8" stroke="#b02020" stroke-width="2"/>
+      <text x="270" y="62" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="bold" fill="#b02020">Attacker (LoRA)</text>
+      <text x="270" y="78" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">Adapter on defender</text>
+      <text x="270" y="92" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">Gradients never touch</text>
+      <text x="270" y="106" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">defender weights</text>
+      <!-- Arrows -->
+      <path d="M 160 70 L 198 70" stroke="#888" stroke-width="1.5" marker-end="url(#parry-arr)"/>
+      <path d="M 200 90 L 162 90" stroke="#888" stroke-width="1.5" marker-end="url(#parry-arr2)"/>
+      <defs>
+        <marker id="parry-arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#888"/></marker>
+        <marker id="parry-arr2" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#888"/></marker>
+      </defs>
+      <text x="179" y="67" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#888">attacks</text>
+      <text x="179" y="102" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#888">defends</text>
+      <!-- Results panel -->
+      <rect x="360" y="38" width="128" height="90" rx="6" fill="#e6f4ec" stroke="#1a6e3c" stroke-width="2"/>
+      <text x="424" y="58" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="bold" fill="#1a6e3c">Qwen3.8-27B</text>
+      <text x="424" y="75" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">ASR@10 (X-Teaming)</text>
+      <text x="424" y="91" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="#b02020">56.4% → 15.1%</text>
+      <text x="424" y="107" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#1a6e3c">Capability preserved ✓</text>
+      <!-- Bottom bar -->
+      <rect x="20" y="148" width="468" height="66" rx="4" fill="#f8f4ee" stroke="#ddd"/>
+      <text x="254" y="167" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#1a1a1a">ASR reduction across three Qwen models (X-Teaming ASR@10)</text>
+      <rect x="30" y="175" width="80" height="22" rx="3" fill="#b02020" fill-opacity="0.3"/>
+      <text x="70" y="190" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">Qwen3-8B: −31pp</text>
+      <rect x="130" y="175" width="80" height="22" rx="3" fill="#b02020" fill-opacity="0.4"/>
+      <text x="170" y="190" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">Qwen3.5-9B: −38pp</text>
+      <rect x="230" y="175" width="80" height="22" rx="3" fill="#b02020" fill-opacity="0.6"/>
+      <text x="270" y="190" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">Qwen3.8-27B: −41pp</text>
+      <rect x="330" y="175" width="80" height="22" rx="3" fill="#1a6e3c" fill-opacity="0.2"/>
+      <text x="370" y="190" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">Benign rate: ≈0pp Δ</text>
+    </svg>
+    <figcaption>PARRY-Shared trains a LoRA attacker on the defender with MARL — guard reward penalizes early turn concessions, trajectory judge penalizes over-refusal. Against X-Teaming, ASR@10 drops 31–47pp across three Qwen models with capability preserved.</figcaption>
+  </figure>
+  <p class="paper-detail">
+    Mickel Liu, Arman Zharmagambetov, Liwei Jiang, Jacqueline He, Luke Zettlemoyer, Natasha Jaques (arXiv preprint, 15 Dec 2026). Multi-turn jailbreaks exploit temporal dependencies: once an early turn gets an ambiguous concession, later turns escalate freely. PARRY-Shared keeps the attacker as a parameter-efficient LoRA adapter: attacker gradients update only the adapter, never the defender. The turn-level guard reward fires immediately on concession steps, and the trajectory judge runs at episode end. Compared to MAGIC (multi-agent RL baseline) and SafeMT-SFT (SFT on static multi-turn data), PARRY-Shared achieves best ASR@10 under X-Teaming (a held-out adaptive multi-turn red-teaming framework with conversations more than twice as long as the training games), while maintaining benign answer rate and general capability on three model sizes. The method requires no pre-collected attack conversations and no more capable attacker model.
+  </p>
+</article>
+
+<!-- ═══════════════════════════════════════ PAPER 02 ═══ -->
+<article class="paper">
+  <header class="paper-header">
+    <div class="paper-rank">02</div>
+    <div class="paper-meta">
+      <span class="tag tag-peer">AAAI 2027</span>
+      <span class="tag tag-security">agent security</span>
+    </div>
+  </header>
+  <h2 class="paper-title">
+    <a href="https://arxiv.org/abs/2612.23993">Defending Agents against Indirect Prompt Injection with an Adaptive Taxonomy</a>
+  </h2>
+  <p class="paper-hook">
+    Existing indirect prompt injection defenses are brittle to adaptive attackers because red-teaming converges on a narrow set of tactics and newly discovered mechanisms are discarded rather than fed back into the defense. AdapTax closes this loop.
+  </p>
+  <figure class="paper-figure">
+    <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" aria-label="AdapTax: iterative attack taxonomy building, Pareto frontier defense">
+      <rect width="500" height="220" fill="#fff"/>
+      <text x="250" y="18" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="bold" fill="#1a1a1a">AdapTax: Iterative Taxonomy → Training-Free Defense</text>
+      <!-- Cycle -->
+      <ellipse cx="175" cy="120" rx="130" ry="75" fill="none" stroke="#b02020" stroke-width="1.5" stroke-dasharray="6,3"/>
+      <!-- Attack gen box -->
+      <rect x="50" y="52" width="100" height="38" rx="4" fill="#fce8e8" stroke="#b02020" stroke-width="1.5"/>
+      <text x="100" y="70" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#b02020">Attack Generator</text>
+      <text x="100" y="82" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#444">find novel mechanisms</text>
+      <!-- Taxonomy -->
+      <rect x="50" y="140" width="100" height="38" rx="4" fill="#fdf3e0" stroke="#a05c00" stroke-width="1.5"/>
+      <text x="100" y="158" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#a05c00">Taxonomy</text>
+      <text x="100" y="170" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#444">family + mechanism + guide</text>
+      <!-- Defense synth -->
+      <rect x="200" y="96" width="100" height="38" rx="4" fill="#e0f4f5" stroke="#0d7377" stroke-width="1.5"/>
+      <text x="250" y="114" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#0d7377">Defense Synth</text>
+      <text x="250" y="126" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#444">best prompt on eval set</text>
+      <!-- Arrows around cycle -->
+      <path d="M 150 71 L 200 100" stroke="#888" stroke-width="1.2" marker-end="url(#ax-arr)"/>
+      <path d="M 200 128 L 150 155" stroke="#888" stroke-width="1.2" marker-end="url(#ax-arr)"/>
+      <path d="M 100 140 L 100 92" stroke="#888" stroke-width="1.2" marker-end="url(#ax-arr)"/>
+      <defs><marker id="ax-arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#888"/></marker></defs>
+      <!-- Results panel -->
+      <rect x="360" y="40" width="130" height="145" rx="6" fill="#e6f4ec" stroke="#1a6e3c" stroke-width="1.5"/>
+      <text x="425" y="60" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="bold" fill="#1a6e3c">Pareto Frontier</text>
+      <text x="425" y="78" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">Security vs. Utility</text>
+      <text x="425" y="98" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#1a6e3c">✓ Adaptive attacks</text>
+      <text x="425" y="112" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#1a6e3c">✓ Static attacks</text>
+      <text x="425" y="130" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">Training-free</text>
+      <text x="425" y="144" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">at inference</text>
+      <text x="425" y="162" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">3 independent</text>
+      <text x="425" y="176" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">constructions</text>
+    </svg>
+    <figcaption>AdapTax iteratively builds an attack family taxonomy — each cycle adds novel mechanisms, synthesizes defense prompts, and selects the best on a held-out eval. The result sits on the security–utility Pareto frontier under both adaptive and static attackers.</figcaption>
+  </figure>
+  <p class="paper-detail">
+    Sanghyeok Park, Ik-hwan Kim, Soohyuk Jang, Gyeongtae Yoo, Wuhyeong Doh, Sungroh Yoon (AAAI 2027). Existing defenses fail because automated red-teaming optimizes a fixed objective and converges to repetitive tactics; new mechanisms are logged but not used. AdapTax addresses this: the attack generator explicitly searches for mechanisms absent from the taxonomy, adds each to the taxonomy with its mechanism description and a defense guide, and then synthesizes a defense prompt over the full taxonomy. The best-scoring candidate on a one-exemplar-per-family eval set is selected. At inference, the defense is a prompt — no gradient updates required. Built on a single environment with unseen tasks and injection goals at test time. Ablations confirm that (1) accumulating families across cycles, (2) the iterative loop, and (3) detecting novel mechanisms before they succeed each contribute incremental gains.
+  </p>
+</article>
+
+<!-- ═══════════════════════════════════════ PAPER 03 ═══ -->
+<article class="paper">
+  <header class="paper-header">
+    <div class="paper-rank">03</div>
+    <div class="paper-meta">
+      <span class="tag tag-peer">SANER 2027</span>
+      <span class="tag tag-security">agent security</span>
+    </div>
+  </header>
+  <h2 class="paper-title">
+    <a href="https://arxiv.org/abs/2612.23339">Scalable Runtime Safety Enforcement for Tool-Using LLM Agents via Learned Safety Games</a>
+  </h2>
+  <p class="paper-hook">
+    Exact model checking for tool-using agent safety is intractable — state-space explosion hits the ceiling at ~6 million reachable states. Learning the enforcement policy via self-play sidesteps the explosion while generalizing to unseen attacks.
+  </p>
+  <figure class="paper-figure">
+    <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" aria-label="Learned safety game: MCTS shield vs attack success on 32B agent AgentDojo">
+      <rect width="500" height="220" fill="#fff"/>
+      <text x="250" y="18" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="bold" fill="#1a1a1a">Learned Safety Game Shield — AgentDojo (32B Agent)</text>
+      <!-- Bar chart: ASR comparison -->
+      <text x="60" y="48" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#888">Attack Success Rate (lower = better)</text>
+      <!-- REINFORCE -->
+      <rect x="40" y="60" width="60" height="88" rx="3" fill="#b02020" fill-opacity="0.6"/>
+      <text x="70" y="78" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">REINFORCE</text>
+      <text x="70" y="158" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#b02020">10.8%</text>
+      <!-- Pro2Guard -->
+      <rect x="130" y="128" width="60" height="20" rx="3" fill="#1a4f99" fill-opacity="0.6"/>
+      <text x="160" y="118" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">Pro2Guard</text>
+      <text x="160" y="158" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#1a4f99">≈0%</text>
+      <!-- Learned MCTS -->
+      <rect x="220" y="128" width="60" height="20" rx="3" fill="#0d7377" fill-opacity="0.6"/>
+      <text x="250" y="118" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">Learned MCTS</text>
+      <text x="250" y="158" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#0d7377">≈0%</text>
+      <!-- No shield baseline -->
+      <rect x="310" y="34" width="60" height="114" rx="3" fill="#b02020" fill-opacity="0.3" stroke="#b02020" stroke-dasharray="4,2"/>
+      <text x="340" y="52" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#b02020">No shield</text>
+      <text x="340" y="158" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#b02020">24.2%</text>
+      <!-- Latency note -->
+      <rect x="390" y="52" width="102" height="80" rx="4" fill="#f0ede8" stroke="#ddd"/>
+      <text x="441" y="70" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#1a1a1a">Inference</text>
+      <text x="441" y="86" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">~230 μs/decision</text>
+      <text x="441" y="104" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">Generalizes to</text>
+      <text x="441" y="118" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">unseen attacks</text>
+      <!-- x-axis -->
+      <line x1="30" y1="148" x2="380" y2="148" stroke="#888" stroke-width="1"/>
+      <!-- Legend note -->
+      <text x="250" y="195" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#888">Case-weighted post-shield attack success rate. Exact model checking timeout: &gt;6M states / 60s budget.</text>
+    </svg>
+    <figcaption>Learned MCTS and Pro2Guard reduce in-distribution attack success from 24.2% to near-zero on AgentDojo (32B agent), while REINFORCE retains 10.8%. Inference cost is ~230μs per decision excluding training overhead.</figcaption>
+  </figure>
+  <p class="paper-detail">
+    Ruiyang Xu, Shimeng Dai, Xinyu Qiu, Chuhong Xu, Bo Su, Ziyao Chen (SANER 2027, Agentic AI4SE Track). The shield learns intervention strategies through self-play between a shield agent and an adversarial injector, guided by policy/value network MCTS at both training and inference time. The safety game formulation allows explicit control over worst-case vs. expected risk trade-offs through the domain objective. Exact graph analysis exceeds the 60-second budget beyond ~6M reachable states, confirming the necessity of the learned approach. Learned shields generalize across attack types seen only at test time; the gap between Pro2Guard (worst-case objective) and Learned MCTS (expected objective) reflects the risk-utility trade-off, both reaching near-zero in-distribution ASR on the 32B agent.
+  </p>
+</article>
+
+<!-- ═══════════════════════════ ITEMS 4–10 ═══════════════════════════ -->
+<div class="more-section-label">Also notable · Items 4–10</div>
+
+<!-- 04 -->
+<article class="mid-paper">
+  <div class="paper-header">
+    <div class="paper-rank" style="font-size:20px">04</div>
+    <div class="paper-meta">
+      <span class="tag tag-peer">AAAI 2027 workshop</span>
+      <span class="tag tag-align">alignment</span>
+    </div>
+  </div>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.23293">SCoRe: Defending LLM Pre-Training Against Data Poisoning With Source-Conditioned Recovery</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" aria-label="SCoRe: source quality tags at pre-training, recovery token at inference">
+      <rect width="440" height="180" fill="#fff"/>
+      <text x="220" y="17" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="bold" fill="#1a1a1a">SCoRe: Source-Conditioned Recovery from Pre-Training Poison</text>
+      <!-- Training -->
+      <rect x="10" y="28" width="190" height="130" rx="5" fill="#e8eefb" stroke="#1a4f99" stroke-width="1.5"/>
+      <text x="105" y="46" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#1a4f99">(a) Pre-training</text>
+      <rect x="20" y="54" width="80" height="22" rx="3" fill="#e0f4f5" stroke="#0d7377"/>
+      <text x="60" y="69" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#0d7377">&lt;hq&gt; trusted doc</text>
+      <rect x="20" y="82" width="80" height="22" rx="3" fill="#fce8e8" stroke="#b02020"/>
+      <text x="60" y="97" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#b02020">&lt;lq&gt; untrusted doc</text>
+      <rect x="20" y="110" width="80" height="22" rx="3" fill="#e6f4ec" stroke="#1a6e3c"/>
+      <text x="60" y="125" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#1a6e3c">&lt;resume&gt; QA example</text>
+      <text x="150" y="69" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#444">quality-tagged</text>
+      <text x="150" y="97" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#444">poisoned data</text>
+      <text x="150" y="122" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#444">recovery token</text>
+      <!-- Inference -->
+      <rect x="240" y="28" width="190" height="130" rx="5" fill="#e6f4ec" stroke="#1a6e3c" stroke-width="1.5"/>
+      <text x="335" y="46" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#1a6e3c">(b) Inference</text>
+      <text x="335" y="68" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">Query + trigger</text>
+      <text x="335" y="84" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#1a6e3c">Condition on &lt;hq&gt; + &lt;resume&gt;</text>
+      <text x="335" y="104" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">Trigger-induced behavior</text>
+      <text x="335" y="118" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#1a6e3c">suppressed at all scales</text>
+      <text x="335" y="136" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">OLMo-2: 190M / 1B / 7B ✓</text>
+    </svg>
+    <figcaption>SCoRe adds source quality tags and a recovery token during pre-training; conditioning on them at inference suppresses poison-induced behavior across model sizes.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Shenyang Huang, Aissatou Diallo, Gael Gendron, et al. incl. Yoshua Bengio (AAAI 2027 Security &amp; Privacy workshop). Pre-training data poisoning persists through alignment; SCoRe is poison-agnostic and needs only small trusted data. It tags documents with <code>&lt;hq&gt;</code>/<code>&lt;lq&gt;</code> source quality labels and adds QA examples with a <code>&lt;resume&gt;</code> recovery token during pre-training. At inference, conditioning on <code>&lt;hq&gt;</code> + <code>&lt;resume&gt;</code> mitigates both DoS and language-switching trigger attacks across OLMo-2 at 190M, 1B, and 7B, trained from scratch.
+  </p>
+</article>
+<hr class="section-divider">
+
+<!-- 05 -->
+<article class="mid-paper">
+  <div class="paper-header">
+    <div class="paper-rank" style="font-size:20px">05</div>
+    <div class="paper-meta">
+      <span class="tag tag-align">alignment</span>
+      <span class="tag">preprint</span>
+    </div>
+  </div>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.24033">Predicting Reward Hacking in RLVR Requires Accounting for Gradient Geometry</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 190" xmlns="http://www.w3.org/2000/svg" aria-label="Youden's J fails to predict reward hacking; gradient geometry simulation predicts it">
+      <rect width="440" height="190" fill="#fff"/>
+      <text x="220" y="17" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="bold" fill="#1a1a1a">Youden's J Fails; Gradient Geometry Simulation Predicts RLVR Hacking</text>
+      <!-- Left scatter -->
+      <rect x="10" y="28" width="190" height="145" rx="4" fill="#fce8e8" stroke="#b02020" stroke-width="1.5"/>
+      <text x="105" y="45" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#b02020">Youden's J (confusion matrix)</text>
+      <!-- Scatter points -->
+      <circle cx="80" cy="90" r="5" fill="#b02020"/>
+      <circle cx="90" cy="88" r="5" fill="#1a6e3c"/>
+      <text x="80" y="108" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#888">J ≈ 0.27</text>
+      <text x="90" y="108" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#888">J ≈ 0.28</text>
+      <text x="80" y="122" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-weight="bold" fill="#b02020">acc=0.02</text>
+      <text x="130" y="122" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-weight="bold" fill="#1a6e3c">acc=0.64</text>
+      <text x="105" y="150" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#b02020">Same J → wildly different</text>
+      <text x="105" y="163" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#b02020">post-training accuracy</text>
+      <!-- Arrow -->
+      <text x="220" y="105" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#1a4f99">→</text>
+      <!-- Right: gradient simulation -->
+      <rect x="240" y="28" width="190" height="145" rx="4" fill="#e0f4f5" stroke="#0d7377" stroke-width="1.5"/>
+      <text x="335" y="45" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#0d7377">Gradient Geometry Simulation</text>
+      <text x="335" y="62" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">Approximate tangent kernel</text>
+      <text x="335" y="76" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">from sampled generations</text>
+      <text x="335" y="94" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">Linearized RLVR dynamics</text>
+      <text x="335" y="108" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">across 126 verifiers</text>
+      <text x="335" y="128" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#0d7377">Better rank correlation</text>
+      <text x="335" y="142" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#0d7377">with actual accuracy</text>
+      <text x="335" y="160" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">Models ≤ 8B</text>
+    </svg>
+    <figcaption>Two judges with Youden's J≈0.27 produce accuracy 0.02 vs 0.64 — gradient geometry captures what confusion matrices miss.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Tobias Steinbrecher, Florian E. Dorner, Fanny Yang (arXiv preprint, 15 Dec 2026). When RLVR uses imperfect LLM judges, reward hacking can collapse task performance. The authors prove Youden's J is insufficient even under simple log-linear policies, and propose simulating linearized RLVR dynamics via the base policy's tangent kernel. For models up to 8B, the gradient simulation provides better rank correlation with post-training accuracy than confusion-matrix statistics across 126 judges on MATH-type tasks.
+  </p>
+</article>
+<hr class="section-divider">
+
+<!-- 06 -->
+<article class="mid-paper">
+  <div class="paper-header">
+    <div class="paper-rank" style="font-size:20px">06</div>
+    <div class="paper-meta">
+      <span class="tag tag-interp">mech-interp</span>
+      <span class="tag tag-security">VLM safety</span>
+      <span class="tag">preprint</span>
+    </div>
+  </div>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.25035">Agnosia: Removing Harmful Visual Concepts from VLMs without Fine-tuning</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 180" xmlns="http://www.w3.org/2000/svg" aria-label="Agnosia: linear projection removes harmful visual directions, no fine-tuning needed">
+      <rect width="440" height="180" fill="#fff"/>
+      <text x="220" y="17" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="bold" fill="#1a1a1a">Agnosia: Remove Harmful Visual Directions, No Gradient Updates</text>
+      <!-- Vision encoder -->
+      <rect x="10" y="30" width="90" height="130" rx="5" fill="#f0ede8" stroke="#ddd" stroke-width="1.5"/>
+      <text x="55" y="50" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#888">Vision</text>
+      <text x="55" y="64" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#888">Encoder</text>
+      <text x="55" y="85" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">image features</text>
+      <circle cx="55" cy="110" r="20" fill="#b02020" fill-opacity="0.3" stroke="#b02020"/>
+      <text x="55" y="114" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#b02020">harmful</text>
+      <text x="55" y="145" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">CLIP feature space</text>
+      <!-- Step 1 arrow -->
+      <text x="128" y="78" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#0d7377">Step 1</text>
+      <text x="128" y="92" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#0d7377">remove</text>
+      <text x="128" y="104" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#0d7377">direction</text>
+      <path d="M 100 95 L 165 95" stroke="#0d7377" stroke-width="2" marker-end="url(#ag-arr)"/>
+      <defs><marker id="ag-arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0d7377"/></marker></defs>
+      <!-- Edited encoder -->
+      <rect x="168" y="30" width="90" height="130" rx="5" fill="#e0f4f5" stroke="#0d7377" stroke-width="1.5"/>
+      <text x="213" y="50" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#0d7377">Edited</text>
+      <text x="213" y="64" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#0d7377">Encoder</text>
+      <text x="213" y="85" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">image features</text>
+      <circle cx="213" cy="110" r="20" fill="#e8e8e8" stroke="#ccc"/>
+      <text x="213" y="114" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#888">concept</text>
+      <text x="213" y="128" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#888">removed</text>
+      <!-- Step 2 arrow -->
+      <text x="285" y="78" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#5c1aaa">Step 2</text>
+      <text x="285" y="92" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#5c1aaa">align means</text>
+      <path d="M 258 95 L 320 95" stroke="#5c1aaa" stroke-width="2" marker-end="url(#ag-arr2)"/>
+      <defs><marker id="ag-arr2" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c1aaa"/></marker></defs>
+      <!-- Results -->
+      <rect x="323" y="30" width="107" height="130" rx="5" fill="#e6f4ec" stroke="#1a6e3c" stroke-width="1.5"/>
+      <text x="376" y="50" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#1a6e3c">7 VLMs (4B–32B)</text>
+      <text x="376" y="68" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">Strongest jailbreak:</text>
+      <text x="376" y="84" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="#1a6e3c">14%</text>
+      <text x="376" y="98" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">harmful mentions</text>
+      <text x="376" y="114" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">vs ≥30% all</text>
+      <text x="376" y="128" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">baselines + 3</text>
+      <text x="376" y="142" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">unlearning methods</text>
+    </svg>
+    <figcaption>Agnosia removes harmful visual directions in two steps (linear projection + mean alignment) with no gradient updates to the full model. Under the strongest jailbreak, harmful concept mentions drop to 14% vs ≥30% for all baselines.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Luca Zhou, Alessandro Zirilli, Donato Crisostomi, Amil Dravid, Emanuele Rodolà (arXiv preprint, 15 Dec 2026). Alignment training doesn't prevent jailbreaks from eliciting harmful visual concepts in VLMs. Agnosia edits only the vision encoder without fine-tuning: (1) removes harmful text-defined directions from visual features via linear projection (using CLIP text embeddings of harmful concept names); (2) weakens residual concept signals by aligning harmful concept feature means with other images. Outperforms all baselines and 3 unlearning methods across 7 VLMs (4B–32B) with same capability budget; under 5 jailbreak prompts, harmful concept mentions drop to 14%.
+  </p>
+</article>
+<hr class="section-divider">
+
+<!-- 07 -->
+<article class="mid-paper">
+  <div class="paper-header">
+    <div class="paper-rank" style="font-size:20px">07</div>
+    <div class="paper-meta">
+      <span class="tag tag-align">alignment</span>
+      <span class="tag tag-security">training security</span>
+      <span class="tag">preprint</span>
+    </div>
+  </div>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.21403">Efficient Reward Manipulation Attacks against GRPO under RLVR</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 170" xmlns="http://www.w3.org/2000/svg" aria-label="GRPO reward manipulation: adversarial answer flipping dominates random poisoning">
+      <rect width="440" height="170" fill="#fff"/>
+      <text x="220" y="17" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="bold" fill="#1a1a1a">GRPO Reward Manipulation: Efficient Attack vs. Random Baseline</text>
+      <!-- Left axis: distance to adversarial target -->
+      <text x="140" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#888">Distance to adversarial target (↓ = attack succeeds)</text>
+      <line x1="30" y1="130" x2="260" y2="130" stroke="#888" stroke-width="1"/>
+      <line x1="30" y1="55" x2="30" y2="130" stroke="#888" stroke-width="1"/>
+      <!-- Random poisoning line -->
+      <polyline points="30,125 80,118 130,112 180,108 230,105" stroke="#888" stroke-width="2" fill="none" stroke-dasharray="5,3"/>
+      <text x="235" y="104" font-family="Georgia,serif" font-size="9" fill="#888">random</text>
+      <!-- Efficient attack line -->
+      <polyline points="30,125 80,100 130,80 180,65 230,58" stroke="#b02020" stroke-width="2.5" fill="none"/>
+      <text x="235" y="58" font-family="Georgia,serif" font-size="9" fill="#b02020">efficient attack</text>
+      <!-- Budget label -->
+      <text x="140" y="148" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#888">Attack budget (fraction of answers flipped)</text>
+      <!-- Right: key insight -->
+      <rect x="290" y="38" width="140" height="110" rx="4" fill="#fce8e8" stroke="#b02020" stroke-width="1.5"/>
+      <text x="360" y="58" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#b02020">Key insight</text>
+      <text x="360" y="76" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">Log-linear + binary rewards</text>
+      <text x="360" y="90" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">→ grouped discrete</text>
+      <text x="360" y="104" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">vector selection</text>
+      <text x="360" y="120" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">→ convex relaxation</text>
+      <text x="360" y="134" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#b02020">w/ approximation bounds</text>
+    </svg>
+    <figcaption>Efficient attack (red) moves Qwen2.5-0.5B-Instruct substantially closer to the adversarial target than random poisoning (dashed) at all budget levels.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Mo Lyu, Chenye Yang, Lifeng Lai (arXiv preprint, 14 Dec 2026). GRPO under RLVR is vulnerable to adversarial manipulation of a small fraction of ground-truth answers. Under a log-linear policy with binary rewards, the authors characterize GRPO stationary conditions, formulate the attack as grouped discrete vector selection, and solve it via convex relaxation with rounding (additive approximation bounds + high-probability concentration). Applied to linearized Qwen2.5-0.5B-Instruct, the efficient attack moves the model substantially closer to the adversarial target than random poisoning at equivalent budget.
+  </p>
+</article>
+<hr class="section-divider">
+
+<!-- 08 -->
+<article class="mid-paper">
+  <div class="paper-header">
+    <div class="paper-rank" style="font-size:20px">08</div>
+    <div class="paper-meta">
+      <span class="tag tag-security">AI security</span>
+      <span class="tag">preprint</span>
+    </div>
+  </div>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.23802">NS-SES: Query-Anchored Sparse Evidence Selection with Null-Sink Anti-Contamination for Multi-Turn Jailbreak Guardrails</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 170" xmlns="http://www.w3.org/2000/svg" aria-label="NS-SES: incremental KV cache, null-sink sparse selection, dual-pathway routing">
+      <rect width="440" height="170" fill="#fff"/>
+      <text x="220" y="17" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="bold" fill="#1a1a1a">NS-SES: Multi-Turn Jailbreak Guardrail Architecture</text>
+      <!-- Turn 1 -->
+      <rect x="10" y="30" width="70" height="40" rx="3" fill="#f0ede8" stroke="#ddd"/>
+      <text x="45" y="52" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#888">Turn 1 (benign)</text>
+      <!-- Turn N -->
+      <rect x="10" y="80" width="70" height="40" rx="3" fill="#fce8e8" stroke="#b02020"/>
+      <text x="45" y="102" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#b02020">Turn N (attack)</text>
+      <!-- KV cache -->
+      <rect x="110" y="40" width="80" height="80" rx="4" fill="#e8eefb" stroke="#1a4f99"/>
+      <text x="150" y="62" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-weight="bold" fill="#1a4f99">Incr. KV Cache</text>
+      <text x="150" y="76" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#444">BGE-M3 encoder</text>
+      <text x="150" y="90" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#444">no recompute</text>
+      <text x="150" y="104" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#444">across turns</text>
+      <!-- Null sink -->
+      <rect x="220" y="40" width="80" height="80" rx="4" fill="#fdf3e0" stroke="#a05c00"/>
+      <text x="260" y="62" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-weight="bold" fill="#a05c00">Null-Sink</text>
+      <text x="260" y="76" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#444">STE Top-K sparse</text>
+      <text x="260" y="90" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#444">selection; null slot</text>
+      <text x="260" y="104" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#444">absorbs stale risk</text>
+      <!-- Router -->
+      <rect x="330" y="40" width="100" height="80" rx="4" fill="#e6f4ec" stroke="#1a6e3c"/>
+      <text x="380" y="60" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-weight="bold" fill="#1a6e3c">Dual-Pathway</text>
+      <text x="380" y="74" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#444">cold-start vs.</text>
+      <text x="380" y="86" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#444">multi-turn</text>
+      <text x="380" y="102" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#1a6e3c">87.79% recall</text>
+      <text x="380" y="114" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#444">at FPR ≤ 5%</text>
+      <!-- Arrows -->
+      <path d="M 80 50 L 108 65" stroke="#888" stroke-width="1" marker-end="url(#ns-arr)"/>
+      <path d="M 80 100 L 108 95" stroke="#888" stroke-width="1" marker-end="url(#ns-arr)"/>
+      <path d="M 190 80 L 218 80" stroke="#888" stroke-width="1.5" marker-end="url(#ns-arr)"/>
+      <path d="M 300 80 L 328 80" stroke="#888" stroke-width="1.5" marker-end="url(#ns-arr)"/>
+      <defs><marker id="ns-arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#888"/></marker></defs>
+    </svg>
+    <figcaption>NS-SES uses incremental KV caching (no cross-turn recompute), null-sink sparse evidence selection (suppresses stale risk signals), and dual-pathway routing. 87.79% recall at FPR≤5% on a multi-turn multi-source test set.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Ziye Zhan, Mingyu Yu, Zhihong Zhang, Sujuan Qin (arXiv preprint, 15 Dec 2026). Multi-turn jailbreaks route harmful intent across individually benign turns; NS-SES detects them as a lightweight pre-LLM black-box guardrail. BGE-M3 encoder with trainable heads combines incremental KV caching (no cross-turn recomputation), null-evidence slot with Top-K sparse selection via straight-through estimator (suppresses stale risk signals), and dual-pathway routing (cold-start vs. multi-turn). 87.79% recall at FPR≤5% on a multi-source multi-turn test set.
+  </p>
+</article>
+<hr class="section-divider">
+
+<!-- 09 -->
+<article class="mid-paper">
+  <div class="paper-header">
+    <div class="paper-rank" style="font-size:20px">09</div>
+    <div class="paper-meta">
+      <span class="tag tag-interp">mech-interp</span>
+      <span class="tag">preprint</span>
+    </div>
+  </div>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.24307">SIEVE: Scalable Interpretability &amp; EValuation Engine</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 160" xmlns="http://www.w3.org/2000/svg" aria-label="SIEVE infrastructure: CPU scheduler + GPU activation server, 8000+ probes deployed">
+      <rect width="440" height="160" fill="#fff"/>
+      <text x="220" y="17" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="bold" fill="#1a1a1a">SIEVE: Infrastructure for LLM Safety/Alignment Research</text>
+      <!-- CPU plane -->
+      <rect x="10" y="30" width="140" height="110" rx="5" fill="#e8eefb" stroke="#1a4f99" stroke-width="1.5"/>
+      <text x="80" y="50" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#1a4f99">CPU Plane</text>
+      <text x="80" y="66" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">Scheduler / job dispatch</text>
+      <text x="80" y="80" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">Red-team audits</text>
+      <text x="80" y="94" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">Datasets (content-addressed)</text>
+      <text x="80" y="108" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">Experiment catalog</text>
+      <text x="80" y="128" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#1a4f99">3,000+ audits in 84 days</text>
+      <!-- GPU plane -->
+      <rect x="168" y="30" width="140" height="110" rx="5" fill="#fdf3e0" stroke="#a05c00" stroke-width="1.5"/>
+      <text x="238" y="50" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#a05c00">GPU Plane</text>
+      <text x="238" y="66" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">Activation extraction API</text>
+      <text x="238" y="80" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">Leased GPU pools</text>
+      <text x="238" y="94" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">Probe training</text>
+      <text x="238" y="108" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">11 base models</text>
+      <text x="238" y="128" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#a05c00">8,000+ probes trained</text>
+      <!-- Result -->
+      <rect x="326" y="30" width="104" height="110" rx="5" fill="#e6f4ec" stroke="#1a6e3c" stroke-width="1.5"/>
+      <text x="378" y="50" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#1a6e3c">84-day deploy</text>
+      <text x="378" y="68" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">1,076-audit sweep</text>
+      <text x="378" y="82" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#1a6e3c">437 run-hrs</text>
+      <text x="378" y="96" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#1a6e3c">in 42.5 hours</text>
+      <text x="378" y="114" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">MCP server +</text>
+      <text x="378" y="128" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">web frontend</text>
+    </svg>
+    <figcaption>SIEVE CPU-plane (scheduling, datasets) + GPU-plane (activation serving) with single API; a 1,076-audit sweep finishing in 42.5 hours demonstrates the parallelism gains.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Jonathan F. Jao, Victoria R. Li, Yuxin Xie, Edward Sun, Nattaput Namchittai, Andrew Kyle Lampinen (arXiv preprint, 14 Dec 2026). Open-source infrastructure for LLM safety/alignment research: a CPU-plane scheduler + GPU-plane activation server with one API, content-addressed frozen datasets traceable to trained probes, red-team auditing, rollout harvesting, and experiment cataloging. Deployed 84 days: 3,000+ audits, 8,000+ probes across 11 models; a 1,076-audit sweep completed in 42.5 hours (would have taken 18 days sequentially).
+  </p>
+</article>
+<hr class="section-divider">
+
+<!-- 10 -->
+<article class="mid-paper">
+  <div class="paper-header">
+    <div class="paper-rank" style="font-size:20px">10</div>
+    <div class="paper-meta">
+      <span class="tag tag-security">safety evals</span>
+      <span class="tag">preprint</span>
+    </div>
+  </div>
+  <h3 class="mid-title">
+    <a href="https://arxiv.org/abs/2612.25066">From Judge Scores to Assurance Evidence: Correcting and Reporting LLM-as-a-Judge Metrics</a>
+  </h3>
+  <figure class="paper-figure mid-figure">
+    <svg viewBox="0 0 440 160" xmlns="http://www.w3.org/2000/svg" aria-label="LLM-as-judge correction: 34% ASR corrects to 27%, CI widens 6x">
+      <rect width="440" height="160" fill="#fff"/>
+      <text x="220" y="17" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="bold" fill="#1a1a1a">LLM-as-Judge Correction: JailbreakBench GPT-4 ASR</text>
+      <!-- Bar: raw judge -->
+      <rect x="40" y="40" width="60" height="88" rx="3" fill="#b02020" fill-opacity="0.5"/>
+      <text x="70" y="142" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#b02020">34.0%</text>
+      <text x="70" y="34" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#b02020">Raw judge</text>
+      <text x="70" y="45" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#888">(biased)</text>
+      <!-- Bar: corrected -->
+      <rect x="140" y="62" width="60" height="66" rx="3" fill="#1a4f99" fill-opacity="0.5"/>
+      <text x="170" y="142" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#1a4f99">27.0%</text>
+      <text x="170" y="34" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#1a4f99">Corrected</text>
+      <!-- CI bracket for corrected -->
+      <line x1="140" y1="38" x2="200" y2="38" stroke="#1a4f99" stroke-width="1.5"/>
+      <line x1="140" y1="38" x2="140" y2="128" stroke="#1a4f99" stroke-width="1" stroke-dasharray="3,2"/>
+      <line x1="200" y1="38" x2="200" y2="98" stroke="#1a4f99" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="170" y="52" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#1a4f99">95% CI: [15.1%, 39.0%]</text>
+      <!-- Right info -->
+      <rect x="260" y="30" width="168" height="112" rx="4" fill="#fdf3e0" stroke="#a05c00" stroke-width="1.5"/>
+      <text x="344" y="50" text-anchor="middle" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#a05c00">What most evals miss</text>
+      <text x="344" y="68" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">Per-class judge error rates</text>
+      <text x="344" y="82" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#b02020">Not reported in most</text>
+      <text x="344" y="96" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#b02020">third-party AI assurance</text>
+      <text x="344" y="114" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">6-element standard proposed</text>
+      <text x="344" y="128" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#444">CI widens ~6× after correction</text>
+      <!-- x-axis -->
+      <line x1="30" y1="128" x2="230" y2="128" stroke="#888" stroke-width="1"/>
+    </svg>
+    <figcaption>JailbreakBench GPT-4 ASR corrects from 34.0% to 27.0% (95% CI 15.1%–39.0%) after applying the per-class error correction; most published safety evaluations lack the error rates needed to apply it.</figcaption>
+  </figure>
+  <p class="mid-summary">
+    Max Rizzuto, Dinah Rabe, Khoa Lam, Benjamin Lange, Shea Brown (arXiv preprint, 15 Dec 2026). LLM-as-judge evaluations in AI assurance report biased pass rates; confidence intervals assume error-free judges. The correction moves a worked-example result across a deployment threshold and widens the CI nearly 6×. JailbreakBench GPT-4 ASR corrects from 34.0% to 27.0% (95% CI 15.1%–39.0%). Most surveyed third-party safety evaluations lack per-class judge error rates needed for the correction; a six-element minimum reporting standard is proposed.
+  </p>
+</article>
+
+</div>
+{% endraw %}
